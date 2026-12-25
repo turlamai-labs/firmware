@@ -39,9 +39,9 @@
 
 第四部「AUTOSAR」回答「怎样把这些技术做成产业」。它的分层与配置，由操作系统（Operating System，OS）、ECU 状态管理器（ECU State Manager，EcuM）、基础软件模式管理器（BSW Mode Manager，BswM）和通信管理器（Communication Manager，ComM）接力的启动主线，一个信号从应用层到 CAN 总线经过的模块，以及功能安全和信息安全的要求怎样变成代码。
 
-第五部「从 ECU 到整车」回答「一台 ECU 怎样成为整车的一部分」。从信号导向到面向服务的转变，SOME/IP 与服务发现，高算力片上系统（System on Chip，SoC）上的管理程序（Hypervisor）与自适应 AUTOSAR（Adaptive AUTOSAR）。
+第五部「SoC、Linux 与自适应 AUTOSAR」回答「一台 ECU 怎样成为整车的一部分，以及高算力平台怎样开发」。前半是从信号导向到面向服务的转变、SOME/IP 与服务发现；后半从 Boot ROM 到 init 的启动链开始，依次讲清虚拟内存、进程与调度、系统调用与中断、驱动模型、用户态程序、多核与并发、调试与性能分析、电源管理、存储与文件系统、Linux 网络栈，然后是管理程序（Hypervisor）的分区、片上系统（System on Chip，SoC）的安全架构，以及自适应 AUTOSAR（Adaptive AUTOSAR）。每一章都对照 MCU 上的对应物。
 
-第六部「从代码到产品」回答「代码怎样变成可交付的软件」。构建系统与工程组织，调试、跟踪、单元测试与静态分析，标定，V 模型、ASPICE 与配置管理，最后一章把全书串成两条时间线。
+第六部「从代码到产品」回答「代码怎样变成可交付的软件」。构建系统与交叉编译，调试、跟踪、单元测试与静态分析，标定，V 模型、ASPICE 与配置管理，最后一章把全书串成两条时间线。
 
 ## 五、怎样阅读
 
