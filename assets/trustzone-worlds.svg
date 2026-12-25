@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 1000 560" font-family="'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<title>一颗 SoC 的两个世界：安全位决定谁能访问什么</title>
+<defs>
+<marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#4a4a4a"/></marker>
+<marker id="o" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#d97757"/></marker>
+</defs>
+<rect width="1000" height="560" fill="#f8f6f3" rx="12"/>
+<text x="500" y="42" text-anchor="middle" font-size="25" font-weight="600" fill="#1a1a1a">一颗 SoC 的两个世界：安全位决定谁能访问什么</text>
+<text x="500" y="70" text-anchor="middle" font-size="15" fill="#5b5b5b">普通世界里的 Linux、Hypervisor 都碰不到安全内存；进入安全世界只有 smc 一扇门，而且只能调用预定义的服务</text>
+<rect x="40" y="120" width="440" height="300" rx="12" fill="#f1efe9" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="260" y="147" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">普通世界（Non-secure）</text>
+<text x="260" y="168" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a"></text>
+<text x="260" y="189" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">Linux 内核与所有进程</text>
+<text x="260" y="210" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">Hypervisor 与各台虚拟机</text>
+<text x="260" y="231" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">客户端应用 CA：发起请求</text>
+<text x="260" y="252" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">通过 tee 驱动 → smc 进入安全世界</text>
+<rect x="520" y="120" width="440" height="300" rx="12" fill="#e6ece8" stroke="#40a556" stroke-width="1.5"/>
+<text x="740" y="147" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">安全世界（Secure）</text>
+<text x="740" y="168" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a"></text>
+<text x="740" y="189" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">EL3 安全监控器：处理 smc，切换世界</text>
+<text x="740" y="210" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">S-EL1 安全 OS（OP-TEE）</text>
+<text x="740" y="231" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">可信应用 TA：签名、解密、密钥派生</text>
+<text x="740" y="252" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">安全存储：车辆密钥、证书、主密钥</text>
+<line x1="480" y1="270" x2="518" y2="270" stroke="#4a4a4a" stroke-width="2" marker-end="url(#o)"/>
+<text x="500" y="450" text-anchor="middle" font-size="12.4" fill="#d97757">smc：唯一入口，按服务号分派，返回结果</text>
+<text x="500" y="490" text-anchor="middle" font-size="13" fill="#1a1a1a">根信任：eFuse 里的公钥哈希 → Boot ROM 验 SPL → 验 U-Boot → 验内核（第 22 章的链在 SoC 上更长）</text>
+</svg>
