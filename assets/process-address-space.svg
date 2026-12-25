@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 1000 640" font-family="'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<title>Linux 进程的虚拟地址空间</title>
+<defs>
+<marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#4a4a4a"/></marker>
+<marker id="o" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#d97757"/></marker>
+</defs>
+<rect width="1000" height="640" fill="#f8f6f3" rx="12"/>
+<text x="500" y="42" text-anchor="middle" font-size="25" font-weight="600" fill="#1a1a1a">Linux 进程的虚拟地址空间</text>
+<text x="500" y="70" text-anchor="middle" font-size="15" fill="#5b5b5b">用户空间从低到高排布各段；内核空间在高位，所有进程共享同一份映射</text>
+<rect x="200" y="110" width="500" height="70" rx="12" fill="#e6ece8" stroke="#40a556" stroke-width="1.5"/>
+<text x="450" y="137" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">内核空间</text>
+<text x="450" y="158" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">所有进程共享同一映射，用户态不可访问</text>
+<rect x="200" y="190" width="500" height="70" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="450" y="217" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">栈</text>
+<text x="450" y="238" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">向低地址增长，每个线程一个</text>
+<rect x="200" y="270" width="500" height="70" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="450" y="297" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">共享库与内存映射区</text>
+<text x="450" y="318" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">动态链接器映射 C 库，mmap 落在这里</text>
+<rect x="200" y="350" width="500" height="70" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="450" y="377" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">堆</text>
+<text x="450" y="398" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">向高地址增长，malloc 从这里分配</text>
+<rect x="200" y="430" width="500" height="70" rx="12" fill="#efe9e3" stroke="#d97757" stroke-width="1.5"/>
+<text x="450" y="457" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">.bss / .data</text>
+<text x="450" y="478" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">未初始化与已初始化的全局变量</text>
+<rect x="200" y="510" width="500" height="70" rx="12" fill="#efe9e3" stroke="#d97757" stroke-width="1.5"/>
+<text x="450" y="537" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">.rodata / .text</text>
+<text x="450" y="558" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">常量与代码，只读、可执行</text>
+<text x="110" y="140" text-anchor="middle" font-size="13" fill="#5b5b5b">高地址</text>
+<text x="110" y="585" text-anchor="middle" font-size="13" fill="#5b5b5b">低地址</text>
+<line x1="110" y1="150" x2="110" y2="580" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<text x="820" y="265" text-anchor="middle" font-size="12.4" fill="#38608f">堆向上长</text>
+<line x1="780" y1="290" x2="780" y2="250" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<text x="820" y="205" text-anchor="middle" font-size="12.4" fill="#38608f">栈向下长</text>
+<line x1="780" y1="180" x2="780" y2="220" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+</svg>

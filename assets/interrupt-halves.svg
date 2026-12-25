@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 1000 500" font-family="'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<title>Linux 的中断：上半部只做最紧急的事，剩下的交给下半部</title>
+<defs>
+<marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#4a4a4a"/></marker>
+<marker id="o" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#d97757"/></marker>
+</defs>
+<rect width="1000" height="500" fill="#f8f6f3" rx="12"/>
+<text x="500" y="42" text-anchor="middle" font-size="25" font-weight="600" fill="#1a1a1a">Linux 的中断：上半部只做最紧急的事，剩下的交给下半部</text>
+<text x="500" y="70" text-anchor="middle" font-size="15" fill="#5b5b5b">上半部在关中断、不可睡眠的上下文里；下半部开中断运行，能不能睡眠决定了选哪种机制</text>
+<rect x="40" y="130" width="200" height="110" rx="12" fill="#e6ece8" stroke="#40a556" stroke-width="1.5"/>
+<text x="140" y="157" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">硬件中断</text>
+<text x="140" y="178" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">GIC 通知 CPU</text>
+<rect x="290" y="130" width="240" height="110" rx="12" fill="#efe9e3" stroke="#d97757" stroke-width="1.5"/>
+<text x="410" y="157" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">上半部 hardirq</text>
+<text x="410" y="178" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">读寄存器确认、搬数据</text>
+<text x="410" y="199" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">清除中断标志</text>
+<rect x="580" y="130" width="380" height="110" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="770" y="157" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">下半部（开中断）</text>
+<text x="770" y="178" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">软中断 / tasklet：不能睡眠</text>
+<text x="770" y="199" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">工作队列：运行在内核线程，可以睡眠</text>
+<line x1="240" y1="185" x2="288" y2="185" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<line x1="530" y1="185" x2="578" y2="185" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="580" y="280" width="380" height="90" rx="12" fill="#f1efe9" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="770" y="307" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">wake_up 等待队列</text>
+<text x="770" y="328" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">阻塞在 read 里的进程回到就绪态</text>
+<line x1="770" y1="240" x2="770" y2="278" stroke="#4a4a4a" stroke-width="2" marker-end="url(#o)"/>
+<rect x="40" y="280" width="490" height="90" rx="12" fill="#f1efe9" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="285" y="307" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">判断标准：能不能睡眠</text>
+<text x="285" y="328" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">要睡眠 → 工作队列；短且不睡 → tasklet</text>
+</svg>

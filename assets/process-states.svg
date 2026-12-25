@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 1000 470" font-family="'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<title>进程的三种状态与调度器的四个动作</title>
+<defs>
+<marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#4a4a4a"/></marker>
+<marker id="o" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#d97757"/></marker>
+</defs>
+<rect width="1000" height="470" fill="#f8f6f3" rx="12"/>
+<text x="500" y="42" text-anchor="middle" font-size="25" font-weight="600" fill="#1a1a1a">进程的三种状态与调度器的四个动作</text>
+<text x="500" y="70" text-anchor="middle" font-size="15" fill="#5b5b5b">阻塞不是失败，是把 CPU 让给别人；唤醒之后还要经过就绪态才能继续运行</text>
+<rect x="60" y="150" width="220" height="110" rx="12" fill="#e6ece8" stroke="#40a556" stroke-width="1.5"/>
+<text x="170" y="177" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">运行中</text>
+<text x="170" y="198" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">正在某个 CPU 上执行</text>
+<rect x="390" y="150" width="220" height="110" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="500" y="177" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">就绪</text>
+<text x="500" y="198" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">万事俱备，只等 CPU</text>
+<rect x="720" y="150" width="220" height="110" rx="12" fill="#efe9e3" stroke="#d97757" stroke-width="1.5"/>
+<text x="830" y="177" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">睡眠（阻塞）</text>
+<text x="830" y="198" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">在等待队列上等事件</text>
+<line x1="390" y1="175" x2="282" y2="175" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<text x="336" y="165" text-anchor="middle" font-size="12.4" fill="#5b5b5b">被调度选中</text>
+<line x1="282" y1="235" x2="388" y2="235" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<text x="336" y="258" text-anchor="middle" font-size="12.4" fill="#5b5b5b">时间片用完 / 被抢占</text>
+<line x1="610" y1="195" x2="718" y2="195" stroke="#4a4a4a" stroke-width="2" marker-end="url(#o)"/>
+<text x="664" y="185" text-anchor="middle" font-size="12.4" fill="#5b5b5b">等待事件</text>
+<line x1="718" y1="240" x2="612" y2="240" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<text x="664" y="262" text-anchor="middle" font-size="12.4" fill="#5b5b5b">事件发生，被唤醒</text>
+<rect x="60" y="310" width="880" height="120" rx="12" fill="#f1efe9" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="500" y="337" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">与 RTOS 的区别：调度器不只按优先级</text>
+<text x="500" y="358" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">实时类（SCHED_FIFO / RR）优先于普通进程；普通进程由 CFS 按虚拟运行时间挑选</text>
+<text x="500" y="379" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">上下文切换多一步换页表、刷 TLB，这是 SoC 比 RTOS 多付的代价</text>
+</svg>

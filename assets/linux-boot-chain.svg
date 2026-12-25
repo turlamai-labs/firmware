@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 1000 560" font-family="'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<title>SoC 的七段启动链：每一段只做当前能做的事，再把下一段装进内存</title>
+<defs>
+<marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#4a4a4a"/></marker>
+<marker id="o" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#d97757"/></marker>
+</defs>
+<rect width="1000" height="560" fill="#f8f6f3" rx="12"/>
+<text x="500" y="42" text-anchor="middle" font-size="25" font-weight="600" fill="#1a1a1a">SoC 的七段启动链：每一段只做当前能做的事，再把下一段装进内存</text>
+<text x="500" y="70" text-anchor="middle" font-size="15" fill="#5b5b5b">前两段没有 DRAM 可用，只能挤在片内 SRAM 里；从第三段起才进入主内存</text>
+<rect x="28" y="130" width="118" height="118" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="87" y="157" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">① Boot ROM</text>
+<text x="87" y="178" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">固化在芯片内</text>
+<text x="87" y="199" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">片内 SRAM</text>
+<line x1="146" y1="189" x2="163" y2="189" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="165" y="130" width="118" height="118" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="224" y="157" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">② SPL</text>
+<text x="224" y="178" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">初始化 DRAM</text>
+<text x="224" y="199" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">几百 KB</text>
+<line x1="283" y1="189" x2="300" y2="189" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="302" y="130" width="118" height="118" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="361" y="157" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">③ U-Boot</text>
+<text x="361" y="178" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">加载内核与设备树</text>
+<text x="361" y="199" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">DRAM</text>
+<line x1="420" y1="189" x2="437" y2="189" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="439" y="130" width="118" height="118" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="498" y="157" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">④ Linux 内核</text>
+<text x="498" y="178" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">start_kernel</text>
+<text x="498" y="199" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">初始化各子系统</text>
+<line x1="557" y1="189" x2="574" y2="189" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="576" y="130" width="118" height="118" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="635" y="157" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">⑤ 根文件系统</text>
+<text x="635" y="178" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">挂载 rootfs</text>
+<text x="635" y="199" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">eMMC 分区</text>
+<line x1="694" y1="189" x2="711" y2="189" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="713" y="130" width="118" height="118" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="772" y="157" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">⑥ init</text>
+<text x="772" y="178" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">第一个进程</text>
+<text x="772" y="199" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">拉起其它进程</text>
+<line x1="831" y1="189" x2="848" y2="189" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="850" y="130" width="118" height="118" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="909" y="157" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">⑦ 应用</text>
+<text x="909" y="178" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">用户态进程</text>
+<text x="909" y="199" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">多个进程并存</text>
+<text x="155.5" y="280" text-anchor="middle" font-size="12.4" fill="#38608f">启动引脚</text>
+<text x="292.5" y="280" text-anchor="middle" font-size="12.4" fill="#38608f">DRAM 可用</text>
+<text x="429.5" y="280" text-anchor="middle" font-size="12.4" fill="#38608f">设备树与启动参数</text>
+<text x="566.5" y="280" text-anchor="middle" font-size="12.4" fill="#38608f">init 的入口</text>
+<text x="703.5" y="280" text-anchor="middle" font-size="12.4" fill="#38608f">init 配置</text>
+<text x="840.5" y="280" text-anchor="middle" font-size="12.4" fill="#38608f">命令行</text>
+<text x="500" y="300" text-anchor="middle" font-size="13" fill="#38608f">交接物：每一段交给下一段的东西</text>
+<rect x="60" y="330" width="420" height="190" rx="12" fill="#efe9e3" stroke="#d97757" stroke-width="1.5"/>
+<text x="270" y="357" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">完整性：一条验签链</text>
+<text x="270" y="378" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">Boot ROM 校验 SPL 的头</text>
+<text x="270" y="399" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">SPL 校验 U-Boot</text>
+<text x="270" y="420" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">U-Boot 校验内核与设备树</text>
+<text x="270" y="441" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">层层验签，链条比 MCU 更长（第 22 章）</text>
+<rect x="520" y="330" width="420" height="190" rx="12" fill="#e6ece8" stroke="#40a556" stroke-width="1.5"/>
+<text x="730" y="357" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">启动时间：几秒到十几秒</text>
+<text x="730" y="378" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">大头在内核探测设备与识别分区</text>
+<text x="730" y="399" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">整车在这段时间里由安全 MCU 兜底</text>
+<text x="730" y="420" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">快速启动：推迟非关键驱动、关日志</text>
+<text x="730" y="441" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">A/B 分区：U-Boot 按启动计数器选分区</text>
+</svg>
