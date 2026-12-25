@@ -66,7 +66,7 @@ xTaskCreate(motor_task, "motor", 256, NULL, 5, NULL);
 
 两者都是 RTOS，核心机制相同：静态优先级、抢占式调度、上下文切换用 PendSV、临界区用 BASEPRI 寄存器。差别在设计目标：
 
-| | FreeRTOS | AUTOSAR OS |
+| 项目 | FreeRTOS | AUTOSAR OS |
 | --- | --- | --- |
 | 任务创建 | 静态或动态 | 只有静态 |
 | 调度 | 优先级，可选时间片 | 优先级，可选时间片 |

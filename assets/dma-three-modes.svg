@@ -1,0 +1,29 @@
+<svg width="650" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+  <rect width="900" height="400" rx="12" fill="#f8f6f3"/>
+  <text x="450" y="30" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a1a">DMA 的三种模式 — 缓冲区填充与软件读取的交错</text>
+
+  <!-- Normal -->
+  <text x="60" y="85" font-size="11" font-weight="600" fill="#1a1a1a">普通模式</text>
+  <rect x="180" y="65" width="180" height="30" rx="4" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="270" y="85" text-anchor="middle" font-size="10" fill="#1a1a1a">缓冲区填满</text>
+  <path d="M370,80 L420,80" stroke="#4a4a4a" stroke-width="1.4"/>
+  <text x="430" y="85" font-size="10" fill="#6a6a6a">传输完成中断 → 软件读走 → 重启 DMA</text>
+  <text x="60" y="115" font-size="10" fill="#6a6a6a">一次传输一个块，读之前 DMA 停着；期间新数据无人搬运</text>
+
+  <!-- Circular -->
+  <text x="60" y="195" font-size="11" font-weight="600" fill="#1a1a1a">循环模式</text>
+  <rect x="180" y="175" width="90" height="30" rx="4" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1"/>
+  <rect x="270" y="175" width="90" height="30" rx="4" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1"/>
+  <path d="M365,190 C395,190 395,160 365,160 C335,160 335,160 365,175" fill="none" stroke="#4a4a4a" stroke-width="1.2"/>
+  <text x="400" y="195" font-size="10" fill="#6a6a6a">写到末尾自动回到起点</text>
+  <text x="60" y="225" font-size="10" fill="#6a6a6a">软件比较剩余计数器判断写到哪；读慢了会被覆盖，缓冲区要够长</text>
+
+  <!-- Double buffer -->
+  <text x="60" y="305" font-size="11" font-weight="600" fill="#1a1a1a">双缓冲</text>
+  <rect x="180" y="285" width="90" height="30" rx="4" fill="#f1c7a8" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="225" y="305" text-anchor="middle" font-size="10" fill="#1a1a1a">A</text>
+  <rect x="270" y="285" width="90" height="30" rx="4" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="315" y="305" text-anchor="middle" font-size="10" fill="#1a1a1a">B</text>
+  <text x="400" y="305" font-size="10" fill="#6a6a6a">DMA 写 B 时软件读 A，半满/全满中断切换</text>
+  <text x="60" y="335" font-size="10" fill="#6a6a6a">软件永远有一个完整的块可读，音频与电机采样常用</text>
+</svg>
