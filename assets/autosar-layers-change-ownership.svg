@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 1000 520" font-family="PingFang SC, Microsoft YaHei, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arrowEnd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a4a4a"/>
+    </marker>
+    <marker id="arrowStart" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a4a4a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="520" fill="#f8f6f3"/>
+  <text x="20" y="30" font-size="12" font-weight="600" fill="#1a1a1a">AUTOSAR 分层：每一层挡住一种变化</text>
+  <text x="90" y="56" font-size="8" fill="#6a6a6a" text-anchor="middle">谁有权改</text>
+  <text x="720" y="56" font-size="8" fill="#6a6a6a">挡住哪种变化</text>
+
+  <!-- 应用层 -->
+  <rect x="170" y="66" width="520" height="54" rx="12" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="430" y="88" font-size="11" font-weight="600" fill="#1a1a1a" text-anchor="middle">应用层</text>
+  <text x="430" y="106" font-size="9" fill="#1a1a1a" text-anchor="middle">SWC（Software Component，软件组件），只通过 Port 读写数据</text>
+  <text x="90" y="90" font-size="8" fill="#6a6a6a" text-anchor="middle">整车厂 /</text>
+  <text x="90" y="102" font-size="8" fill="#6a6a6a" text-anchor="middle">一级供应商</text>
+  <text x="720" y="90" font-size="8" fill="#6a6a6a">应用代码不含寄存器操作，</text>
+  <text x="720" y="102" font-size="8" fill="#6a6a6a">也不知道信号走哪条总线</text>
+
+  <line x1="430" y1="122" x2="430" y2="146" stroke="#4a4a4a" stroke-width="1.5" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)"/>
+
+  <!-- RTE -->
+  <rect x="170" y="148" width="520" height="38" rx="12" fill="#d97757" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="430" y="172" font-size="10" font-weight="600" fill="#1a1a1a" text-anchor="middle">RTE（Runtime Environment，运行时环境）</text>
+  <text x="90" y="172" font-size="8" fill="#6a6a6a" text-anchor="middle">基础软件供应商</text>
+  <text x="720" y="172" font-size="8" fill="#6a6a6a">SWC 搬到别的 ECU 时，只改这里的 Port 映射配置</text>
+
+  <line x1="430" y1="188" x2="430" y2="212" stroke="#4a4a4a" stroke-width="1.5" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)"/>
+
+  <!-- 服务层 -->
+  <rect x="170" y="214" width="520" height="78" rx="12" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="186" y="232" font-size="10" font-weight="600" fill="#1a1a1a">服务层</text>
+  <rect x="186" y="242" width="110" height="36" rx="8" fill="#f8f6f3" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="241" y="264" font-size="9" fill="#1a1a1a" text-anchor="middle">Com</text>
+  <rect x="308" y="242" width="110" height="36" rx="8" fill="#f8f6f3" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="363" y="264" font-size="9" fill="#1a1a1a" text-anchor="middle">PduR · CanIf</text>
+  <rect x="430" y="242" width="110" height="36" rx="8" fill="#f8f6f3" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="485" y="264" font-size="9" fill="#1a1a1a" text-anchor="middle">OS · SchM</text>
+  <rect x="552" y="242" width="122" height="36" rx="8" fill="#f8f6f3" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="613" y="264" font-size="9" fill="#1a1a1a" text-anchor="middle">Dcm · Dem · NvM</text>
+  <text x="90" y="248" font-size="8" fill="#6a6a6a" text-anchor="middle">基础软件供应商</text>
+  <text x="90" y="260" font-size="8" fill="#6a6a6a" text-anchor="middle">集成方配置</text>
+  <text x="720" y="248" font-size="8" fill="#6a6a6a">CAN 换 CAN FD 或以太网，</text>
+  <text x="720" y="260" font-size="8" fill="#6a6a6a">只改这一层和配置，应用不动</text>
+
+  <line x1="430" y1="294" x2="430" y2="318" stroke="#4a4a4a" stroke-width="1.5" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)"/>
+
+  <!-- ECU 抽象层 -->
+  <rect x="170" y="320" width="520" height="50" rx="12" fill="#f4e4c1" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="430" y="341" font-size="10" font-weight="600" fill="#1a1a1a" text-anchor="middle">ECU 抽象层</text>
+  <text x="430" y="357" font-size="9" fill="#1a1a1a" text-anchor="middle">把不同芯片的片内外设统一成同一组接口</text>
+  <text x="90" y="349" font-size="8" fill="#6a6a6a" text-anchor="middle">芯片厂商 /</text>
+  <text x="90" y="361" font-size="8" fill="#6a6a6a" text-anchor="middle">基础软件供应商</text>
+  <text x="720" y="349" font-size="8" fill="#6a6a6a">同一组 ADC、PWM、SPI 调用方式</text>
+
+  <line x1="430" y1="372" x2="430" y2="396" stroke="#4a4a4a" stroke-width="1.5" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)"/>
+
+  <!-- MCAL -->
+  <rect x="170" y="398" width="520" height="50" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="430" y="419" font-size="10" font-weight="600" fill="#1a1a1a" text-anchor="middle">MCAL（Microcontroller Abstraction Layer，微控制器抽象层）</text>
+  <text x="430" y="435" font-size="9" fill="#1a1a1a" text-anchor="middle">寄存器读写、通道配置、中断回调</text>
+  <text x="90" y="427" font-size="8" fill="#6a6a6a" text-anchor="middle">芯片厂商</text>
+  <text x="720" y="427" font-size="8" fill="#d97757">换芯片时唯一必须重写的层</text>
+
+  <!-- 硬件 -->
+  <rect x="170" y="472" width="520" height="30" rx="8" fill="#f8f6f3" stroke="#4a4a4a" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="430" y="492" font-size="9" fill="#6a6a6a" text-anchor="middle">MCU 硬件</text>
+</svg>

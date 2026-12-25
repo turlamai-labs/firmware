@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 550" width="650" height="550" style="--bg:#f8f6f3;--fg:#1a1a1a;--line:#4a4a4a;--accent:#d97757;--muted:#6a6a6a;--surface:#e8e6e3;--border:#4a4a4a;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Noto Sans SC', system-ui, sans-serif; }
+  svg {
+    --_text: var(--fg);
+    --_text-sec: var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted: var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_line: var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow: var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill: var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke: var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill: var(--bg);
+    --_group-hdr: color-mix(in srgb, var(--fg) 5%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<text x="410" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="var(--_text)" dy="4">LIN 通信栈分层 — 与 CAN 栈结构同构</text>
+
+<!-- 服务层（跨两侧，共用） -->
+<g class="subgraph">
+  <rect x="60" y="56" width="700" height="104" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="60" y="56" width="700" height="28" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="72" y="70" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.2">服务层 ｜ 协议无关 — CAN 与 LIN 完全共用</text>
+</g>
+<g class="node"><rect x="240" y="94" width="140" height="50" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="310" y="119" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="310" dy="-3">COM</tspan><tspan x="310" dy="15" fill="var(--_text-muted)" font-size="11">信号打包/解包</tspan></text></g>
+<g class="node"><rect x="440" y="94" width="140" height="50" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="510" y="119" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="510" dy="-3">PduR</tspan><tspan x="510" dy="15" fill="var(--_text-muted)" font-size="11">协议无关路由</tspan></text></g>
+
+<!-- 两列标签：CAN 列框 60..360，LIN 列框 460..760，等宽镜像 -->
+<text x="210" y="182" text-anchor="middle" font-size="11" fill="var(--_text-muted)" dy="3">CAN 栈（对照）</text>
+<text x="610" y="182" text-anchor="middle" font-size="11" font-weight="600" fill="var(--_text-sec)" dy="3">LIN 栈（主体）</text>
+
+<!-- 行 1（192..300）：CAN ECU 抽象 虚框 -->
+<rect x="60" y="192" width="300" height="108" fill="none" stroke="var(--_text-muted)" stroke-width="1" stroke-dasharray="5 3" />
+<text x="72" y="206" font-size="10" fill="var(--_text-muted)" dy="3">ECU 抽象</text>
+<g class="node"><rect x="80" y="227" width="120" height="38" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="140" y="246" text-anchor="middle" font-size="12" font-weight="500" fill="var(--_text)" dy="4">CanIf</text></g>
+<g class="node"><rect x="220" y="227" width="120" height="38" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="280" y="246" text-anchor="middle" font-size="12" font-weight="500" fill="var(--_text)" dy="4">CanTp</text></g>
+
+<!-- 行 1（192..300）：LIN ECU 抽象层 -->
+<g class="subgraph">
+  <rect x="460" y="192" width="300" height="108" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="460" y="192" width="300" height="28" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="472" y="206" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.2">ECU 抽象层</text>
+</g>
+<g class="node"><rect x="480" y="228" width="260" height="62" fill="#d97757" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="610" y="251" text-anchor="middle" font-size="13" font-weight="600" fill="#fff"><tspan x="610" dy="-3">LinIf</tspan><tspan x="610" dy="14" font-size="10" font-weight="400">Master Task · 调度表切换 · LinTp · 休眠唤醒</tspan></text></g>
+
+<!-- 行 2（318..398）：CAN MCAL 虚框（内缩 20，与 LIN MCAL 镜像） -->
+<rect x="80" y="318" width="260" height="80" fill="none" stroke="var(--_text-muted)" stroke-width="1" stroke-dasharray="5 3" />
+<text x="92" y="332" font-size="10" fill="var(--_text-muted)" dy="3">MCAL</text>
+<g class="node"><rect x="100" y="354" width="220" height="38" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="210" y="373" text-anchor="middle" font-size="12" font-weight="500" fill="var(--_text)" dy="4">CanDrv</text></g>
+
+<!-- 行 2（318..398）：LIN MCAL -->
+<g class="subgraph">
+  <rect x="480" y="318" width="260" height="80" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="480" y="318" width="260" height="28" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="492" y="332" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.2">MCAL</text>
+</g>
+<g class="node"><rect x="500" y="354" width="220" height="38" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="610" y="373" text-anchor="middle" font-size="12" font-weight="500" fill="var(--_text)" dy="4">LinDrv（UART + LIN 收发器）</text></g>
+
+<!-- 行 3（412..522）：CAN 状态/网络管理 虚框，注释移到右上角给底部让出走线通道 -->
+<rect x="60" y="412" width="300" height="110" fill="none" stroke="var(--_text-muted)" stroke-width="1" stroke-dasharray="5 3" />
+<text x="72" y="426" font-size="10" fill="var(--_text-muted)" dy="3">状态/网络管理</text>
+<text x="348" y="426" text-anchor="end" font-size="10" fill="var(--_text-muted)" dy="3">Bus-Off 恢复 / 周期 NM 协调</text>
+<g class="node"><rect x="80" y="436" width="120" height="38" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="140" y="455" text-anchor="middle" font-size="12" font-weight="500" fill="var(--_text)" dy="4">CanSM</text></g>
+<g class="node"><rect x="220" y="436" width="120" height="38" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="280" y="455" text-anchor="middle" font-size="12" font-weight="500" fill="var(--_text)" dy="4">CanNm</text></g>
+
+<!-- 行 3（412..522）：LIN 状态/网络管理 -->
+<g class="subgraph">
+  <rect x="460" y="412" width="300" height="110" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="460" y="412" width="300" height="28" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="472" y="426" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.2">状态/网络管理</text>
+</g>
+<g class="node"><rect x="480" y="458" width="120" height="38" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="540" y="477" text-anchor="middle" font-size="12" font-weight="500" fill="var(--_text)" dy="4">LinSM</text></g>
+<g class="node"><rect x="620" y="458" width="120" height="38" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="680" y="477" text-anchor="middle" font-size="12" font-weight="500" fill="var(--_text)" dy="4">LinNm</text></g>
+
+<!-- 对照虚线箭头 CAN → LIN（全部绕开方框走线） -->
+<polyline points="140,265 140,278 478,278" fill="none" stroke="var(--_text-muted)" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#arrowhead)" />
+<polyline points="340,246 478,246" fill="none" stroke="var(--_text-muted)" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#arrowhead)" />
+<polyline points="320,373 498,373" fill="none" stroke="var(--_text-muted)" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#arrowhead)" />
+<polyline points="140,474 140,486 478,486" fill="none" stroke="var(--_text-muted)" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#arrowhead)" />
+<polyline points="280,474 280,506 610,506 610,486 618,486" fill="none" stroke="var(--_text-muted)" stroke-width="1" stroke-dasharray="2 3" stroke-opacity="0.75" marker-end="url(#arrowhead)" />
+<text x="415" y="268" text-anchor="middle" font-size="9" fill="var(--_text-muted)" dy="3">对应</text>
+<text x="405" y="358" text-anchor="middle" font-size="9" fill="var(--_text-muted)" dy="3">对应</text>
+</svg>

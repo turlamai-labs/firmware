@@ -1,0 +1,93 @@
+<svg width="650" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="Inter, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="headerGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="540" fill="#FAFAF8" rx="8"/>
+
+  <!-- Title -->
+  <text x="480" y="38" text-anchor="middle" font-size="18" font-weight="700" fill="#1A1A1A">AUTOSAR 分层架构 · 智驾域控 MCU 软件全栈</text>
+
+  <!-- SWC Layer (Top) -->
+  <rect x="40" y="55" width="880" height="100" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="60" y="78" font-size="13" font-weight="700" fill="#92400E">SWC · 软件组件层</text>
+  <rect x="60" y="90" width="160" height="50" rx="4" fill="#FDE68A" stroke="#D97706" stroke-width="1"/>
+  <text x="140" y="118" text-anchor="middle" font-size="12" font-weight="600" fill="#78350F">OTA Manager</text>
+  <rect x="240" y="90" width="160" height="50" rx="4" fill="#FDE68A" stroke="#D97706" stroke-width="1"/>
+  <text x="320" y="118" text-anchor="middle" font-size="12" font-weight="600" fill="#78350F">电源管理状态机</text>
+  <rect x="420" y="90" width="180" height="50" rx="4" fill="#FDE68A" stroke="#D97706" stroke-width="1"/>
+  <text x="510" y="118" text-anchor="middle" font-size="12" font-weight="600" fill="#78350F">MCU-SOC 交互</text>
+  <rect x="620" y="90" width="140" height="50" rx="4" fill="#FDE68A" stroke="#D97706" stroke-width="1"/>
+  <text x="690" y="118" text-anchor="middle" font-size="12" font-weight="600" fill="#78350F">SWC N...</text>
+  <text x="840" y="118" text-anchor="middle" font-size="11" fill="#92400E">面向业务逻辑</text>
+
+  <!-- BSW Layer (Middle) -->
+  <rect x="40" y="170" width="880" height="210" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="60" y="193" font-size="13" font-weight="700" fill="#1E40AF">BSW · 基础软件层</text>
+
+  <!-- BSW Sub-sections -->
+  <!-- 通信栈 -->
+  <rect x="60" y="205" width="200" height="70" rx="4" fill="#BFDBFE" stroke="#2563EB" stroke-width="1"/>
+  <text x="160" y="225" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">通信栈</text>
+  <text x="160" y="245" text-anchor="middle" font-size="10" fill="#1E3A8A">CanIf + PDU Router + COM</text>
+  <text x="160" y="262" text-anchor="middle" font-size="10" fill="#1E3A8A">CanTp（ISO 15765-2）</text>
+
+  <!-- 诊断栈 -->
+  <rect x="275" y="205" width="170" height="70" rx="4" fill="#BFDBFE" stroke="#2563EB" stroke-width="1"/>
+  <text x="360" y="225" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">诊断栈</text>
+  <text x="360" y="245" text-anchor="middle" font-size="10" fill="#1E3A8A">DCM + DEM</text>
+  <text x="360" y="262" text-anchor="middle" font-size="10" fill="#1E3A8A">UDS / DTC 管理</text>
+
+  <!-- 存储栈 -->
+  <rect x="460" y="205" width="140" height="70" rx="4" fill="#BFDBFE" stroke="#2563EB" stroke-width="1"/>
+  <text x="530" y="225" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">存储栈</text>
+  <text x="530" y="245" text-anchor="middle" font-size="10" fill="#1E3A8A">NvM + Fee</text>
+  <text x="530" y="262" text-anchor="middle" font-size="10" fill="#1E3A8A">EEPROM Emulation</text>
+
+  <!-- NM -->
+  <rect x="615" y="205" width="100" height="70" rx="4" fill="#BFDBFE" stroke="#2563EB" stroke-width="1"/>
+  <text x="665" y="225" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">NM</text>
+  <text x="665" y="245" text-anchor="middle" font-size="10" fill="#1E3A8A">网络管理</text>
+  <text x="665" y="262" text-anchor="middle" font-size="10" fill="#1E3A8A">状态机 + BusOff</text>
+
+  <!-- 以太网栈 -->
+  <rect x="60" y="290" width="655" height="75" rx="4" fill="#93C5FD" stroke="#2563EB" stroke-width="1"/>
+  <text x="387" y="312" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">以太网全栈</text>
+  <text x="130" y="332" text-anchor="middle" font-size="9" fill="#1E3A8A">EthIf</text>
+  <text x="220" y="332" text-anchor="middle" font-size="9" fill="#1E3A8A">TcpIp</text>
+  <text x="300" y="332" text-anchor="middle" font-size="9" fill="#1E3A8A">SoAd</text>
+  <text x="370" y="332" text-anchor="middle" font-size="9" fill="#1E3A8A">PduR</text>
+  <text x="430" y="332" text-anchor="middle" font-size="9" fill="#1E3A8A">COM</text>
+  <text x="490" y="332" text-anchor="middle" font-size="9" fill="#1E3A8A">VLAN</text>
+  <text x="550" y="332" text-anchor="middle" font-size="9" fill="#1E3A8A">DoIP</text>
+  <text x="610" y="332" text-anchor="middle" font-size="9" fill="#1E3A8A">EthTSyn</text>
+  <text x="675" y="332" text-anchor="middle" font-size="9" fill="#1E3A8A">SOME/IP</text>
+  <text x="387" y="352" text-anchor="middle" font-size="9" fill="#1E3A8A">EthSM · XCP · NM</text>
+
+  <!-- BSW annotation -->
+  <text x="800" y="280" text-anchor="middle" font-size="11" fill="#1E40AF" font-weight="600">方案选型</text>
+  <text x="800" y="298" text-anchor="middle" font-size="11" fill="#1E40AF" font-weight="600">核心分歧点</text>
+
+  <!-- MCAL Layer (Bottom) -->
+  <rect x="40" y="395" width="880" height="100" rx="6" fill="#D1FAE5" stroke="#059669" stroke-width="1.5"/>
+  <text x="60" y="418" font-size="13" font-weight="700" fill="#065F46">MCAL · 微控制器抽象层</text>
+  <text x="110" y="448" font-size="11" fill="#065F46" font-weight="600">CAN</text>
+  <text x="200" y="448" font-size="11" fill="#065F46" font-weight="600">ADC</text>
+  <text x="280" y="448" font-size="11" fill="#065F46" font-weight="600">Flash (FLS)</text>
+  <text x="400" y="448" font-size="11" fill="#065F46" font-weight="600">WD</text>
+  <text x="470" y="448" font-size="11" fill="#065F46" font-weight="600">UART</text>
+  <text x="560" y="448" font-size="11" fill="#065F46" font-weight="600">Eth + EthTrcv</text>
+  <text x="700" y="448" font-size="11" fill="#065F46" font-weight="600">GPT (Timer)</text>
+  <text x="820" y="448" font-size="11" fill="#065F46" font-weight="600">GPIO</text>
+  <text x="480" y="478" text-anchor="middle" font-size="10" fill="#065F46">芯片厂商提供基础实现 · 工程师根据硬件设计做参数配置</text>
+
+  <!-- Bottom annotation -->
+  <rect x="40" y="510" width="430" height="22" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+  <text x="255" y="525" text-anchor="middle" font-size="11" fill="#92400E" font-weight="600">方案 A = 配置驱动（VECTOR MICROSAR / DaVinci Configurator）</text>
+  <rect x="490" y="510" width="430" height="22" rx="4" fill="#FEE2E2" stroke="#DC2626" stroke-width="1"/>
+  <text x="705" y="525" text-anchor="middle" font-size="11" fill="#991B1B" font-weight="600">方案 B = 实现驱动（自研协议栈 / lwIP / FreeRTOS）</text>
+</svg>

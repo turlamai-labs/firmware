@@ -1,0 +1,75 @@
+<svg width="650" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 380" font-family="PingFang SC,Microsoft YaHei,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10z" fill="#4a4a4a"/>
+    </marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10z" fill="#d97757"/>
+    </marker>
+  </defs>
+  <rect width="700" height="380" fill="#f8f6f3"/>
+
+  <!-- Actor boxes -->
+  <rect x="105" y="20" width="140" height="42" rx="12" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="175" y="46" fill="#1a1a1a" font-size="11" font-weight="600" text-anchor="middle">Service Provider</text>
+
+  <rect x="455" y="20" width="140" height="42" rx="12" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="525" y="46" fill="#1a1a1a" font-size="11" font-weight="600" text-anchor="middle">Service Consumer</text>
+
+  <!-- Lifelines -->
+  <line x1="175" y1="62" x2="175" y2="365" stroke="#4a4a4a" stroke-width="1" stroke-dasharray="6,4"/>
+  <line x1="525" y1="62" x2="525" y2="365" stroke="#4a4a4a" stroke-width="1" stroke-dasharray="6,4"/>
+
+  <!-- 1. Offer Service (broadcast) -->
+  <rect x="175" y="80" width="10" height="24" rx="2" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1"/>
+  <rect x="525" y="80" width="10" height="24" rx="2" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1"/>
+  <circle cx="140" cy="92" r="9" fill="#d97757" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="140" y="95" fill="#fff" font-size="7" font-weight="600" text-anchor="middle">1</text>
+  <line x1="185" y1="92" x2="519" y2="92" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="352" y="85" fill="#1a1a1a" font-size="9" font-weight="600" text-anchor="middle">Offer Service</text>
+  <text x="352" y="104" fill="#6a6a6a" font-size="7" text-anchor="middle">"我提供 VehicleService"</text>
+
+  <!-- 2. Find / Subscribe -->
+  <rect x="175" y="140" width="10" height="24" rx="2" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1"/>
+  <rect x="525" y="140" width="10" height="24" rx="2" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1"/>
+  <circle cx="560" cy="152" r="9" fill="#d97757" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="560" y="155" fill="#fff" font-size="7" font-weight="600" text-anchor="middle">2</text>
+  <line x1="519" y1="152" x2="185" y2="152" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="352" y="145" fill="#1a1a1a" font-size="9" font-weight="600" text-anchor="middle">Find / Subscribe Event</text>
+  <text x="352" y="164" fill="#6a6a6a" font-size="7" text-anchor="middle">"我要订阅车速变化"</text>
+
+  <!-- 3. Subscribe ACK -->
+  <rect x="175" y="196" width="10" height="24" rx="2" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1"/>
+  <rect x="525" y="196" width="10" height="24" rx="2" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1"/>
+  <circle cx="140" cy="208" r="9" fill="#d97757" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="140" y="211" fill="#fff" font-size="7" font-weight="600" text-anchor="middle">3</text>
+  <line x1="185" y1="208" x2="519" y2="208" stroke="#4a4a4a" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#a)"/>
+  <text x="352" y="201" fill="#1a1a1a" font-size="9" font-weight="600" text-anchor="middle">Subscribe ACK</text>
+  <text x="352" y="220" fill="#6a6a6a" font-size="7" text-anchor="middle">"订阅成功"</text>
+
+  <!-- 4. Event Notification (periodic) -->
+  <rect x="175" y="252" width="10" height="24" rx="2" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1"/>
+  <rect x="525" y="252" width="10" height="24" rx="2" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1"/>
+  <circle cx="140" cy="264" r="9" fill="#d97757" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="140" y="267" fill="#fff" font-size="7" font-weight="600" text-anchor="middle">4</text>
+  <line x1="185" y1="264" x2="519" y2="264" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="352" y="257" fill="#1a1a1a" font-size="9" font-weight="600" text-anchor="middle">Event Notification</text>
+  <text x="352" y="276" fill="#6a6a6a" font-size="7" text-anchor="middle">"车速 = 120 km/h"（周期性推送）</text>
+
+  <!-- Loop indicator -->
+  <rect x="310" y="278" width="90" height="16" rx="4" fill="none" stroke="#4a4a4a" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <text x="355" y="290" fill="#6a6a6a" font-size="7" text-anchor="middle">重复步骤 ④</text>
+
+  <!-- 5. Stop Offer (provider offline) -->
+  <rect x="175" y="310" width="10" height="24" rx="2" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1"/>
+  <rect x="525" y="310" width="10" height="24" rx="2" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1"/>
+  <circle cx="140" cy="322" r="9" fill="#d97757" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="140" y="325" fill="#fff" font-size="7" font-weight="600" text-anchor="middle">5</text>
+  <line x1="185" y1="322" x2="519" y2="322" stroke="#d97757" stroke-width="1.5" marker-end="url(#ao)"/>
+  <text x="352" y="315" fill="#1a1a1a" font-size="9" font-weight="600" text-anchor="middle">Stop Offer</text>
+  <text x="352" y="334" fill="#d97757" font-size="7" text-anchor="middle">"Provider 下线 → Consumer 自动感知"</text>
+
+  <!-- Bottom note -->
+  <rect x="60" y="352" width="580" height="22" rx="4" fill="none" stroke="#4a4a4a" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <text x="350" y="367" fill="#6a6a6a" font-size="8" text-anchor="middle">运行时动态发现 — 编译时不需要知道服务在哪，这是 SOA 与信号模型的根本区别</text>
+</svg>

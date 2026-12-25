@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 900 880" font-family="PingFang SC, Microsoft YaHei, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a4a4a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="880" fill="#f8f6f3"/>
+
+  <text x="450" y="28" text-anchor="middle" font-size="12" font-weight="600" fill="#1a1a1a">Secure Boot 分层信任链：从改不了的起点逐级验证到应用</text>
+
+  <!-- OTP note left -->
+  <rect x="40" y="86" width="150" height="64" rx="8" fill="#f4e4c1" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="115" y="110" text-anchor="middle" font-size="8.5" font-weight="600" fill="#1a1a1a">OTP 锁定</text>
+  <text x="115" y="128" text-anchor="middle" font-size="8" fill="#6a6a6a">复位向量钉死，JTAG/UART</text>
+  <text x="115" y="143" text-anchor="middle" font-size="8" fill="#6a6a6a">改不走启动路径</text>
+  <line x1="194" y1="130" x2="264" y2="150" stroke="#4a4a4a" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- start -->
+  <rect x="300" y="52" width="300" height="46" rx="23" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="450" y="80" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1a1a1a">上电复位</text>
+
+  <line x1="450" y1="98" x2="450" y2="122" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- root -->
+  <rect x="270" y="126" width="360" height="56" rx="12" fill="#e8e6e3" stroke="#d97757" stroke-width="2"/>
+  <text x="450" y="150" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1a1a1a">信任根：ROM / Bootmanager（不可改）</text>
+  <text x="450" y="170" text-anchor="middle" font-size="8.5" fill="#6a6a6a">密钥槽：BOOT_MAC_KEY + BOOT_MAC 产线注入</text>
+
+  <line x1="450" y1="182" x2="450" y2="206" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- verify bootloader -->
+  <rect x="270" y="210" width="360" height="56" rx="12" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="450" y="234" text-anchor="middle" font-size="9" font-weight="600" fill="#1a1a1a">SHE/HSM 总线主读 Bootloader 区，算 CMAC</text>
+  <text x="450" y="254" text-anchor="middle" font-size="8.5" fill="#6a6a6a">安全硬件自己读 Flash，不经主核转手</text>
+
+  <line x1="450" y1="266" x2="450" y2="290" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- decision 1 -->
+  <polygon points="450,294 545,340 450,386 355,340" fill="#d97757" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="450" y="345" text-anchor="middle" font-size="9" font-weight="600" fill="#ffffff">等于 BOOT_MAC？</text>
+
+  <!-- no branch -->
+  <line x1="545" y1="340" x2="660" y2="340" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="570" y="332" font-size="8.5" fill="#1a1a1a">否</text>
+  <rect x="664" y="308" width="200" height="64" rx="12" fill="#e8e6e3" stroke="#d97757" stroke-width="1.5"/>
+  <text x="764" y="333" text-anchor="middle" font-size="8.5" font-weight="600" fill="#1a1a1a">停在 Bootmanager</text>
+  <text x="764" y="351" text-anchor="middle" font-size="8" fill="#6a6a6a">受保护密钥保持锁定</text>
+  <text x="764" y="367" text-anchor="middle" font-size="8" fill="#6a6a6a">事件上报，进安全状态</text>
+
+  <line x1="450" y1="386" x2="450" y2="410" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="462" y="404" font-size="8.5" fill="#1a1a1a">是，跳转</text>
+
+  <!-- bootloader verifies app -->
+  <rect x="270" y="414" width="360" height="56" rx="12" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="450" y="438" text-anchor="middle" font-size="9" font-weight="600" fill="#1a1a1a">Bootloader：KEY1 对 Application 区算 CMAC</text>
+  <text x="450" y="458" text-anchor="middle" font-size="8.5" fill="#6a6a6a">与镜像尾部预存校验值比对，可分段边验边启</text>
+
+  <line x1="450" y1="470" x2="450" y2="494" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- decision 2 -->
+  <polygon points="450,498 545,544 450,590 355,544" fill="#d97757" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="450" y="549" text-anchor="middle" font-size="9" font-weight="600" fill="#ffffff">与预存 CMAC 匹配？</text>
+
+  <!-- no branch -->
+  <line x1="545" y1="544" x2="660" y2="544" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="570" y="536" font-size="8.5" fill="#1a1a1a">否</text>
+  <rect x="664" y="512" width="200" height="64" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="764" y="537" text-anchor="middle" font-size="8.5" font-weight="600" fill="#1a1a1a">降级运行 / 记 DTC</text>
+  <text x="764" y="555" text-anchor="middle" font-size="8" fill="#6a6a6a">锁定刷写与诊断解锁</text>
+  <text x="764" y="571" text-anchor="middle" font-size="8" fill="#6a6a6a">后台尝试自愈</text>
+
+  <line x1="450" y1="590" x2="450" y2="614" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="462" y="608" font-size="8.5" fill="#1a1a1a">是</text>
+
+  <!-- run -->
+  <rect x="270" y="618" width="360" height="56" rx="12" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="450" y="642" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1a1a1a">运行可信应用</text>
+  <text x="450" y="662" text-anchor="middle" font-size="8.5" fill="#6a6a6a">解锁受启动保护的密钥槽，SecOC / 诊断正常开工</text>
+
+  <!-- upgrade loop -->
+  <rect x="80" y="716" width="740" height="110" rx="4" fill="none" stroke="#4a4a4a" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="80" y="716" width="70" height="18" rx="4" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="115" y="729" text-anchor="middle" font-size="8" font-weight="600" fill="#1a1a1a">升级闭环</text>
+  <text x="450" y="754" text-anchor="middle" font-size="8.5" fill="#1a1a1a">构建：工具对最终镜像用 KEY1 算 CMAC → 写入 hex 约定地址</text>
+  <text x="450" y="776" text-anchor="middle" font-size="8.5" fill="#1a1a1a">刷写：镜像与 CMAC 成对烧入 → 下次上电 Bootloader 重算比对</text>
+  <text x="450" y="806" text-anchor="middle" font-size="8.5" fill="#d97757" font-weight="600">镜像单飞 = 启动拦截；验证失败策略（拒跑 / 降级 / 延迟）必须提前定义</text>
+
+  <text x="450" y="854" text-anchor="middle" font-size="9" fill="#6a6a6a">CMAC 方案快但验证方持钥；签名方案慢但 ECU 只存公钥——域控 SoC 走 fuse + 逐级验签路线</text>
+</svg>

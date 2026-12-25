@@ -1,0 +1,64 @@
+<svg width="650" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 560" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4a4a4a"/>
+    </marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="820" height="560" fill="#f8f6f3"/>
+
+  <!-- title -->
+  <text x="410" y="32" font-size="13" font-weight="600" fill="#1a1a1a" text-anchor="middle">AUTOSAR 分层架构与 MCAL 的位置</text>
+  <text x="410" y="50" font-size="9" fill="#6a6a6a" text-anchor="middle">依赖方向严格自上而下，MCAL 是最贴近硅片的一层</text>
+
+  <!-- Layer 1: Application (SWC) -->
+  <rect x="80" y="72" width="660" height="58" rx="12" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="110" y="96" font-size="11" font-weight="600" fill="#1a1a1a">应用层 (Application Layer)</text>
+  <text x="110" y="114" font-size="9" fill="#1a1a1a">SWC 软件组件 · 通过 Port 接口通信 · 与硬件完全无关</text>
+  <text x="708" y="106" font-size="9" fill="#6a6a6a" text-anchor="end">业务逻辑</text>
+
+  <!-- arrow down -->
+  <line x1="410" y1="132" x2="410" y2="150" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Layer 2: RTE -->
+  <rect x="80" y="154" width="660" height="58" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="110" y="178" font-size="11" font-weight="600" fill="#1a1a1a">RTE 运行时环境 (Runtime Environment)</text>
+  <text x="110" y="196" font-size="9" fill="#1a1a1a">VFB 的 ECU 级实例化 · 通信路由 · Runnable 调度</text>
+  <text x="708" y="188" font-size="9" fill="#6a6a6a" text-anchor="end">虚拟总线</text>
+
+  <line x1="410" y1="214" x2="410" y2="232" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Layer 3: BSW (container) -->
+  <rect x="60" y="236" width="700" height="220" rx="14" fill="none" stroke="#4a4a4a" stroke-width="1.5" stroke-dasharray="8,4"/>
+  <text x="74" y="254" font-size="10" font-weight="600" fill="#6a6a6a">基础软件层 BSW (Basic Software)</text>
+
+  <!-- 3a: Service Layer -->
+  <rect x="80" y="262" width="660" height="48" rx="10" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="110" y="282" font-size="11" font-weight="600" fill="#1a1a1a">服务层 (Service Layer)</text>
+  <text x="110" y="300" font-size="9" fill="#1a1a1a">OS · 诊断 DCM/DEM · 网络管理 · 存储管理 NvM · 模式管理 EcuM/BswM</text>
+
+  <!-- 3b: ECU Abstraction -->
+  <rect x="80" y="318" width="660" height="48" rx="10" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="110" y="338" font-size="11" font-weight="600" fill="#1a1a1a">ECU 抽象层 (ECU Abstraction)</text>
+  <text x="110" y="356" font-size="9" fill="#1a1a1a">IoHwAb · CanIf/SpiIf · MemIf · 统一片内外设访问接口</text>
+
+  <!-- 3c: MCAL - highlighted -->
+  <rect x="80" y="374" width="660" height="68" rx="10" fill="#d97757" stroke="#4a4a4a" stroke-width="2"/>
+  <text x="110" y="396" font-size="12" font-weight="700" fill="#ffffff">MCAL 微控制器抽象层 (Microcontroller Abstraction Layer)</text>
+  <text x="110" y="416" font-size="9" fill="#ffffff">直接操作寄存器 · 包装成与芯片无关的标准 API · 本系列的研究对象</text>
+  <text x="110" y="432" font-size="9" fill="#ffffff">MCU 驱动 | I/O 驱动 | 通信驱动 | 存储驱动</text>
+
+  <line x1="410" y1="458" x2="410" y2="476" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Layer 4: Hardware -->
+  <rect x="80" y="480" width="660" height="52" rx="12" fill="#f4e4c1" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="110" y="502" font-size="11" font-weight="600" fill="#1a1a1a">微控制器硬件 (Microcontroller)</text>
+  <text x="110" y="520" font-size="9" fill="#1a1a1a">CPU 核心 · 寄存器 · 外设 (GPIO/ADC/GTM/CAN/...) · Flash/RAM</text>
+  <text x="708" y="512" font-size="9" fill="#6a6a6a" text-anchor="end">硅片</text>
+
+  <!-- side annotation pointing to MCAL -->
+  <line x1="740" y1="408" x2="772" y2="408" stroke="#d97757" stroke-width="1.5"/>
+  <text x="776" y="404" font-size="9" font-weight="600" fill="#d97757">本系列</text>
+  <text x="776" y="416" font-size="9" font-weight="600" fill="#d97757">拆解此处</text>
+</svg>

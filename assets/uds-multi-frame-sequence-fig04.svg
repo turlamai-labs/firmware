@@ -1,0 +1,88 @@
+<svg width="650" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 660" font-family="PingFang SC, Microsoft YaHei, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a4a4a"/>
+    </marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="920" height="660" fill="#f8f6f3"/>
+
+  <!-- title -->
+  <text x="460" y="22" fill="#1a1a1a" font-size="13" font-weight="600" text-anchor="middle">读 DID F187：一次完整的多帧往返</text>
+
+  <!-- actors -->
+  <rect x="60" y="36" width="150" height="50" rx="12" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="135" y="60" fill="#1a1a1a" font-size="13" font-weight="600" text-anchor="middle">诊断仪</text>
+  <text x="135" y="76" fill="#6a6a6a" font-size="9" text-anchor="middle">Tester</text>
+
+  <rect x="710" y="36" width="150" height="50" rx="12" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="785" y="60" fill="#1a1a1a" font-size="13" font-weight="600" text-anchor="middle">ECU</text>
+  <text x="785" y="76" fill="#6a6a6a" font-size="9" text-anchor="middle">目标控制器</text>
+
+  <!-- lifelines -->
+  <line x1="135" y1="86" x2="135" y2="560" stroke="#4a4a4a" stroke-width="1" stroke-dasharray="6,4" stroke-opacity="0.5"/>
+  <line x1="785" y1="86" x2="785" y2="560" stroke="#4a4a4a" stroke-width="1" stroke-dasharray="6,4" stroke-opacity="0.5"/>
+
+  <!-- ============ Message 1: SF request (L->R) ============ -->
+  <rect x="240" y="100" width="440" height="46" rx="8" fill="#ffffff" stroke="#4a4a4a" stroke-width="1"/>
+  <rect x="252" y="109" width="66" height="18" rx="4" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="0.8"/>
+  <text x="285" y="122" fill="#1a1a1a" font-size="10" font-weight="600" text-anchor="middle">单帧 SF</text>
+  <text x="328" y="122" fill="#1a1a1a" font-size="10">请求 SID $22 读 DID F187</text>
+  <text x="252" y="139" fill="#1a1a1a" font-size="12" font-family="Consolas, Menlo, Courier New, monospace">03 22 F1 87 AA AA AA AA</text>
+  <text x="672" y="139" fill="#6a6a6a" font-size="10" text-anchor="end" font-family="Consolas, Menlo, Courier New, monospace">0x701</text>
+  <line x1="140" y1="158" x2="780" y2="158" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <circle cx="115" cy="158" r="10" fill="#d97757"/>
+  <text x="115" y="162" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">1</text>
+
+  <!-- ============ Message 2: FF (R->L) ============ -->
+  <rect x="240" y="195" width="440" height="46" rx="8" fill="#ffffff" stroke="#4a4a4a" stroke-width="1"/>
+  <rect x="252" y="204" width="66" height="18" rx="4" fill="#d97757" stroke="#4a4a4a" stroke-width="0.8"/>
+  <text x="285" y="217" fill="#ffffff" font-size="10" font-weight="600" text-anchor="middle">首帧 FF</text>
+  <text x="328" y="217" fill="#1a1a1a" font-size="10">宣告总长 19 字节</text>
+  <text x="252" y="234" fill="#1a1a1a" font-size="12" font-family="Consolas, Menlo, Courier New, monospace">10 13 62 F1 87 31 32 33</text>
+  <text x="672" y="234" fill="#6a6a6a" font-size="10" text-anchor="end" font-family="Consolas, Menlo, Courier New, monospace">0x709</text>
+  <line x1="780" y1="253" x2="140" y2="253" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <circle cx="805" cy="253" r="10" fill="#d97757"/>
+  <text x="805" y="257" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">2</text>
+
+  <!-- ============ Message 3: FC (L->R) ============ -->
+  <rect x="240" y="290" width="440" height="46" rx="8" fill="#ffffff" stroke="#4a4a4a" stroke-width="1"/>
+  <rect x="252" y="299" width="66" height="18" rx="4" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="0.8"/>
+  <text x="285" y="312" fill="#1a1a1a" font-size="10" font-weight="600" text-anchor="middle">流控 FC</text>
+  <text x="328" y="312" fill="#1a1a1a" font-size="10">CTS · BS=0 · STmin=0（不限量全速）</text>
+  <text x="252" y="329" fill="#1a1a1a" font-size="12" font-family="Consolas, Menlo, Courier New, monospace">30 00 00 AA AA AA AA AA</text>
+  <text x="672" y="329" fill="#6a6a6a" font-size="10" text-anchor="end" font-family="Consolas, Menlo, Courier New, monospace">0x701</text>
+  <line x1="140" y1="348" x2="780" y2="348" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <circle cx="115" cy="348" r="10" fill="#d97757"/>
+  <text x="115" y="352" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">3</text>
+
+  <!-- ============ Message 4: CF SN=1 (R->L) ============ -->
+  <rect x="240" y="385" width="440" height="46" rx="8" fill="#ffffff" stroke="#4a4a4a" stroke-width="1"/>
+  <rect x="252" y="394" width="66" height="18" rx="4" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="0.8"/>
+  <text x="285" y="407" fill="#1a1a1a" font-size="10" font-weight="600" text-anchor="middle">连续 CF</text>
+  <text x="328" y="407" fill="#1a1a1a" font-size="10">SN=1 · 搬零件号 4567890</text>
+  <text x="252" y="424" fill="#1a1a1a" font-size="12" font-family="Consolas, Menlo, Courier New, monospace">21 34 35 36 37 38 39 30</text>
+  <text x="672" y="424" fill="#6a6a6a" font-size="10" text-anchor="end" font-family="Consolas, Menlo, Courier New, monospace">0x709</text>
+  <line x1="780" y1="443" x2="140" y2="443" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <circle cx="805" cy="443" r="10" fill="#d97757"/>
+  <text x="805" y="447" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">4</text>
+
+  <!-- ============ Message 5: CF SN=2 (R->L) ============ -->
+  <rect x="240" y="480" width="440" height="46" rx="8" fill="#ffffff" stroke="#4a4a4a" stroke-width="1"/>
+  <rect x="252" y="489" width="66" height="18" rx="4" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="0.8"/>
+  <text x="285" y="502" fill="#1a1a1a" font-size="10" font-weight="600" text-anchor="middle">连续 CF</text>
+  <text x="328" y="502" fill="#1a1a1a" font-size="10">SN=2 · 搬零件号 ABCDEF（末字节 AA 占位）</text>
+  <text x="252" y="519" fill="#1a1a1a" font-size="12" font-family="Consolas, Menlo, Courier New, monospace">22 41 42 43 44 45 46 AA</text>
+  <text x="672" y="519" fill="#6a6a6a" font-size="10" text-anchor="end" font-family="Consolas, Menlo, Courier New, monospace">0x709</text>
+  <line x1="780" y1="538" x2="140" y2="538" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <circle cx="805" cy="538" r="10" fill="#d97757"/>
+  <text x="805" y="542" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">5</text>
+
+  <!-- summary -->
+  <rect x="110" y="578" width="700" height="48" rx="8" fill="#f4e4c1" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="460" y="600" fill="#1a1a1a" font-size="10.5" text-anchor="middle">拼回完整响应 = <tspan font-family="Consolas, Menlo, Courier New, monospace" font-weight="600">62 F1 87</tspan> + 零件号 <tspan font-family="Consolas, Menlo, Courier New, monospace" font-weight="600">1234567890ABCDEF</tspan>，共 19 字节，与首帧 FF_DL 吻合</text>
+  <text x="460" y="617" fill="#6a6a6a" font-size="9" text-anchor="middle">SID 62 = 服务 $22 的正响应 ·  31…46 为零件号 ASCII 字节</text>
+
+  <!-- title footer -->
+</svg>

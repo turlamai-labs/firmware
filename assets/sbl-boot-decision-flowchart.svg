@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 980 1050" font-family="PingFang SC, Microsoft YaHei, -apple-system, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#4a4a4a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="1050" fill="#f8f6f3"/>
+  <text x="490" y="30" font-size="13" font-weight="600" fill="#1a1a1a" text-anchor="middle">SBL 引导决策流程（LIMIT = 3，可配置）</text>
+
+  <!-- N1 起点 -->
+  <rect x="280" y="60" width="240" height="64" rx="25" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="400" y="86" font-size="11" font-weight="600" fill="#1a1a1a" text-anchor="middle">上电 / 复位</text>
+  <text x="400" y="106" font-size="8.5" fill="#6a6a6a" text-anchor="middle">ROM 从 0x0 加载 SBL</text>
+
+  <!-- N2 读引导记录 -->
+  <rect x="280" y="168" width="240" height="52" rx="12" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="400" y="199" font-size="10" fill="#1a1a1a" text-anchor="middle">读引导扇区最新有效记录</text>
+
+  <!-- D1 记录存在？ -->
+  <polygon points="330,268 400,240 470,268 400,296" fill="#d97757" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="400" y="273" font-size="9" fill="#1a1a1a" text-anchor="middle">记录存在？</text>
+
+  <!-- N3 扫描回退 -->
+  <rect x="560" y="232" width="250" height="72" rx="12" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="685" y="256" font-size="10" font-weight="600" fill="#1a1a1a" text-anchor="middle">扫描回退</text>
+  <text x="685" y="276" font-size="8.5" fill="#1a1a1a" text-anchor="middle">槽 A 清单头有效→A，否则槽 B</text>
+  <text x="685" y="293" font-size="8.5" fill="#6a6a6a" text-anchor="middle">都无效→安全驻留</text>
+
+  <!-- D2 清单头有效？ -->
+  <polygon points="315,398 400,366 485,398 400,430" fill="#d97757" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="400" y="395" font-size="9" fill="#1a1a1a" text-anchor="middle">活动面清单头有效？</text>
+
+  <!-- D3 已确认？ -->
+  <polygon points="315,528 400,496 485,528 400,560" fill="#d97757" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="400" y="533" font-size="9" fill="#1a1a1a" text-anchor="middle">活动面已确认？</text>
+
+  <!-- N4 载荷复验 -->
+  <rect x="595" y="492" width="200" height="72" rx="12" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="695" y="516" font-size="9.5" font-weight="600" fill="#1a1a1a" text-anchor="middle">载荷 CRC32 全量复验</text>
+  <text x="695" y="536" font-size="8.5" fill="#6a6a6a" text-anchor="middle">仅未确认面引导时执行</text>
+  <text x="695" y="553" font-size="8.5" fill="#6a6a6a" text-anchor="middle">拦截写入后位翻转/掉电损坏</text>
+
+  <!-- N5 计数+1 -->
+  <rect x="595" y="608" width="200" height="48" rx="12" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="695" y="637" font-size="9.5" fill="#1a1a1a" text-anchor="middle">boot_fail_cnt + 1 持久化</text>
+
+  <!-- D4 计数≥3？ -->
+  <polygon points="620,700 695,668 770,700 695,732" fill="#d97757" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="695" y="705" font-size="9" fill="#1a1a1a" text-anchor="middle">计数 ≥ 3？</text>
+
+  <!-- N6 换面总线 -->
+  <rect x="460" y="800" width="440" height="92" rx="12" fill="#f4e4c1" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="680" y="826" font-size="10" font-weight="600" fill="#1a1a1a" text-anchor="middle">换面 / 选定引导面（只写引导记录，不碰 FPGA 记录）</text>
+  <text x="680" y="850" font-size="8.5" fill="#1a1a1a" text-anchor="middle">另一面 confirmed 且有效 → 引导；无可退面 → 引导活动面，计数封顶</text>
+  <text x="680" y="870" font-size="8.5" fill="#6a6a6a" text-anchor="middle">双面都无效 → 安全驻留，等待产线烧录工具重烧</text>
+
+  <!-- N7 装载 -->
+  <rect x="200" y="820" width="240" height="64" rx="12" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="320" y="846" font-size="9.5" fill="#1a1a1a" text-anchor="middle">解析 ELF → 装载 RAM → 跳转</text>
+  <text x="320" y="866" font-size="8.5" fill="#6a6a6a" text-anchor="middle">APP 复位向量</text>
+
+  <!-- N8 终点 -->
+  <rect x="230" y="960" width="180" height="52" rx="25" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="320" y="991" font-size="10" fill="#1a1a1a" text-anchor="middle">APP 运行 → 启动确认</text>
+
+  <!-- 连线 -->
+  <line x1="400" y1="124" x2="400" y2="168" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="400" y1="220" x2="400" y2="240" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <line x1="470" y1="268" x2="560" y2="268" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="502" y="260" font-size="8.5" fill="#1a1a1a" text-anchor="middle">无</text>
+
+  <line x1="400" y1="296" x2="400" y2="366" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="412" y="330" font-size="8.5" fill="#1a1a1a" text-anchor="start">有</text>
+
+  <path d="M485,398 L532,398 L532,800" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="506" y="390" font-size="8.5" fill="#1a1a1a" text-anchor="middle">无效</text>
+
+  <line x1="400" y1="430" x2="400" y2="496" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="415" y="462" font-size="8.5" fill="#1a1a1a" text-anchor="start">有效</text>
+
+  <path d="M400,560 L400,770 L320,770 L320,820" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="412" y="640" font-size="8.5" fill="#1a1a1a" text-anchor="start">confirmed（计数清零）</text>
+
+  <line x1="485" y1="528" x2="595" y2="528" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="540" y="520" font-size="8" fill="#1a1a1a" text-anchor="middle">unconfirmed</text>
+
+  <line x1="695" y1="564" x2="695" y2="608" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="708" y="590" font-size="8.5" fill="#1a1a1a" text-anchor="start">通过</text>
+
+  <path d="M795,528 L860,528 L860,800" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="826" y="520" font-size="8.5" fill="#1a1a1a" text-anchor="middle">失败</text>
+
+  <line x1="695" y1="656" x2="695" y2="668" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <line x1="695" y1="732" x2="695" y2="800" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="708" y="768" font-size="8.5" fill="#1a1a1a" text-anchor="start">是</text>
+
+  <path d="M620,700 L420,700 L420,820" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="600" y="692" font-size="8.5" fill="#1a1a1a" text-anchor="middle">否</text>
+
+  <line x1="440" y1="840" x2="460" y2="840" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="460" y1="868" x2="440" y2="868" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <line x1="320" y1="884" x2="320" y2="960" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <path d="M810,268 L920,268 L920,780 L800,780 L800,800" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="868" y="772" font-size="8" fill="#6a6a6a" text-anchor="middle">选有效槽引导</text>
+</svg>

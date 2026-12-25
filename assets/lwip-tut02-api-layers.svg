@@ -1,0 +1,68 @@
+<svg width="650" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 640" font-family='"PingFang SC","Microsoft YaHei",-apple-system,sans-serif'>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#4a4a4a"/>
+    </marker>
+    <marker id="arrow-gray" markerWidth="10" markerHeight="8" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#6a6a6a"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="980" height="640" fill="#f8f6f3"/>
+
+  <!-- 标题 -->
+  <text x="490" y="36" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a1a">lwIP 三层 API</text>
+
+  <!-- 应用代码 -->
+  <rect x="390" y="60" width="200" height="46" rx="8" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="490" y="88" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">应用代码</text>
+
+  <!-- 应用 → 三路 分叉线 -->
+  <line x1="490" y1="106" x2="490" y2="148" stroke="#4a4a4a" stroke-width="1.5"/>
+  <line x1="230" y1="148" x2="750" y2="148" stroke="#4a4a4a" stroke-width="1.5"/>
+  <line x1="230" y1="148" x2="230" y2="196" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="490" y1="148" x2="490" y2="196" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="750" y1="148" x2="750" y2="196" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 三路 API 框 -->
+  <rect x="120" y="200" width="220" height="48" rx="8" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="230" y="220" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">Socket API</text>
+  <text x="230" y="236" text-anchor="middle" font-size="9" fill="#1a1a1a">sockets.c</text>
+
+  <rect x="380" y="200" width="220" height="48" rx="8" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="490" y="220" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">Netconn API</text>
+  <text x="490" y="236" text-anchor="middle" font-size="9" fill="#1a1a1a">api_lib.c / api_msg.c</text>
+
+  <rect x="640" y="200" width="220" height="48" rx="8" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="750" y="220" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">RAW / Callback API</text>
+  <text x="750" y="236" text-anchor="middle" font-size="9" fill="#1a1a1a">tcp.c / udp.c</text>
+
+  <!-- 嵌套关系虚线标注（框间间隙） -->
+  <text x="360" y="268" text-anchor="middle" font-size="8" fill="#6a6a6a">Socket 建在</text>
+  <text x="360" y="280" text-anchor="middle" font-size="8" fill="#6a6a6a">Netconn 上</text>
+  <text x="620" y="268" text-anchor="middle" font-size="8" fill="#6a6a6a">Netconn 建在</text>
+  <text x="620" y="280" text-anchor="middle" font-size="8" fill="#6a6a6a">RAW 上</text>
+
+  <!-- 三路汇聚到核心协议层 -->
+  <line x1="230" y1="248" x2="230" y2="298" stroke="#4a4a4a" stroke-width="1.5"/>
+  <line x1="490" y1="248" x2="490" y2="298" stroke="#4a4a4a" stroke-width="1.5"/>
+  <line x1="750" y1="248" x2="750" y2="298" stroke="#4a4a4a" stroke-width="1.5"/>
+  <line x1="230" y1="298" x2="750" y2="298" stroke="#4a4a4a" stroke-width="1.5"/>
+  <line x1="490" y1="298" x2="490" y2="336" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 核心协议层 -->
+  <rect x="330" y="340" width="320" height="44" rx="8" fill="#f4e4c1" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="490" y="358" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">核心协议层</text>
+  <text x="490" y="374" text-anchor="middle" font-size="9" fill="#1a1a1a">tcp_pcb / udp_pcb</text>
+
+  <!-- 核心协议层 → netif -->
+  <line x1="490" y1="384" x2="490" y2="456" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- netif -->
+  <rect x="390" y="460" width="200" height="44" rx="8" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="490" y="488" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">netif</text>
+
+  <!-- 底部注释 -->
+  <text x="490" y="548" text-anchor="middle" font-size="8" fill="#6a6a6a">三种 API 在上层各自封装，最终统一汇聚到底层 tcp_pcb / udp_pcb 协议控制块</text>
+</svg>

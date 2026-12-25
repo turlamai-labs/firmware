@@ -1,0 +1,76 @@
+<svg width="650" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" font-family="'PingFang SC','Microsoft YaHei',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a4a4a"/></marker>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a8a8a"/></marker>
+  </defs>
+
+  <rect width="1000" height="480" fill="#f8f6f3"/>
+
+  <!-- 主标题 -->
+  <text x="500" y="36" font-size="18" font-weight="700" fill="#d97757" text-anchor="middle">面向信号 vs 面向服务</text>
+
+  <!-- 分隔线 -->
+  <line x1="500" y1="62" x2="500" y2="468" stroke="#d8d5d0" stroke-width="1.5"/>
+
+  <!-- ===== 左栏:面向信号 · CAN 广播 ===== -->
+  <text x="260" y="76" font-size="13" font-weight="600" fill="#1a1a1a" text-anchor="middle">面向信号 · CAN 广播</text>
+
+  <!-- 生产者 ECU -->
+  <rect x="180" y="98" width="160" height="50" rx="8" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="260" y="128" font-size="11" font-weight="600" fill="#1a1a1a" text-anchor="middle">生产者 ECU</text>
+
+  <!-- 生产者 -> 总线 -->
+  <line x1="260" y1="148" x2="260" y2="236" stroke="#4a4a4a" stroke-width="1.5"/>
+
+  <!-- CAN 总线 -->
+  <line x1="70" y1="238" x2="450" y2="238" stroke="#d97757" stroke-width="6" stroke-linecap="round"/>
+  <text x="78" y="230" font-size="9" font-weight="600" fill="#d97757">CAN 总线</text>
+
+  <!-- 总线 -> 消费者 -->
+  <line x1="95" y1="240" x2="95" y2="356" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="108" y="300" font-size="8" fill="#1a1a1a">需要</text>
+  <line x1="205" y1="240" x2="205" y2="356" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="218" y="300" font-size="8" fill="#1a1a1a">需要</text>
+  <line x1="315" y1="240" x2="315" y2="356" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrowGray)"/>
+  <text x="328" y="300" font-size="8" fill="#8a8a8a">丢弃</text>
+  <line x1="425" y1="240" x2="425" y2="356" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrowGray)"/>
+  <text x="438" y="300" font-size="8" fill="#8a8a8a">丢弃</text>
+
+  <!-- 消费者 C1-C4 -->
+  <rect x="50" y="358" width="90" height="50" rx="8" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="95" y="388" font-size="11" font-weight="600" fill="#1a1a1a" text-anchor="middle">C1</text>
+  <rect x="160" y="358" width="90" height="50" rx="8" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="205" y="388" font-size="11" font-weight="600" fill="#1a1a1a" text-anchor="middle">C2</text>
+  <rect x="270" y="358" width="90" height="50" rx="8" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="315" y="388" font-size="11" font-weight="600" fill="#6a6a6a" text-anchor="middle">C3</text>
+  <rect x="380" y="358" width="90" height="50" rx="8" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="425" y="388" font-size="11" font-weight="600" fill="#6a6a6a" text-anchor="middle">C4</text>
+
+  <text x="260" y="442" font-size="9" fill="#6a6a6a" text-anchor="middle">周期广播 · 不问需求 · 带宽空转</text>
+
+  <!-- ===== 右栏:面向服务 · SOA 订阅 ===== -->
+  <text x="740" y="76" font-size="13" font-weight="600" fill="#d97757" text-anchor="middle">面向服务 · SOA 订阅</text>
+
+  <!-- 服务提供者 -->
+  <rect x="660" y="98" width="160" height="50" rx="8" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="740" y="128" font-size="11" font-weight="600" fill="#1a1a1a" text-anchor="middle">服务提供者</text>
+
+  <!-- Event:提供者 -> C2(垂直) -->
+  <line x1="740" y1="148" x2="740" y2="356" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="753" y="256" font-size="8" fill="#1a1a1a">Event</text>
+
+  <!-- Event:提供者 -> C1(斜线) -->
+  <line x1="685" y1="148" x2="590" y2="356" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="608" y="246" font-size="8" fill="#1a1a1a">Event</text>
+
+  <!-- 消费者 C1-C3 -->
+  <rect x="535" y="358" width="110" height="50" rx="8" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="590" y="388" font-size="11" font-weight="600" fill="#1a1a1a" text-anchor="middle">C1</text>
+  <rect x="685" y="358" width="110" height="50" rx="8" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="740" y="388" font-size="11" font-weight="600" fill="#1a1a1a" text-anchor="middle">C2</text>
+  <rect x="835" y="358" width="110" height="50" rx="8" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="890" y="388" font-size="11" font-weight="600" fill="#6a6a6a" text-anchor="middle">C3</text>
+  <text x="890" y="426" font-size="8" fill="#8a8a8a" text-anchor="middle">(未订阅)</text>
+
+  <text x="740" y="442" font-size="9" fill="#6a6a6a" text-anchor="middle">按需订阅 · 数据按需流动 · 零浪费</text>
+</svg>

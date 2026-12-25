@@ -1,0 +1,66 @@
+<svg width="650" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" font-family="'PingFang SC','Microsoft YaHei',-apple-system,sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a4a4a"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="500" fill="#f8f6f3"/>
+
+  <text x="600" y="36" text-anchor="middle" font-size="18" font-weight="600" fill="#1a1a1a">FBL 内部架构：一个隔离的微型系统</text>
+  <text x="600" y="58" text-anchor="middle" font-size="11" fill="#6a6a6a">三层内存分区 + 五大功能模块，FBL 与 APP 完全隔离、绝不共存</text>
+
+  <text x="180" y="92" text-anchor="middle" font-size="12" font-weight="600" fill="#6a6a6a">Flash 内存分区</text>
+
+  <rect x="60" y="105" width="260" height="85" rx="10" fill="#d97757" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="190" y="132" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a1a">PBL · Primary Bootloader</text>
+  <text x="190" y="152" text-anchor="middle" font-size="10" fill="#1a1a1a">常驻保底，永不被擦写</text>
+  <text x="190" y="170" text-anchor="middle" font-size="9" fill="#1a1a1a">CAN 通讯 · TPM · DSM</text>
+
+  <rect x="60" y="205" width="260" height="85" rx="10" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="190" y="232" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a1a">SBL · Secondary Bootloader</text>
+  <text x="190" y="252" text-anchor="middle" font-size="10" fill="#1a1a1a">擦写驱动，可更新 / 可下发</text>
+  <text x="190" y="270" text-anchor="middle" font-size="9" fill="#1a1a1a">Flash · EEPROM · Watchdog</text>
+
+  <rect x="60" y="305" width="260" height="85" rx="10" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="190" y="332" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a1a">APP · 应用程序</text>
+  <text x="190" y="352" text-anchor="middle" font-size="10" fill="#1a1a1a">业务逻辑（可被反复刷新）</text>
+
+  <line x1="320" y1="395" x2="320" y2="430" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="190" y="412" text-anchor="middle" font-size="9" fill="#6a6a6a">上电先跑 PBL → 判断 → 跳 SBL/App</text>
+
+  <text x="720" y="92" text-anchor="middle" font-size="12" font-weight="600" fill="#6a6a6a">五大功能模块</text>
+
+  <rect x="420" y="105" width="300" height="52" rx="8" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="570" y="128" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">① 系统启动模块</text>
+  <text x="570" y="146" text-anchor="middle" font-size="9" fill="#6a6a6a">堆栈 · 时钟 · IO 初始化</text>
+
+  <rect x="420" y="167" width="300" height="52" rx="8" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="570" y="190" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">② 外设驱动模块</text>
+  <text x="570" y="208" text-anchor="middle" font-size="9" fill="#6a6a6a">CAN · Flash · EEPROM · Wdog（全轮询）</text>
+
+  <rect x="420" y="229" width="300" height="52" rx="8" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="570" y="252" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">③ 传输层 TPM</text>
+  <text x="570" y="270" text-anchor="middle" font-size="9" fill="#6a6a6a">ISO 15765-2 多帧拆包组包</text>
+
+  <rect x="420" y="291" width="300" height="52" rx="8" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="570" y="314" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">④ 诊断层 DSM</text>
+  <text x="570" y="332" text-anchor="middle" font-size="9" fill="#6a6a6a">ISO 14229 + 15765-3 会话/解锁/擦写</text>
+
+  <rect x="420" y="353" width="300" height="52" rx="8" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="570" y="376" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">⑤ 应用校验模块</text>
+  <text x="570" y="394" text-anchor="middle" font-size="9" fill="#6a6a6a">校验下载数据完整性（最关键）</text>
+
+  <text x="980" y="92" text-anchor="middle" font-size="12" font-weight="600" fill="#6a6a6a">OSI 分层对应</text>
+  <rect x="800" y="105" width="360" height="300" rx="10" fill="none" stroke="#4a4a4a" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="980" y="145" text-anchor="middle" font-size="11" fill="#1a1a1a">应用层 · ISO 14229（UDS）</text>
+  <text x="980" y="175" text-anchor="middle" font-size="11" fill="#1a1a1a">会话层 · ISO 15765-3</text>
+  <line x1="830" y1="195" x2="1130" y2="195" stroke="#4a4a4a" stroke-opacity="0.3"/>
+  <text x="980" y="225" text-anchor="middle" font-size="11" fill="#1a1a1a">传输层 · ISO 15765-2（TPM）</text>
+  <line x1="830" y1="245" x2="1130" y2="245" stroke="#4a4a4a" stroke-opacity="0.3"/>
+  <text x="980" y="275" text-anchor="middle" font-size="11" fill="#1a1a1a">数据链路层 · CAN</text>
+  <text x="980" y="305" text-anchor="middle" font-size="11" fill="#1a1a1a">物理层 · ISO 11898</text>
+  <text x="980" y="360" text-anchor="middle" font-size="9" fill="#6a6a6a">DSM 横跨应用层 + 会话层</text>
+  <text x="980" y="378" text-anchor="middle" font-size="9" fill="#6a6a6a">FBL 只实现刷写所需最小子集</text>
+
+  <text x="600" y="465" text-anchor="middle" font-size="10" fill="#6a6a6a">PBL 永不更新保底 → 哪怕 SBL 坏了，PBL 还能重刷 SBL，再由 SBL 刷 APP</text>
+</svg>

@@ -1,0 +1,77 @@
+<svg width="650" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 680" font-family="PingFang SC, Microsoft YaHei, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d97757"/>
+    </marker>
+  </defs>
+
+  <rect width="1040" height="680" fill="#f8f6f3"/>
+
+  <!-- Title -->
+  <text x="520" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1a1a">三层指导链：从 33.8 MB 元模型，到 928 KB 配料包</text>
+  <text x="520" y="60" text-anchor="middle" font-size="11" fill="#6a6a6a">AUTOSAR 用一条逐级物化的流水线，把「整个世界」收敛成「这颗 ECU 要用的那点东西」</text>
+
+  <!-- ============ Three layers, top-to-bottom shrinking ============ -->
+
+  <!-- Layer 1: MMOD (largest) -->
+  <rect x="70" y="100" width="900" height="120" rx="12" fill="#a8c5e6" fill-opacity="0.32" stroke="#4a4a4a" stroke-width="1.8"/>
+  <rect x="70" y="100" width="180" height="120" rx="12" fill="#a8c5e6" fill-opacity="0.7" stroke="#4a4a4a" stroke-width="1.8"/>
+  <text x="160" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1a1a">MMOD</text>
+  <text x="160" y="155" text-anchor="middle" font-size="10" fill="#6a6a6a">元模型</text>
+  <text x="160" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#d97757">33.8 MB</text>
+  <text x="160" y="200" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#6a6a6a">机器可读</text>
+
+  <text x="290" y="135" font-size="11" font-weight="600" fill="#1a1a1a">定义整个 AUTOSAR 世界长什么样</text>
+  <text x="290" y="158" font-size="10" fill="#6a6a6a">所有 UML 类 · 属性 · 引用关系</text>
+  <text x="290" y="178" font-size="10" fill="#6a6a6a">Container · Parameter · Reference · Multiplicity 的源头</text>
+  <text x="290" y="200" font-size="9.5" font-family="Consolas, monospace" fill="#6a6a6a">AUTOSAR_MMOD_MetaModel.zip → 工具生成内部数据层</text>
+
+  <!-- arrow down -->
+  <line x1="520" y1="220" x2="520" y2="265" stroke="#d97757" stroke-width="2.2" marker-end="url(#a2)"/>
+  <text x="540" y="248" font-size="9.5" fill="#d97757" font-style="italic">讲给人听</text>
+
+  <!-- Layer 2: TPS (medium) -->
+  <rect x="180" y="270" width="680" height="120" rx="12" fill="#9dd4c7" fill-opacity="0.32" stroke="#4a4a4a" stroke-width="1.8"/>
+  <rect x="180" y="270" width="180" height="120" rx="12" fill="#9dd4c7" fill-opacity="0.7" stroke="#4a4a4a" stroke-width="1.8"/>
+  <text x="270" y="305" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1a1a">TPS</text>
+  <text x="270" y="325" text-anchor="middle" font-size="10" fill="#6a6a6a">模板规范</text>
+  <text x="270" y="350" text-anchor="middle" font-size="11" font-weight="700" fill="#d97757">2.87 MB</text>
+  <text x="270" y="370" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#6a6a6a">人类可读</text>
+
+  <text x="385" y="305" font-size="11" font-weight="600" fill="#1a1a1a">把骨架翻译成工程师能读懂的语法</text>
+  <text x="385" y="328" font-size="10" fill="#6a6a6a">UML 类图 + 自然语言 · 讲清每种 arxml 元素</text>
+  <text x="385" y="348" font-size="10" fill="#6a6a6a">工程师读懂它，就懂了配置世界的规则</text>
+  <text x="385" y="370" font-size="9.5" font-family="Consolas, monospace" fill="#6a6a6a">AUTOSAR_TPS_ECUConfiguration.pdf + ARXMLSerializationRules.pdf</text>
+
+  <!-- arrow down -->
+  <line x1="520" y1="390" x2="520" y2="435" stroke="#d97757" stroke-width="2.2" marker-end="url(#a2)"/>
+  <text x="540" y="418" font-size="9.5" fill="#d97757" font-style="italic">落地成数据</text>
+
+  <!-- Layer 3: MOD (smallest) -->
+  <rect x="290" y="440" width="460" height="120" rx="12" fill="#f4e4c1" fill-opacity="0.45" stroke="#4a4a4a" stroke-width="1.8"/>
+  <rect x="290" y="440" width="180" height="120" rx="12" fill="#f4e4c1" fill-opacity="0.85" stroke="#4a4a4a" stroke-width="1.8"/>
+  <text x="380" y="475" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1a1a">MOD</text>
+  <text x="380" y="495" text-anchor="middle" font-size="10" fill="#6a6a6a">模型工件</text>
+  <text x="380" y="520" text-anchor="middle" font-size="11" font-weight="700" fill="#d97757">928 KB</text>
+  <text x="380" y="540" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#6a6a6a">现成 arxml</text>
+
+  <text x="485" y="475" font-size="11" font-weight="600" fill="#1a1a1a">工具开箱即用的现成配料</text>
+  <text x="485" y="498" font-size="10" fill="#6a6a6a">所有 BSW 模块的配置定义</text>
+  <text x="485" y="518" font-size="10" fill="#6a6a6a">就是那 17 万行的 BSWMD</text>
+  <text x="485" y="540" font-size="9.5" font-family="Consolas, monospace" fill="#6a6a6a">AUTOSAR_MOD_ECUConfigurationParameters.zip</text>
+
+  <!-- ============ Side: serialization bridge ============ -->
+  <rect x="790" y="270" width="180" height="120" rx="10" fill="#fff" stroke="#d97757" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="880" y="300" text-anchor="middle" font-size="11" font-weight="700" fill="#d97757">序列化之桥</text>
+  <text x="880" y="322" text-anchor="middle" font-size="10" fill="#1a1a1a">270 KB</text>
+  <text x="880" y="345" text-anchor="middle" font-size="8.5" font-family="Consolas, monospace" fill="#6a6a6a">ARXMLSerialization</text>
+  <text x="880" y="358" text-anchor="middle" font-size="8.5" font-family="Consolas, monospace" fill="#6a6a6a">Rules</text>
+  <text x="880" y="378" text-anchor="middle" font-size="8.5" fill="#6a6a6a">UML → XML 的规则</text>
+
+  <line x1="860" y1="330" x2="800" y2="330" stroke="#d97757" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- ============ BOTTOM: conclusion ============ -->
+  <rect x="70" y="595" width="900" height="62" rx="10" fill="#f4e4c1" fill-opacity="0.5" stroke="#d97757" stroke-width="1.2"/>
+  <text x="520" y="620" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a1a">工具的每一个行为，都能追溯到这条链上的某一条</text>
+  <text x="520" y="640" text-anchor="middle" font-size="10" fill="#6a6a6a">DEFINITION-REF · Multiplicity · 三原色 · Valid/Solve——源头都在规范里，工具只是规范的投影器</text>
+</svg>

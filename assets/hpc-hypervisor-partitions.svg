@@ -1,0 +1,45 @@
+<svg width="650" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" font-family="'PingFang SC','Microsoft YaHei',-apple-system,sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#4a4a4a"/></marker>
+  </defs>
+  <rect width="920" height="460" fill="#f8f6f3"/>
+  <text x="460" y="32" font-size="14" font-weight="600" fill="#1a1a1a" text-anchor="middle">HPC 域控内的 Hypervisor 分区</text>
+
+  <!-- HPC 外框 -->
+  <rect x="40" y="60" width="840" height="320" rx="12" fill="none" stroke="#4a4a4a" stroke-width="1.5" stroke-dasharray="8,4"/>
+  <text x="60" y="84" font-size="11" font-weight="600" fill="#6a6a6a">HPC（High Performance Controller）</text>
+
+  <!-- Hypervisor 层 -->
+  <rect x="60" y="320" width="800" height="40" rx="8" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="460" y="345" font-size="11" font-weight="600" fill="#1a1a1a" text-anchor="middle">Hypervisor 虚拟化层（硬件隔离分区）</text>
+
+  <!-- CP 分区 -->
+  <rect x="70" y="110" width="240" height="190" rx="12" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="190" y="136" font-size="12" font-weight="600" fill="#1a1a1a" text-anchor="middle">CP 分区</text>
+  <text x="190" y="156" font-size="9" fill="#6a6a6a" text-anchor="middle">硬实时控制核</text>
+  <rect x="90" y="172" width="200" height="36" rx="8" fill="#f8f6f3" stroke="#4a4a4a" stroke-width="1"/><text x="190" y="195" font-size="9" fill="#1a1a1a" text-anchor="middle">刹车 / 转向 / 底盘</text>
+  <rect x="90" y="218" width="200" height="36" rx="8" fill="#f8f6f3" stroke="#4a4a4a" stroke-width="1"/><text x="190" y="241" font-size="9" fill="#1a1a1a" text-anchor="middle">基于信号 · ASIL-D</text>
+  <text x="190" y="280" font-size="9" fill="#6a6a6a" text-anchor="middle">信号域</text>
+
+  <!-- AP 分区 (桥梁) -->
+  <rect x="340" y="100" width="240" height="210" rx="12" fill="#9dd4c7" stroke="#d97757" stroke-width="2.5"/>
+  <text x="460" y="128" font-size="12" font-weight="600" fill="#1a1a1a" text-anchor="middle">AP 分区 ★</text>
+  <text x="460" y="148" font-size="9" fill="#6a6a6a" text-anchor="middle">感知 / 规划</text>
+  <rect x="360" y="164" width="200" height="36" rx="8" fill="#f8f6f3" stroke="#4a4a4a" stroke-width="1"/><text x="460" y="187" font-size="9" fill="#1a1a1a" text-anchor="middle">面向服务 · SOME/IP</text>
+  <rect x="360" y="210" width="200" height="36" rx="8" fill="#f8f6f3" stroke="#4a4a4a" stroke-width="1"/><text x="460" y="233" font-size="9" fill="#1a1a1a" text-anchor="middle">ara Foundation/Services</text>
+  <rect x="360" y="256" width="200" height="36" rx="8" fill="#f8f6f3" stroke="#4a4a4a" stroke-width="1"/><text x="460" y="279" font-size="9" fill="#1a1a1a" text-anchor="middle">POSIX OS（Linux/QNX）</text>
+
+  <!-- Android 分区 -->
+  <rect x="610" y="110" width="240" height="190" rx="12" fill="#f4e4c1" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="730" y="136" font-size="12" font-weight="600" fill="#1a1a1a" text-anchor="middle">Android 分区</text>
+  <text x="730" y="156" font-size="9" fill="#6a6a6a" text-anchor="middle">智能座舱</text>
+  <rect x="630" y="172" width="200" height="36" rx="8" fill="#f8f6f3" stroke="#4a4a4a" stroke-width="1"/><text x="730" y="195" font-size="9" fill="#1a1a1a" text-anchor="middle">娱乐 / HMI</text>
+  <rect x="630" y="218" width="200" height="36" rx="8" fill="#f8f6f3" stroke="#4a4a4a" stroke-width="1"/><text x="730" y="241" font-size="9" fill="#1a1a1a" text-anchor="middle">非车规 OS</text>
+  <text x="730" y="280" font-size="9" fill="#6a6a6a" text-anchor="middle">非 AUTOSAR</text>
+
+  <!-- 桥梁连接 -->
+  <line x1="310" y1="205" x2="340" y2="205" stroke="#d97757" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="580" y1="205" x2="610" y2="205" stroke="#d97757" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="460" y="430" font-size="9" fill="#6a6a6a" text-anchor="middle">AP 作为桥梁连接信号域（CP）与服务域——新一代 E/E 架构核心挑战</text>
+</svg>

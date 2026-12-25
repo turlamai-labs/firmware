@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 710" width="650" height="443.75" style="--bg:#f8f6f3;--fg:#1a1a1a;--line:#4a4a4a;--accent:#d97757;--muted:#6a6a6a;--surface:#e8e6e3;--border:#4a4a4a;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Noto Sans SC', system-ui, sans-serif; }
+  svg {
+    --_text: var(--fg);
+    --_text-sec: var(--muted);
+    --_text-muted: var(--muted);
+    --_line: var(--line);
+    --_node-stroke: var(--border);
+  }
+</style>
+<defs>
+  <marker id="ahm" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+    <polygon points="0 0, 7 2.5, 0 5" fill="var(--_line)" stroke="var(--_line)" stroke-width="0.6" stroke-linejoin="round" />
+  </marker>
+</defs>
+<text x="520" y="26" text-anchor="middle" font-size="16" font-weight="600" fill="var(--_text)" dy="4">车载以太网栈：CAN 栈的高性能镜像</text>
+<text x="230" y="58" text-anchor="middle" font-size="13" font-weight="600" fill="var(--accent)" dy="4">CAN 栈</text>
+<text x="810" y="58" text-anchor="middle" font-size="13" font-weight="600" fill="var(--accent)" dy="4">车载以太网栈</text>
+<text x="520" y="58" text-anchor="middle" font-size="10" fill="var(--_text-muted)" dy="4">职责对应，非模块一一映射</text>
+
+<!-- 行 1 信号打包（两侧同用 COM） -->
+<g><rect x="80" y="80" width="300" height="46" rx="8" fill="var(--surface)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="230" y="100" text-anchor="middle" font-size="9" fill="var(--_text-sec)" dy="3">信号打包 / 解包（信号导向）</text><text x="230" y="116" text-anchor="middle" font-size="12" font-weight="600" fill="var(--_text)" dy="3">COM</text></g>
+<g><rect x="660" y="80" width="300" height="46" rx="8" fill="var(--surface)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="810" y="108" text-anchor="middle" font-size="12" font-weight="600" fill="var(--_text)" dy="4">COM</text></g>
+<line x1="380" y1="103" x2="654" y2="103" stroke="var(--_line)" stroke-width="1" stroke-dasharray="5,4" stroke-opacity="0.55" marker-end="url(#ahm)" />
+
+<!-- 行 2 服务通信与序列化（以太网新增） -->
+<g><rect x="80" y="134" width="300" height="46" rx="8" fill="none" stroke="var(--_node-stroke)" stroke-width="1" stroke-dasharray="4,3" stroke-opacity="0.6" /><text x="230" y="154" text-anchor="middle" font-size="9" fill="var(--_text-sec)" dy="3">服务通信与序列化</text><text x="230" y="170" text-anchor="middle" font-size="12" fill="var(--_text-muted)" dy="3">—</text></g>
+<g><rect x="660" y="134" width="300" height="46" rx="8" fill="var(--surface)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="810" y="162" text-anchor="middle" font-size="12" font-weight="600" fill="var(--_text)" dy="4">SOME/IP + SomeIpXf</text></g>
+
+<!-- 行 3 协议无关路由（高亮） -->
+<g><rect x="80" y="188" width="300" height="46" rx="8" fill="var(--accent)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="230" y="208" text-anchor="middle" font-size="9" fill="#ffffff" dy="3">协议无关路由（共享枢纽）</text><text x="230" y="224" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff" dy="3">PduR</text></g>
+<g><rect x="660" y="188" width="300" height="46" rx="8" fill="var(--accent)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="810" y="216" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff" dy="4">PduR</text></g>
+<line x1="380" y1="211" x2="654" y2="211" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#ahm)" />
+
+<!-- 行 4 PDU 与 socket 的适配（以太网新增） -->
+<g><rect x="80" y="242" width="300" height="46" rx="8" fill="none" stroke="var(--_node-stroke)" stroke-width="1" stroke-dasharray="4,3" stroke-opacity="0.6" /><text x="230" y="262" text-anchor="middle" font-size="9" fill="var(--_text-sec)" dy="3">PDU 与 socket 的适配</text><text x="230" y="278" text-anchor="middle" font-size="12" fill="var(--_text-muted)" dy="3">—</text></g>
+<g><rect x="660" y="242" width="300" height="46" rx="8" fill="var(--surface)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="810" y="270" text-anchor="middle" font-size="12" font-weight="600" fill="var(--_text)" dy="4">SoAd</text></g>
+
+<!-- 行 5 传输与分段 -->
+<g><rect x="80" y="296" width="300" height="46" rx="8" fill="var(--surface)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="230" y="316" text-anchor="middle" font-size="9" fill="var(--_text-sec)" dy="3">传输与分段</text><text x="230" y="332" text-anchor="middle" font-size="12" font-weight="600" fill="var(--_text)" dy="3">CanTp（ISO-TP）</text></g>
+<g><rect x="660" y="296" width="300" height="46" rx="8" fill="var(--surface)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="810" y="324" text-anchor="middle" font-size="12" font-weight="600" fill="var(--_text)" dy="4">SomeIpTp（仅 UDP 大消息）</text></g>
+<line x1="380" y1="319" x2="654" y2="319" stroke="var(--_line)" stroke-width="1" stroke-dasharray="5,4" stroke-opacity="0.55" marker-end="url(#ahm)" />
+
+<!-- 行 6 网络与传输层 -->
+<g><rect x="80" y="350" width="300" height="46" rx="8" fill="var(--surface)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="230" y="370" text-anchor="middle" font-size="9" fill="var(--_text-sec)" dy="3">网络与传输层</text><text x="230" y="386" text-anchor="middle" font-size="12" font-weight="500" fill="var(--_text-sec)" dy="3">（CAN 帧直接承载）</text></g>
+<g><rect x="660" y="350" width="300" height="46" rx="8" fill="var(--surface)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="810" y="378" text-anchor="middle" font-size="12" font-weight="600" fill="var(--_text)" dy="4">TcpIp（TCP/UDP/IP）</text></g>
+<line x1="380" y1="373" x2="654" y2="373" stroke="var(--_line)" stroke-width="1" stroke-dasharray="5,4" stroke-opacity="0.55" marker-end="url(#ahm)" />
+
+<!-- 行 7 硬件无关收发 -->
+<g><rect x="80" y="404" width="300" height="46" rx="8" fill="var(--surface)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="230" y="424" text-anchor="middle" font-size="9" fill="var(--_text-sec)" dy="3">硬件无关收发</text><text x="230" y="440" text-anchor="middle" font-size="12" font-weight="600" fill="var(--_text)" dy="3">CanIf</text></g>
+<g><rect x="660" y="404" width="300" height="46" rx="8" fill="var(--surface)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="810" y="432" text-anchor="middle" font-size="12" font-weight="600" fill="var(--_text)" dy="4">EthIf</text></g>
+<line x1="380" y1="427" x2="654" y2="427" stroke="var(--_line)" stroke-width="1" stroke-dasharray="5,4" stroke-opacity="0.55" marker-end="url(#ahm)" />
+
+<!-- 行 8 驱动 -->
+<g><rect x="80" y="458" width="300" height="46" rx="8" fill="var(--surface)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="230" y="478" text-anchor="middle" font-size="9" fill="var(--_text-sec)" dy="3">驱动</text><text x="230" y="494" text-anchor="middle" font-size="12" font-weight="600" fill="var(--_text)" dy="3">Can</text></g>
+<g><rect x="660" y="458" width="300" height="46" rx="8" fill="var(--surface)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="810" y="486" text-anchor="middle" font-size="12" font-weight="600" fill="var(--_text)" dy="4">Eth</text></g>
+<line x1="380" y1="481" x2="654" y2="481" stroke="var(--_line)" stroke-width="1" stroke-dasharray="5,4" stroke-opacity="0.55" marker-end="url(#ahm)" />
+
+<!-- 行 9 收发器 -->
+<g><rect x="80" y="512" width="300" height="46" rx="8" fill="var(--surface)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="230" y="532" text-anchor="middle" font-size="9" fill="var(--_text-sec)" dy="3">收发器</text><text x="230" y="548" text-anchor="middle" font-size="12" font-weight="600" fill="var(--_text)" dy="3">CanTrcv</text></g>
+<g><rect x="660" y="512" width="300" height="46" rx="8" fill="var(--surface)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="810" y="540" text-anchor="middle" font-size="12" font-weight="600" fill="var(--_text)" dy="4">EthTrcv</text></g>
+<line x1="380" y1="535" x2="654" y2="535" stroke="var(--_line)" stroke-width="1" stroke-dasharray="5,4" stroke-opacity="0.55" marker-end="url(#ahm)" />
+
+<!-- 行 10 通信状态机 -->
+<g><rect x="80" y="566" width="300" height="46" rx="8" fill="var(--surface)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="230" y="586" text-anchor="middle" font-size="9" fill="var(--_text-sec)" dy="3">通信状态机</text><text x="230" y="602" text-anchor="middle" font-size="12" font-weight="600" fill="var(--_text)" dy="3">CanSM</text></g>
+<g><rect x="660" y="566" width="300" height="46" rx="8" fill="var(--surface)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="810" y="594" text-anchor="middle" font-size="12" font-weight="600" fill="var(--_text)" dy="4">EthSM</text></g>
+<line x1="380" y1="589" x2="654" y2="589" stroke="var(--_line)" stroke-width="1" stroke-dasharray="5,4" stroke-opacity="0.55" marker-end="url(#ahm)" />
+
+<!-- 行 11 网络管理 -->
+<g><rect x="80" y="620" width="300" height="46" rx="8" fill="var(--surface)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="230" y="640" text-anchor="middle" font-size="9" fill="var(--_text-sec)" dy="3">网络管理</text><text x="230" y="656" text-anchor="middle" font-size="12" font-weight="600" fill="var(--_text)" dy="3">CanNm</text></g>
+<g><rect x="660" y="620" width="300" height="46" rx="8" fill="var(--surface)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="810" y="648" text-anchor="middle" font-size="12" font-weight="600" fill="var(--_text)" dy="4">UdpNm</text></g>
+<line x1="380" y1="643" x2="654" y2="643" stroke="var(--_line)" stroke-width="1" stroke-dasharray="5,4" stroke-opacity="0.55" marker-end="url(#ahm)" />
+
+<text x="520" y="694" text-anchor="middle" font-size="10" fill="var(--_text-muted)" dy="3">分界线在 PduR：之上的抽象两侧复用，之下因通信机制不同而分叉；虚线行是 CAN 没有的层</text>
+</svg>

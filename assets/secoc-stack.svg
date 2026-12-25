@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2070.4089999999997 250.25" width="650" height="78.57" style="--bg:#f8f6f3;--fg:#1a1a1a;--line:#4a4a4a;--accent:#d97757;--muted:#6a6a6a;--surface:#e8e6e3;--border:#4a4a4a;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto%20Sans%20SC:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Noto Sans SC', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg)));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg)));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<g class="subgraph" data-id="" data-label="发送端">
+  <rect x="40" y="64.00000000000001" width="1085.215" height="113.80000000000001" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="40" y="64.00000000000001" width="1085.215" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="52" y="78.00000000000001" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">发送端</text>
+</g>
+<g class="subgraph" data-id="" data-label="接收端">
+  <rect x="1185.215" y="40" width="845.194" height="170.25" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1185.215" y="40" width="845.194" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1197.215" y="54" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">接收端</text>
+</g>
+<polyline class="edge" data-from="SIG" data-to="COM" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="127.59,134.9 175.59,134.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="COM" data-to="PDU" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="276.82,134.9 324.82,134.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="PDU" data-to="PDUR1" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="393.446,134.9 441.446,134.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="PDUR1" data-to="SECOC" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="516,134.9 564,134.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SECOC" data-to="PDUR2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="718.582,134.9 766.582,134.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="PDUR2" data-to="CANIF" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="841.136,134.9 889.136,134.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="CANIF" data-to="BUS" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="960.726,134.9 1008.726,134.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="BUS" data-to="CANIF2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1109.215,134.9 1201.215,134.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="CANIF2" data-to="PDUR3" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1272.805,134.9 1320.805,134.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="PDUR3" data-to="SECOC2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1395.359,134.9 1443.359,134.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SECOC2" data-to="PDUR4" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="通过" points="1526.805,143.87 1538.805,143.87 1538.805,167.35 1656.215,167.35" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SECOC2" data-to="DROP" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="失败" points="1526.805,125.93 1538.805,125.93 1538.805,102.45 1656.215,102.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="PDUR4" data-to="COM2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1730.769,167.35 1778.769,167.35" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="COM2" data-to="APP" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1879.999,167.35 1927.999,167.35" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="SECOC2" data-to="PDUR4" data-label="通过">
+  <rect x="1570.805" y="151.35" width="41.41" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1591.51" y="166.5" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">通过</text>
+</g>
+<g class="edge-label" data-from="SECOC2" data-to="DROP" data-label="失败">
+  <rect x="1570.805" y="86.45" width="41.41" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1591.51" y="101.6" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">失败</text>
+</g>
+<g class="node" data-id="SIG" data-label="信号" data-shape="rectangle">
+  <rect x="56" y="116.45000000000002" width="71.59" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="91.795" y="134.90000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">信号</text>
+</g>
+<g class="node" data-id="COM" data-label="COM
+信号打包" data-shape="rectangle">
+  <rect x="175.59" y="108.00000000000001" width="101.22999999999999" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="226.20499999999998" y="134.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="226.20499999999998" dy="-3.9000000000000012">COM</tspan><tspan x="226.20499999999998" dy="16.900000000000002">信号打包</tspan></text>
+</g>
+<g class="node" data-id="PDU" data-label="PDU" data-shape="rectangle">
+  <rect x="324.82" y="116.45000000000002" width="68.62599999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="359.133" y="134.90000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">PDU</text>
+</g>
+<g class="node" data-id="PDUR1" data-label="PduR" data-shape="rectangle">
+  <rect x="441.44599999999997" y="116.45000000000002" width="74.554" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="478.72299999999996" y="134.90000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">PduR</text>
+</g>
+<g class="node" data-id="SECOC" data-label="SecOC
++MAC +Freshness" data-shape="rectangle">
+  <rect x="564" y="108.00000000000001" width="154.582" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="641.2909999999999" y="134.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="641.2909999999999" dy="-3.9000000000000012">SecOC</tspan><tspan x="641.2909999999999" dy="16.900000000000002">+MAC +Freshness</tspan></text>
+</g>
+<g class="node" data-id="PDUR2" data-label="PduR" data-shape="rectangle">
+  <rect x="766.582" y="116.45000000000002" width="74.554" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="803.859" y="134.90000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">PduR</text>
+</g>
+<g class="node" data-id="CANIF" data-label="CanIf" data-shape="rectangle">
+  <rect x="889.136" y="116.45000000000002" width="71.59" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="924.9309999999999" y="134.90000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">CanIf</text>
+</g>
+<g class="node" data-id="BUS" data-label="CAN 总线" data-shape="rectangle">
+  <rect x="1008.726" y="116.45000000000002" width="100.48899999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1058.9705" y="134.90000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">CAN 总线</text>
+</g>
+<g class="node" data-id="CANIF2" data-label="CanIf" data-shape="rectangle">
+  <rect x="1201.215" y="116.45000000000002" width="71.59" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1237.01" y="134.90000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">CanIf</text>
+</g>
+<g class="node" data-id="PDUR3" data-label="PduR" data-shape="rectangle">
+  <rect x="1320.8049999999998" y="116.45000000000002" width="74.554" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1358.0819999999999" y="134.90000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">PduR</text>
+</g>
+<g class="node" data-id="SECOC2" data-label="SecOC
+验证" data-shape="rectangle">
+  <rect x="1443.359" y="108.00000000000001" width="83.446" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1485.0819999999999" y="134.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="1485.0819999999999" dy="-3.9000000000000012">SecOC</tspan><tspan x="1485.0819999999999" dy="16.900000000000002">验证</tspan></text>
+</g>
+<g class="node" data-id="PDUR4" data-label="PduR" data-shape="rectangle">
+  <rect x="1656.215" y="148.9" width="74.554" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1693.492" y="167.35000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">PduR</text>
+</g>
+<g class="node" data-id="DROP" data-label="丢弃" data-shape="rectangle">
+  <rect x="1656.215" y="84" width="71.59" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1692.01" y="102.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">丢弃</text>
+</g>
+<g class="node" data-id="COM2" data-label="COM
+信号解包" data-shape="rectangle">
+  <rect x="1778.7689999999998" y="140.45000000000002" width="101.22999999999999" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1829.3839999999998" y="167.35000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="1829.3839999999998" dy="-3.9000000000000012">COM</tspan><tspan x="1829.3839999999998" dy="16.900000000000002">信号解包</tspan></text>
+</g>
+<g class="node" data-id="APP" data-label="应用层" data-shape="rectangle">
+  <rect x="1927.9989999999998" y="148.9" width="86.41" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1971.2039999999997" y="167.35000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">应用层</text>
+</g>
+</svg>
