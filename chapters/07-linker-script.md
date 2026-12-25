@@ -105,7 +105,7 @@ FBL 的链接脚本 `ORIGIN = 0x08000000`，APP 的 `ORIGIN = 0x08010000`，两�
 
 ![配图：Flash 分区](../assets/linker-loader-flash-partition.svg)
 
-除了 FBL 和 APP，一台车规 ECU 的 Flash 通常还有几块：标定区存放可写的参数，第 45 章讨论；持久化数据区由 Fee 管理，第 16 章讨论；密钥区由 HSM 保护，第 22 章讨论。它们的地址都写在链接脚本或配置文件里，是整份软件在 Flash 里的地图。
+除了 FBL 和 APP，一台车规 ECU 的 Flash 通常还有几块：标定区存放可写的参数，第 48 章讨论；持久化数据区由 Fee 管理，第 16 章讨论；密钥区由 HSM 保护，第 22 章讨论。它们的地址都写在链接脚本或配置文件里，是整份软件在 Flash 里的地图。
 
 ![配图：16 MB Flash 的分区图](../assets/flash-16mb-partition-map.svg)
 

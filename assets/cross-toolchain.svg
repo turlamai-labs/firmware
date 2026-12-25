@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 1000 560" font-family="'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<title>交叉编译：在一种 CPU 上编译，在另一种 CPU 上运行</title>
+<defs>
+<marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#4a4a4a"/></marker>
+<marker id="o" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#d97757"/></marker>
+</defs>
+<rect width="1000" height="560" fill="#f8f6f3" rx="12"/>
+<text x="500" y="42" text-anchor="middle" font-size="25" font-weight="600" fill="#1a1a1a">交叉编译：在一种 CPU 上编译，在另一种 CPU 上运行</text>
+<text x="500" y="70" text-anchor="middle" font-size="15" fill="#5b5b5b">主机上的工具链 + 目标板的 sysroot 生成可执行文件；板子上运行时先由动态链接器把依赖库映射进来</text>
+<rect x="40" y="120" width="300" height="150" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="190" y="147" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">主机（x86）</text>
+<text x="190" y="168" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">交叉编译器 / 链接器</text>
+<text x="190" y="189" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">三元组 aarch64-linux-gnu</text>
+<rect x="40" y="300" width="300" height="150" rx="12" fill="#efe9e3" stroke="#d97757" stroke-width="1.5"/>
+<text x="190" y="327" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">sysroot</text>
+<text x="190" y="348" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">目标板的头文件与库</text>
+<text x="190" y="369" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">libc.so、libgcc、crt1.o</text>
+<rect x="400" y="120" width="240" height="330" rx="12" fill="#f1efe9" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="520" y="147" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">构建输出</text>
+<text x="520" y="168" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a"></text>
+<text x="520" y="189" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">可执行文件（ARM64）</text>
+<text x="520" y="210" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">.interp 指向动态链接器</text>
+<text x="520" y="231" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">DT_NEEDED 列出依赖库</text>
+<text x="520" y="252" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">RPATH 记录搜索路径</text>
+<rect x="700" y="120" width="260" height="330" rx="12" fill="#e6ece8" stroke="#40a556" stroke-width="1.5"/>
+<text x="830" y="147" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">目标板（ARM64）</text>
+<text x="830" y="168" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a"></text>
+<text x="830" y="189" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">内核加载可执行文件</text>
+<text x="830" y="210" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">→ 启动 ld.so</text>
+<text x="830" y="231" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">→ 映射 libc.so.6 等</text>
+<text x="830" y="252" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">→ 重定位后跳到入口</text>
+<text x="830" y="273" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">依赖缺失 = 文件系统层的问题</text>
+<line x1="340" y1="195" x2="398" y2="195" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<line x1="340" y1="375" x2="398" y2="375" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<line x1="640" y1="285" x2="698" y2="285" stroke="#4a4a4a" stroke-width="2" marker-end="url(#o)"/>
+<text x="500" y="500" text-anchor="middle" font-size="13" fill="#1a1a1a">工具链、sysroot、根文件系统必须来自同一次构建，否则编译时链接的库与板上的库不一致</text>
+</svg>
