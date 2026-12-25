@@ -123,22 +123,24 @@
 | 片上系统 | SoC | 集成多核应用处理器、GPU、外设和内存管理单元的芯片 | 31 |
 | 内存管理单元 | MMU | 把虚拟地址翻译成物理地址的硬件单元 | 31 |
 | 管理程序 | Hypervisor | 在一颗 SoC 上让多个操作系统各自占有一个分区的软件层 | 31 |
-| 自适应 AUTOSAR | Adaptive AUTOSAR | 面向高算力平台、基于 POSIX 和服务的 AUTOSAR 变体 | 31 |
-| 执行管理 | EM | Adaptive 平台里按状态机启动和监控应用的模块 | 31 |
+| 自适应 AUTOSAR | Adaptive AUTOSAR | 面向高算力平台、基于 POSIX 和服务的 AUTOSAR 变体 | 32 |
+| 执行管理 | EM | Adaptive 平台里按清单启动和监控进程的模块 | 32 |
+| 功能组 | Function Group | 一组互相排斥的功能状态，应用声明自己在哪个状态下运行 | 32 |
+| 平台健康管理 | PHM | 监控进程心跳与退出状态、决定重启或降级的模块 | 32 |
 
 ## 第六部 从代码到产品
 
 | 术语 | 英文/缩写 | 一句话解释 | 章 |
 | --- | --- | --- | --- |
-| 工具链 | Toolchain | 交叉编译器、汇编器、链接器和二进制工具的集合 | 32 |
-| 可复现构建 | Reproducible Build | 同一提交和工具链在任何机器上构建出相同二进制的构建 | 32 |
-| 串行线调试 | SWD | Cortex-M 的两线调试端口 | 33 |
-| HardFault | HardFault | Cortex-M 所有 fault 的汇总异常 | 33 |
-| 硬件在环 | HIL | 用真实 ECU 加模拟环境做测试的台架 | 33 |
-| 标定 | Calibration | 不改代码、通过工具在线修改 ECU 参数的过程 | 34 |
-| A2L | ASAM MCD-2 MC | 描述可标定参数与可测量变量的地址和换算的文件格式 | 34 |
-| XCP | XCP | 标定工具与 ECU 之间读写内存的协议 | 34 |
-| V 模型 | V-Model | 设计向下分解、测试向上验证、左右对应的开发流程 | 35 |
-| 追溯 | Traceability | 需求到设计到代码到测试的双向对应关系 | 35 |
-| MISRA C | MISRA C | 汽车行业最常用的 C 代码规范 | 35 |
-| 配置管理 | Configuration Management | 管理一个发版包含的所有文件版本的活动 | 35 |
+| 工具链 | Toolchain | 交叉编译器、汇编器、链接器和二进制工具的集合 | 33 |
+| 可复现构建 | Reproducible Build | 同一提交和工具链在任何机器上构建出相同二进制的构建 | 33 |
+| 串行线调试 | SWD | Cortex-M 的两线调试端口 | 34 |
+| HardFault | HardFault | Cortex-M 所有 fault 的汇总异常 | 34 |
+| 硬件在环 | HIL | 用真实 ECU 加模拟环境做测试的台架 | 34 |
+| 标定 | Calibration | 不改代码、通过工具在线修改 ECU 参数的过程 | 35 |
+| A2L | ASAM MCD-2 MC | 描述可标定参数与可测量变量的地址和换算的文件格式 | 35 |
+| XCP | XCP | 标定工具与 ECU 之间读写内存的协议 | 35 |
+| V 模型 | V-Model | 设计向下分解、测试向上验证、左右对应的开发流程 | 36 |
+| 追溯 | Traceability | 需求到设计到代码到测试的双向对应关系 | 36 |
+| MISRA C | MISRA C | 汽车行业最常用的 C 代码规范 | 36 |
+| 配置管理 | Configuration Management | 管理一个发版包含的所有文件版本的活动 | 36 |
