@@ -19,8 +19,8 @@ and editorial checks ([stage.rkt](stage.rkt), [verify.rkt](verify.rkt)).
 Folio owns reading, styling, indexing and rendering.
 
 The homepage directory uses Folio's `grouped-directory` and the book-owned
-[directory.rktd](directory.rktd) outline: the prologue, five parts and the
-appendices. Keep all 23 entries exactly once.
+[directory.rktd](directory.rktd) outline: the prologue, six parts and the
+appendices. Keep all 40 entries exactly once.
 
 On Windows, install the locked toolchain without the bash installer:
 
