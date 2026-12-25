@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 1000 470" font-family="'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<title>一次 read 从用户程序到驱动：经过的层与返回的路</title>
+<defs>
+<marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#4a4a4a"/></marker>
+<marker id="o" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#d97757"/></marker>
+</defs>
+<rect width="1000" height="470" fill="#f8f6f3" rx="12"/>
+<text x="500" y="42" text-anchor="middle" font-size="25" font-weight="600" fill="#1a1a1a">一次 read 从用户程序到驱动：经过的层与返回的路</text>
+<text x="500" y="70" text-anchor="middle" font-size="15" fill="#5b5b5b">用户态只能通过异常指令进入内核；内核按文件描述符找到操作表，再分派到具体驱动</text>
+<rect x="20" y="150" width="140" height="100" rx="12" fill="#efe9e3" stroke="#d97757" stroke-width="1.5"/>
+<text x="90" y="177" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">用户程序</text>
+<text x="90" y="198" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">read(fd, buf, n)</text>
+<line x1="160" y1="185" x2="182" y2="185" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="184" y="150" width="140" height="100" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="254" y="177" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">系统调用入口</text>
+<text x="254" y="198" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">svc #0，保存现场</text>
+<line x1="324" y1="185" x2="346" y2="185" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="348" y="150" width="140" height="100" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="418" y="177" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">系统调用表</text>
+<text x="418" y="198" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">按调用号 63 找到 sys_read</text>
+<line x1="488" y1="185" x2="510" y2="185" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="512" y="150" width="140" height="100" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="582" y="177" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">VFS</text>
+<text x="582" y="198" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">按 fd 找到 file 与操作表</text>
+<line x1="652" y1="185" x2="674" y2="185" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="676" y="150" width="140" height="100" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="746" y="177" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">驱动</text>
+<text x="746" y="198" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">操作表里的 read</text>
+<line x1="816" y1="185" x2="838" y2="185" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="840" y="150" width="140" height="100" rx="12" fill="#e6ece8" stroke="#40a556" stroke-width="1.5"/>
+<text x="910" y="177" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">硬件</text>
+<text x="910" y="198" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">串口、I2C、文件系统</text>
+<text x="500" y="290" text-anchor="middle" font-size="13.5" fill="#1a1a1a">返回：结果放进寄存器 → 异常返回指令 → 恢复用户态现场 → 从 read 的下一条指令继续</text>
+<rect x="60" y="320" width="420" height="110" rx="12" fill="#f1efe9" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="270" y="347" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">为什么比函数调用慢</text>
+<text x="270" y="368" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">保存现场、切换栈、可能的 TLB 影响</text>
+<text x="270" y="389" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">几百纳秒到一微秒，慢两个数量级</text>
+<rect x="520" y="320" width="420" height="110" rx="12" fill="#f1efe9" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="730" y="347" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">所以用户态 I/O 要缓冲</text>
+<text x="730" y="368" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">C 库的 fwrite 攒够一块再 write</text>
+<text x="730" y="389" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">MCU 上的 printf 直接调驱动，没有这一层</text>
+</svg>

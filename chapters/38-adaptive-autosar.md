@@ -1,8 +1,8 @@
-# 第 32 章 自适应 AUTOSAR——跑在 SoC 上的平台
+# 第 38 章 自适应 AUTOSAR——跑在 SoC 上的平台
 
 > Classic AUTOSAR 把软件组件编译进一个映像，连接在编译时定死。本章说明自适应 AUTOSAR（Adaptive AUTOSAR）为什么把执行单元换成进程、执行管理与状态管理怎样按清单启动应用、自适应平台接口的通信层怎样与 SOME/IP 对接、持久化与平台健康管理各做什么，以及 Classic 与 Adaptive 怎样分工、什么时候选哪个。
 
-第 31 章讲了域控制器的两颗芯片。Classic AUTOSAR 跑在安全 MCU 上，第 24 到 28 章已经讲过；跑在 SoC 上的那一层平台叫自适应 AUTOSAR（Adaptive AUTOSAR），本章讨论它。
+第 31 到 37 章讲了 SoC 这一侧：启动链、内存、进程、驱动、存储和分区，其中域控制器的两颗芯片在最后。Classic AUTOSAR 跑在安全 MCU 上，第 24 到 28 章已经讲过；跑在 SoC 上的那一层平台叫自适应 AUTOSAR（Adaptive AUTOSAR），本章讨论它。
 
 ## 一、为什么需要另一种 AUTOSAR
 

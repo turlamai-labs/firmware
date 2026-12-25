@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 1000 540" font-family="'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<title>Linux 驱动模型：设备树节点变成设备，与驱动按 compatible 匹配</title>
+<defs>
+<marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#4a4a4a"/></marker>
+<marker id="o" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#d97757"/></marker>
+</defs>
+<rect width="1000" height="540" fill="#f8f6f3" rx="12"/>
+<text x="500" y="42" text-anchor="middle" font-size="25" font-weight="600" fill="#1a1a1a">Linux 驱动模型：设备树节点变成设备，与驱动按 compatible 匹配</text>
+<text x="500" y="70" text-anchor="middle" font-size="15" fill="#5b5b5b">板子细节来自设备树，驱动代码里没有地址；探测函数拿到资源后注册中断和操作表</text>
+<rect x="40" y="130" width="230" height="110" rx="12" fill="#efe9e3" stroke="#d97757" stroke-width="1.5"/>
+<text x="155" y="157" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">设备树节点</text>
+<text x="155" y="178" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">compatible、reg、interrupts</text>
+<rect x="40" y="300" width="230" height="110" rx="12" fill="#efe9e3" stroke="#d97757" stroke-width="1.5"/>
+<text x="155" y="327" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">平台驱动 platform_driver</text>
+<text x="155" y="348" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">probe 函数</text>
+<text x="155" y="369" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">of_match_table</text>
+<rect x="380" y="215" width="230" height="110" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="495" y="242" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">平台总线匹配</text>
+<text x="495" y="263" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">比较 compatible 字符串</text>
+<text x="495" y="284" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">一致则调用 probe</text>
+<line x1="270" y1="185" x2="378" y2="235" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<line x1="270" y1="355" x2="378" y2="305" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="700" y="130" width="260" height="110" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="830" y="157" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">探测里拿到的资源</text>
+<text x="830" y="178" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">ioremap 寄存器</text>
+<text x="830" y="199" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">platform_get_irq 中断</text>
+<rect x="700" y="300" width="260" height="110" rx="12" fill="#e6ece8" stroke="#40a556" stroke-width="1.5"/>
+<text x="830" y="327" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">对用户程序的接口</text>
+<text x="830" y="348" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">file_operations</text>
+<text x="830" y="369" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">/dev 下的节点</text>
+<line x1="610" y1="245" x2="698" y2="190" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<line x1="610" y1="295" x2="698" y2="345" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<text x="500" y="460" text-anchor="middle" font-size="13.5" fill="#1a1a1a">换板子只改设备树，驱动不动；I2C、SPI 再按「控制器驱动 / 设备驱动」分成两层</text>
+</svg>
