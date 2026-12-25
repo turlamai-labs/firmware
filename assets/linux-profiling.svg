@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 1000 520" font-family="'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<title>性能问题分两类：CPU 忙不忙决定用采样还是用跟踪</title>
+<defs>
+<marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#4a4a4a"/></marker>
+<marker id="o" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#d97757"/></marker>
+</defs>
+<rect width="1000" height="520" fill="#f8f6f3" rx="12"/>
+<text x="500" y="42" text-anchor="middle" font-size="25" font-weight="600" fill="#1a1a1a">性能问题分两类：CPU 忙不忙决定用采样还是用跟踪</text>
+<text x="500" y="70" text-anchor="middle" font-size="15" fill="#5b5b5b">采样回答「时间花在哪个函数」，跟踪回答「这段时间线里谁在等谁」</text>
+<rect x="60" y="120" width="420" height="200" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="270" y="147" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">CPU 占用高：采样剖析</text>
+<text x="270" y="168" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">内核每隔固定时间看一眼程序计数器</text>
+<text x="270" y="189" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">统计后得到每个函数占的比例</text>
+<text x="270" y="210" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">火焰图：宽的是热点</text>
+<text x="270" y="231" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">看不到等待，只看到「在跑」</text>
+<rect x="520" y="120" width="420" height="200" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="730" y="147" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">响应慢但 CPU 不忙：跟踪</text>
+<text x="730" y="168" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">在内核事件处打点：系统调用、调度、中断</text>
+<text x="730" y="189" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">得到一条带时间戳的事件序列</text>
+<text x="730" y="210" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">时间线：最长的空档就是等待</text>
+<text x="730" y="231" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">看不到函数内部的耗时</text>
+<rect x="60" y="350" width="880" height="110" rx="12" fill="#f1efe9" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="500" y="377" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">先问一句：CPU 忙不忙？</text>
+<text x="500" y="398" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">忙 → 采样找热点；不忙 → 跟踪找等待；进程死了 → 核心转储；系统停了 → 串口日志与 SysRq</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 1000 560" font-family="'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<title>多核下的并发：关中断只管本核，共享数据靠锁与屏障</title>
+<defs>
+<marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#4a4a4a"/></marker>
+<marker id="o" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#d97757"/></marker>
+</defs>
+<rect width="1000" height="560" fill="#f8f6f3" rx="12"/>
+<text x="500" y="42" text-anchor="middle" font-size="25" font-weight="600" fill="#1a1a1a">多核下的并发：关中断只管本核，共享数据靠锁与屏障</text>
+<text x="500" y="70" text-anchor="middle" font-size="15" fill="#5b5b5b">两个核各有一级缓存，经过互连保持一致；编译器与 CPU 还会重排访问，所以无锁共享数据需要屏障</text>
+<rect x="60" y="120" width="300" height="150" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="210" y="147" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">核 0</text>
+<text x="210" y="168" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">L1 缓存</text>
+<text x="210" y="189" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">线程 A：写 data，再置 ready</text>
+<rect x="640" y="120" width="300" height="150" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="790" y="147" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">核 1</text>
+<text x="790" y="168" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">L1 缓存</text>
+<text x="790" y="189" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">线程 B：看 ready，再读 data</text>
+<rect x="400" y="120" width="200" height="90" rx="12" fill="#f1efe9" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="500" y="147" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">缓存一致性互连</text>
+<text x="500" y="168" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">硬件保证看到同一份</text>
+<line x1="360" y1="165" x2="398" y2="165" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<line x1="602" y1="165" x2="638" y2="165" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="60" y="320" width="880" height="70" rx="12" fill="#efe9e3" stroke="#d97757" stroke-width="1.5"/>
+<text x="500" y="347" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">竞争：A 的两步写入可能被重排或先于 data 可见</text>
+<text x="500" y="368" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">解法：锁（内部含屏障），或在两步之间插写屏障、读侧插读屏障</text>
+<rect x="60" y="410" width="420" height="110" rx="12" fill="#f1efe9" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="270" y="437" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">自旋锁</text>
+<text x="270" y="458" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">拿不到就等，不能睡眠</text>
+<text x="270" y="479" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">中断上下文与进程之间用</text>
+<rect x="520" y="410" width="420" height="110" rx="12" fill="#f1efe9" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="730" y="437" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">互斥锁</text>
+<text x="730" y="458" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">拿不到就睡，持锁可睡眠</text>
+<text x="730" y="479" text-anchor="middle" font-size="12.4" font-weight="400" fill="#1a1a1a">长临界区、进程之间用</text>
+</svg>

@@ -3,6 +3,6 @@
  ("第二部 · RTOS 与驱动" ("10-rtos" "11-synchronization" "12-interrupts-drivers" "13-timer-pwm-adc" "14-dma" "15-board-buses" "16-flash-nvm"))
  ("第三部 · 通信、诊断与刷写" ("17-can" "18-lin" "19-uds" "20-ethernet-lwip" "21-fbl" "22-secure-boot" "23-network-management"))
  ("第四部 · AUTOSAR" ("24-autosar-layers" "25-autosar-startup" "26-comstack-rte" "27-functional-safety" "28-information-security"))
- ("第五部 · SoC、Linux 与自适应 AUTOSAR" ("29-soa" "30-someip" "31-soc-boot-chain" "32-virtual-memory" "33-process-scheduling" "34-syscall-interrupt" "35-driver-model" "36-storage-filesystem" "37-hypervisor-partitions" "38-adaptive-autosar"))
- ("第六部 · 从代码到产品" ("39-build-systems" "40-debug-testing" "41-calibration" "42-software-process" "43-recap"))
+ ("第五部 · SoC、Linux 与自适应 AUTOSAR" ("29-soa" "30-someip" "31-soc-boot-chain" "32-virtual-memory" "33-process-scheduling" "34-syscall-interrupt" "35-driver-model" "36-user-space" "37-multicore-concurrency" "38-linux-debugging" "39-power-management" "40-storage-filesystem" "41-hypervisor-partitions" "42-adaptive-autosar"))
+ ("第六部 · 从代码到产品" ("43-build-systems" "44-debug-testing" "45-calibration" "46-software-process" "47-recap"))
  ("附录" ("appendix-a-glossary" "appendix-b-quick-reference" "appendix-c-checklist")))

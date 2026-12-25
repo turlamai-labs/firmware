@@ -10,7 +10,7 @@ AUTOSAR（AUTomotive Open System ARchitecture，汽车开放系统架构）是�
 
 实现由厂商完成：Vector、EB、ETAS 提供基础软件的实现和配置工具，芯片厂商提供微控制器抽象层。只要大家都遵守规范，整车厂用 Vector 的工具配置的应用层，理论上可以与 EB 的基础软件一起工作。这就是「AUTOSAR 是契约」的含义：它规定的不是「代码怎么写」，而是「各家交付物之间怎么对接」。
 
-AUTOSAR 分两个平台：经典平台（Classic Platform）运行在 MCU 上，本章讨论的就是它；自适应平台（Adaptive Platform）运行在高算力平台上，第 38 章讨论。
+AUTOSAR 分两个平台：经典平台（Classic Platform）运行在 MCU 上，本章讨论的就是它；自适应平台（Adaptive Platform）运行在高算力平台上，第 42 章讨论。
 
 ## 二、三层架构
 

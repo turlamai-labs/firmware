@@ -8,16 +8,16 @@
 
 ## 目录结构
 
-首页目录使用 Folio 的 `grouped-directory`，分组定义在 [directory.rktd](../pollen-pilot/directory.rktd)：序章单独一组，六部分各一组，附录一组；47 个内容页各出现一次。章节地址为 `ch/<源文件名>.html`，发布后不再变更。
+首页目录使用 Folio 的 `grouped-directory`，分组定义在 [directory.rktd](../pollen-pilot/directory.rktd)：序章单独一组，六部分各一组，附录一组；51 个内容页各出现一次。章节地址为 `ch/<源文件名>.html`，发布后不再变更。
 
 ## 插图
 
-全书 60 张 SVG 位于 `assets/`，由章节以 `../assets/<名称>.svg` 引用，替代文字以「配图：」开头说明图的内容。图为手写 SVG，宽 650、带 viewBox，在窄屏下按容器宽度缩放；深色模式下以浅色底色块保证可读。
+全书 68 张 SVG 位于 `assets/`，由章节以 `../assets/<名称>.svg` 引用，替代文字以「配图：」开头说明图的内容。图为手写 SVG，宽 650、带 viewBox，在窄屏下按容器宽度缩放；深色模式下以浅色底色块保证可读。
 
 ## 本书验收清单
 
 - 全部源文件通过 `racket ~/Sync/ZCode/skills/tlai-note/scripts/lint.rkt --mode=format chapters/`（章节首行 `#` 标题除外）。
-- `raco folio build && raco folio check` 成功：47 个内容页、首页分组目录与 directory.rktd 一致、所有插图与本地链接可解析、表格全部渲染。
+- `raco folio build && raco folio check` 成功：51 个内容页、首页分组目录与 directory.rktd 一致、所有插图与本地链接可解析、表格全部渲染。
 - CI 以固定 Chromium 检查 390/900/1440 px 三档布局、双主题截图、键盘展开目录与全书搜索。
 - 每章开头的 blockquote 写明读完能回答的问题；章末过渡指向的「下一章」与实际章序一致；正文中的「第 N 章」引用与章号一致。
 - 附录 A 的每个术语标注正确章号；附录 C 的每个问题标注正确章号。
