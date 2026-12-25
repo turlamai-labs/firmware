@@ -1,0 +1,26 @@
+<svg width="650" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+  <rect width="900" height="400" rx="12" fill="#f8f6f3"/>
+  <text x="450" y="30" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a1a">定时器计数器与 PWM — ARR 决定周期，CCR 决定高电平宽度</text>
+
+  <!-- Axes -->
+  <line x1="90" y1="200" x2="850" y2="200" stroke="#4a4a4a" stroke-width="1.2"/>
+  <line x1="90" y1="60" x2="90" y2="200" stroke="#4a4a4a" stroke-width="1.2"/>
+  <text x="60" y="66" font-size="11" fill="#4a4a4a">CNT</text>
+
+  <!-- Sawtooth: period 190 px, ARR at y=90, baseline y=190 -->
+  <polyline points="90,190 280,90 280,190 470,90 470,190 660,90 660,190 850,90" fill="none" stroke="#3b6ea5" stroke-width="2"/>
+  <text x="285" y="86" font-size="10" fill="#3b6ea5">ARR</text>
+  <line x1="90" y1="90" x2="850" y2="90" stroke="#3b6ea5" stroke-width="0.8" stroke-dasharray="4 4"/>
+
+  <!-- CCR crossing: CCR at y=140 → crossing at 40% of ramp -->
+  <line x1="90" y1="140" x2="850" y2="140" stroke="#d97757" stroke-width="0.8" stroke-dasharray="4 4"/>
+  <text x="92" y="136" font-size="10" fill="#d97757">CCR</text>
+
+  <!-- PWM output: high while CNT < CCR -->
+  <g transform="translate(0,120)">
+    <line x1="90" y1="190" x2="850" y2="190" stroke="#c9c4bc" stroke-width="1"/>
+    <polyline points="90,160 166,160 166,190 280,190 280,160 356,160 356,190 470,190 470,160 546,160 546,190 660,190 660,160 736,160 736,190 850,190" fill="none" stroke="#2f7d5b" stroke-width="2.2"/>
+    <text x="92" y="150" font-size="10" fill="#2f7d5b">PWM 输出</text>
+    <text x="420" y="230" font-size="10" fill="#4a4a4a">高电平 = CCR / (ARR + 1)；周期 = (ARR + 1) × 计数时钟</text>
+  </g>
+</svg>

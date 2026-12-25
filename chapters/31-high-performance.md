@@ -49,7 +49,7 @@ Adaptive 平台由一组功能集群（Functional Cluster）组成，每个功�
 
 一个典型的域控制器里有两颗芯片：一颗 SoC 运行感知、融合、规划这些计算密集的任务，一颗安全 MCU 运行 Classic AUTOSAR，负责与整车的 CAN、以太网通信、功能安全逻辑、刷写和 OTA 的底层。两者的分工：
 
-| | 安全 MCU | SoC |
+| 对比项 | 安全 MCU | SoC |
 | --- | --- | --- |
 | 操作系统 | Classic AUTOSAR OS | Linux / QNX / Adaptive |
 | 任务 | 整车通信、安全监控、执行器控制 | 感知、融合、规划、AI 推理 |
