@@ -1,5 +1,5 @@
 {
-  ,
-  ccodeFidelityc: true,
-  cgroupedDirectoryc: true
+  "chapters": 51,
+  "codeFidelity": true,
+  "groupedDirectory": true
 }
