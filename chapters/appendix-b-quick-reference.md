@@ -66,11 +66,11 @@
 
 | 项目 | 值 | 章 |
 | --- | --- | --- |
-| 常用编译选项 | `-mcpu`、`-mthumb`、`-ffreestanding`、`-ffunction-sections`、`-fdata-sections`、`-Os`、`-g`、`-Wall -Wextra` | 32 |
-| 常用链接选项 | `-T`（链接脚本）、`-Map`（MAP 文件）、`--gc-sections` | 32 |
-| 转换格式 | `objcopy -O ihex`（HEX），`objcopy -O srec`（S19），`objcopy -O binary`（BIN） | 32 |
-| 查看大小 | `arm-none-eabi-size`，text 加 data 占 Flash，data 加 bss 占 RAM | 32 |
-| 查看符号 | `arm-none-eabi-nm`，`arm-none-eabi-objdump -d`（反汇编） | 32 |
+| 常用编译选项 | `-mcpu`、`-mthumb`、`-ffreestanding`、`-ffunction-sections`、`-fdata-sections`、`-Os`、`-g`、`-Wall -Wextra` | 33 |
+| 常用链接选项 | `-T`（链接脚本）、`-Map`（MAP 文件）、`--gc-sections` | 33 |
+| 转换格式 | `objcopy -O ihex`（HEX），`objcopy -O srec`（S19），`objcopy -O binary`（BIN） | 33 |
+| 查看大小 | `arm-none-eabi-size`，text 加 data 占 Flash，data 加 bss 占 RAM | 33 |
+| 查看符号 | `arm-none-eabi-nm`，`arm-none-eabi-objdump -d`（反汇编） | 33 |
 
 ## 七、如何用这份速查
 
