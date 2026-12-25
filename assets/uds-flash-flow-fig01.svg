@@ -1,0 +1,63 @@
+<svg width="650" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" font-family="'PingFang SC','Microsoft YaHei',-apple-system,sans-serif">
+  <defs>
+    <marker id="arroww" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d97757"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="540" fill="#f8f6f3"/>
+
+  <text x="640" y="36" text-anchor="middle" font-size="18" font-weight="600" fill="#1a1a1a">UDS 刷写三阶段时序</text>
+  <text x="640" y="58" text-anchor="middle" font-size="11" fill="#6a6a6a">预编程（静默整车网络）→ 编程（写 Flash）→ 后编程（恢复现场）</text>
+
+  <rect x="20" y="80" width="400" height="400" rx="12" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <rect x="20" y="80" width="400" height="40" rx="12" fill="#4a4a4a"/>
+  <rect x="20" y="108" width="400" height="12" fill="#4a4a4a"/>
+  <text x="220" y="106" text-anchor="middle" font-size="13" font-weight="600" fill="#f8f6f3">① 预编程（App 模式 · 功能寻址）</text>
+  <text x="220" y="148" text-anchor="middle" font-size="11" fill="#1a1a1a">$10 03 扩展会话</text>
+  <text x="220" y="180" text-anchor="middle" font-size="11" fill="#1a1a1a">$27 安全访问（Seed/Key）</text>
+  <text x="220" y="212" text-anchor="middle" font-size="11" fill="#1a1a1a">$31 前置条件（车速 / 电压）</text>
+  <text x="220" y="244" text-anchor="middle" font-size="11" fill="#1a1a1a">$85 关闭 DTC 记录</text>
+  <text x="220" y="276" text-anchor="middle" font-size="11" fill="#1a1a1a">$28 静默报文收发</text>
+  <text x="220" y="308" text-anchor="middle" font-size="11" fill="#1a1a1a">$10 02 编程会话 → 复位</text>
+  <line x1="60" y1="330" x2="380" y2="330" stroke="#4a4a4a" stroke-opacity="0.3"/>
+  <text x="220" y="356" text-anchor="middle" font-size="10" font-weight="600" fill="#d97757">顺序：先 $85 后 $28</text>
+  <text x="220" y="378" text-anchor="middle" font-size="9" fill="#6a6a6a">防止关通信瞬间误报 DTC</text>
+  <text x="220" y="418" text-anchor="middle" font-size="9" fill="#6a6a6a">让全网静默，确认环境安全</text>
+  <text x="220" y="448" text-anchor="middle" font-size="10" fill="#1a1a1a">→ 触发 App 切到 Boot</text>
+
+  <line x1="425" y1="280" x2="445" y2="280" stroke="#d97757" stroke-width="3" marker-end="url(#arroww)"/>
+
+  <rect x="440" y="80" width="400" height="400" rx="12" fill="#f4e4c1" stroke="#d97757" stroke-width="2.5"/>
+  <rect x="440" y="80" width="400" height="40" rx="12" fill="#d97757"/>
+  <rect x="440" y="108" width="400" height="12" fill="#d97757"/>
+  <text x="640" y="106" text-anchor="middle" font-size="13" font-weight="600" fill="#f8f6f3">② 编程（Boot 模式 · 物理寻址）</text>
+  <text x="640" y="148" text-anchor="middle" font-size="11" fill="#1a1a1a">$27 Boot 解锁</text>
+  <text x="640" y="180" text-anchor="middle" font-size="11" fill="#1a1a1a">下 Flash Driver（$34/$36/$37）</text>
+  <text x="640" y="212" text-anchor="middle" font-size="11" fill="#1a1a1a">$31 擦除 Flash 区</text>
+  <text x="640" y="244" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">$34/$36/$37 下载新 APP</text>
+  <text x="640" y="276" text-anchor="middle" font-size="11" fill="#1a1a1a">$31 完整性 · 兼容性校验</text>
+  <text x="640" y="308" text-anchor="middle" font-size="11" fill="#1a1a1a">$11 复位生效</text>
+  <line x1="480" y1="330" x2="800" y2="330" stroke="#4a4a4a" stroke-opacity="0.3"/>
+  <text x="640" y="356" text-anchor="middle" font-size="10" font-weight="600" fill="#d97757">真正写 Flash 的阶段</text>
+  <text x="640" y="378" text-anchor="middle" font-size="9" fill="#6a6a6a">两层 CRC：$37 块级 + $31 DFFF 完整性</text>
+  <text x="640" y="418" text-anchor="middle" font-size="9" fill="#6a6a6a">块序号 blockSequenceCounter 检错重传</text>
+  <text x="640" y="448" text-anchor="middle" font-size="10" fill="#1a1a1a">→ 新版本正式生效</text>
+
+  <line x1="845" y1="280" x2="865" y2="280" stroke="#d97757" stroke-width="3" marker-end="url(#arroww)"/>
+
+  <rect x="860" y="80" width="400" height="400" rx="12" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <rect x="860" y="80" width="400" height="40" rx="12" fill="#4a4a4a"/>
+  <rect x="860" y="108" width="400" height="12" fill="#4a4a4a"/>
+  <text x="1060" y="106" text-anchor="middle" font-size="13" font-weight="600" fill="#f8f6f3">③ 后编程（恢复现场）</text>
+  <text x="1060" y="160" text-anchor="middle" font-size="11" fill="#1a1a1a">$10 03 扩展会话</text>
+  <text x="1060" y="200" text-anchor="middle" font-size="11" fill="#1a1a1a">$28 恢复报文收发</text>
+  <text x="1060" y="240" text-anchor="middle" font-size="11" fill="#1a1a1a">$85 恢复 DTC 记录</text>
+  <text x="1060" y="280" text-anchor="middle" font-size="11" fill="#1a1a1a">$10 01 默认会话</text>
+  <line x1="900" y1="310" x2="1220" y2="310" stroke="#4a4a4a" stroke-opacity="0.3"/>
+  <text x="1060" y="340" text-anchor="middle" font-size="10" font-weight="600" fill="#d97757">顺序：先 $28 后 $85</text>
+  <text x="1060" y="362" text-anchor="middle" font-size="9" fill="#6a6a6a">与预编程相反</text>
+  <text x="1060" y="410" text-anchor="middle" font-size="9" fill="#6a6a6a">整车网络恢复正常通信</text>
+  <text x="1060" y="448" text-anchor="middle" font-size="10" fill="#1a1a1a">→ 一颗 ECU 刷写完成</text>
+
+  <text x="640" y="520" text-anchor="middle" font-size="10" fill="#6a6a6a">多 ECU 刷写时：预编程静默用功能寻址广播全网，编程阶段切物理寻址逐个点对点刷</text>
+</svg>

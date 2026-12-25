@@ -1,0 +1,49 @@
+<svg width="650" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" font-family="'PingFang SC','Microsoft YaHei',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <rect width="1000" height="320" fill="#f8f6f3"/>
+
+  <text x="500" y="36" font-size="16" font-weight="700" fill="#1a1a1a" text-anchor="middle">SOME/IP 报文结构</text>
+
+  <!-- 前 8 / 后 8 标注 -->
+  <text x="270" y="80" font-size="10" font-weight="600" fill="#d97757" text-anchor="middle">前 8 字节 · SoAd 处理</text>
+  <line x1="95" y1="88" x2="445" y2="88" stroke="#d97757" stroke-width="1"/>
+  <text x="680" y="80" font-size="10" font-weight="600" fill="#d97757" text-anchor="middle">后 8 字节 · SomeIpXf 处理</text>
+  <line x1="455" y1="88" x2="905" y2="88" stroke="#d97757" stroke-width="1"/>
+
+  <!-- Header 字段块 -->
+  <rect x="90" y="100" width="180" height="80" rx="8" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="180" y="140" font-size="11" font-weight="600" fill="#1a1a1a" text-anchor="middle">Message ID</text>
+  <text x="180" y="165" font-size="8" fill="#6a6a6a" text-anchor="middle">4 字节</text>
+
+  <rect x="270" y="100" width="180" height="80" rx="8" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="360" y="140" font-size="11" font-weight="600" fill="#1a1a1a" text-anchor="middle">Length</text>
+  <text x="360" y="165" font-size="8" fill="#6a6a6a" text-anchor="middle">4 字节</text>
+
+  <rect x="450" y="100" width="180" height="80" rx="8" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="540" y="140" font-size="11" font-weight="600" fill="#1a1a1a" text-anchor="middle">Request ID</text>
+  <text x="540" y="165" font-size="8" fill="#6a6a6a" text-anchor="middle">4 字节</text>
+
+  <rect x="630" y="100" width="70" height="80" rx="6" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="665" y="135" font-size="8" font-weight="600" fill="#1a1a1a" text-anchor="middle">Protocol</text>
+  <text x="665" y="150" font-size="8" font-weight="600" fill="#1a1a1a" text-anchor="middle">Version</text>
+  <text x="665" y="170" font-size="8" fill="#6a6a6a" text-anchor="middle">1 字节</text>
+
+  <rect x="700" y="100" width="70" height="80" rx="6" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="735" y="135" font-size="8" font-weight="600" fill="#1a1a1a" text-anchor="middle">Interface</text>
+  <text x="735" y="150" font-size="8" font-weight="600" fill="#1a1a1a" text-anchor="middle">Version</text>
+  <text x="735" y="170" font-size="8" fill="#6a6a6a" text-anchor="middle">1 字节</text>
+
+  <rect x="770" y="100" width="70" height="80" rx="6" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="805" y="138" font-size="8" font-weight="600" fill="#1a1a1a" text-anchor="middle">Message</text>
+  <text x="805" y="153" font-size="8" font-weight="600" fill="#1a1a1a" text-anchor="middle">Type</text>
+  <text x="805" y="170" font-size="8" fill="#6a6a6a" text-anchor="middle">1 字节</text>
+
+  <rect x="840" y="100" width="70" height="80" rx="6" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="875" y="138" font-size="8" font-weight="600" fill="#1a1a1a" text-anchor="middle">Return</text>
+  <text x="875" y="153" font-size="8" font-weight="600" fill="#1a1a1a" text-anchor="middle">Code</text>
+  <text x="875" y="170" font-size="8" fill="#6a6a6a" text-anchor="middle">1 字节</text>
+
+  <!-- Payload -->
+  <rect x="90" y="205" width="820" height="80" rx="8" fill="#f4e4c1" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="500" y="242" font-size="12" font-weight="600" fill="#1a1a1a" text-anchor="middle">Payload(可变长)</text>
+  <text x="500" y="262" font-size="9" fill="#6a6a6a" text-anchor="middle">业务数据,按序列化规则编码</text>
+</svg>

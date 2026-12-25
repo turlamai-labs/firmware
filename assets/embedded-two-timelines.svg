@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 1000 720" font-family="'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<title>两条时间线：启动时间线与一帧数据的时间线</title>
+<defs>
+<marker id="arr-dark" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#4a4a4a"/></marker>
+<marker id="arr-orange" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#d97757"/></marker>
+<marker id="arr-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#38608f"/></marker>
+</defs>
+<rect width="1000" height="720" fill="#f8f6f3" rx="12"/>
+<text x="500" y="40" text-anchor="middle" font-size="25" font-weight="600" fill="#1a1a1a">同一个技术栈，两条时间线</text>
+<text x="500" y="66" text-anchor="middle" font-size="15" font-weight="400" fill="#5b5b5b">启动时间线每一格只走一次，数据时间线每收到一帧就走一遍；两条线经过的是同一组层</text>
+<text x="40" y="104" font-size="16" font-weight="600" fill="#a04a1a">启动时间线（上电后约 100 ms，只走一次）</text>
+<rect x="40" y="120" width="120" height="78" rx="10" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="100" y="146" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a1a">复位向量</text>
+<text x="100" y="170" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">硬件读 SP、PC</text>
+<line x1="160" y1="159" x2="178" y2="159" stroke="#d97757" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+<rect x="183" y="120" width="120" height="78" rx="10" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="243" y="146" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a1a">Reset_Handler</text>
+<text x="243" y="170" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">搬 .data 清 .bss</text>
+<line x1="303" y1="159" x2="321" y2="159" stroke="#d97757" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+<rect x="326" y="120" width="120" height="78" rx="10" fill="#f4e4c1" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="386" y="146" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a1a">FBL</text>
+<text x="386" y="170" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">验签、决定跳转</text>
+<line x1="446" y1="159" x2="464" y2="159" stroke="#d97757" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+<rect x="469" y="120" width="120" height="78" rx="10" fill="#f4e4c1" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="529" y="146" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a1a">APP 启动</text>
+<text x="529" y="170" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">EcuM_Init 各模块 Init</text>
+<line x1="589" y1="159" x2="607" y2="159" stroke="#d97757" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+<rect x="612" y="120" width="120" height="78" rx="10" fill="#dff0ea" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="672" y="146" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a1a">StartOS</text>
+<text x="672" y="170" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">任务和中断开始跑</text>
+<line x1="732" y1="159" x2="750" y2="159" stroke="#d97757" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+<rect x="755" y="120" width="205" height="78" rx="10" fill="#dff0ea" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="857" y="146" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a1a">BswM 规则触发</text>
+<text x="857" y="170" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">ComM → CanSM → CanIf → Can 总线打开</text>
+<text x="40" y="248" font-size="16" font-weight="600" fill="#2f4f7a">数据时间线（每一帧都走一遍）</text>
+<rect x="40" y="264" width="120" height="78" rx="10" fill="#dbe9f8" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="100" y="290" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a1a">CAN 控制器</text>
+<text x="100" y="314" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">报文进邮箱</text>
+<line x1="160" y1="303" x2="178" y2="303" stroke="#38608f" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+<rect x="183" y="264" width="120" height="78" rx="10" fill="#dbe9f8" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="243" y="290" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a1a">Can 中断</text>
+<text x="243" y="314" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">驱动读邮箱</text>
+<line x1="303" y1="303" x2="321" y2="303" stroke="#38608f" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+<rect x="326" y="264" width="120" height="78" rx="10" fill="#dbe9f8" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="386" y="290" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a1a">CanIf / PduR</text>
+<text x="386" y="314" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">查表路由</text>
+<line x1="446" y1="303" x2="464" y2="303" stroke="#38608f" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+<rect x="469" y="264" width="120" height="78" rx="10" fill="#dbe9f8" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="529" y="290" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a1a">Com</text>
+<text x="529" y="314" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">拆信号、超时监控</text>
+<line x1="589" y1="303" x2="607" y2="303" stroke="#38608f" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+<rect x="612" y="264" width="120" height="78" rx="10" fill="#dbe9f8" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="672" y="290" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a1a">RTE</text>
+<text x="672" y="314" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">唤醒接收任务</text>
+<line x1="732" y1="303" x2="750" y2="303" stroke="#38608f" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+<rect x="755" y="264" width="205" height="78" rx="10" fill="#f7e2d8" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="857" y="290" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a1a">SWC 处理</text>
+<text x="857" y="314" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">经 OS 切换到目标任务后执行</text>
+<text x="40" y="392" font-size="16" font-weight="600" fill="#2f6b5c">层与章的对应</text>
+<rect x="40" y="408" width="920" height="86" rx="10" fill="#fffdf9" stroke="#d9b77a" stroke-width="1.5"/>
+<text x="60" y="436" font-size="13.5" font-weight="400" fill="#1a1a1a">硬件与启动（01–04）：复位向量、Reset_Handler、链接脚本决定 FBL 和 APP 的位置</text>
+<text x="60" y="460" font-size="13.5" font-weight="400" fill="#1a1a1a">内核与驱动（05–09）：主循环、OS 上下文切换、中断与驱动、环形缓冲区、NvM 落盘</text>
+<text x="60" y="484" font-size="13.5" font-weight="400" fill="#1a1a1a">通信与信任（10–14）：CAN 驱动与收发器、CanTp 与 Dcm、lwIP、FBL 验签、HSM</text>
+<rect x="40" y="512" width="920" height="86" rx="10" fill="#fffdf9" stroke="#d9b77a" stroke-width="1.5"/>
+<text x="60" y="540" font-size="13.5" font-weight="400" fill="#1a1a1a">AUTOSAR 编排（15–17）：EcuM、BswM、ComM、CanSM 决定启动顺序；WdgM、MPU、E2E 加约束</text>
+<text x="60" y="564" font-size="13.5" font-weight="400" fill="#1a1a1a">服务与高算力（18–19）：SOME/IP 在 SoAd 之上，Adaptive 在 Linux 进程里，MCU 监护 SoC</text>
+<text x="60" y="588" font-size="13.5" font-weight="400" fill="#4a4a4a">启动时间线决定「什么时候能通信」，数据时间线决定「一帧进来之后多快被处理」。两条线交叉的地方就是系统设计的全部难点。</text>
+<text x="500" y="650" text-anchor="middle" font-size="14.5" font-weight="400" fill="#1a1a1a">读任何一个技术名词，先问它在哪条时间线上、在哪一格；答不出来，就说明还没有把它放进这张图。</text>
+<text x="500" y="678" text-anchor="middle" font-size="13.5" font-weight="400" fill="#4a4a4a">同一格里的技术可以互相替换（FreeRTOS 换 AUTOSAR OS、CAN 换 LIN），格子之间的顺序不能换。</text>
+</svg>

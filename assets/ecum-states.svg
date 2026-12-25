@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 451" width="650" height="451" style="--bg:#f8f6f3;--fg:#1a1a1a;--line:#4a4a4a;--accent:#d97757;--muted:#6a6a6a;--surface:#e8e6e3;--border:#4a4a4a;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto%20Sans%20SC:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Noto Sans SC', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Startup" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="ECU 上电" points="105,36 105,84" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Startup" data-to="Run" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="OS/RTE/BswM
+初始化完成" points="105,120.9 105,188" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Run" data-to="Shutdown" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="EcuM_GoDown" points="105,224.9 105,292" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Shutdown" data-to="Off" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="完全断电" points="105,328.9 105,396" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Shutdown" data-to="Sleep" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="低功耗" points="155,310.45 245,310.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Sleep" data-to="Run" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="唤醒验证通过" points="283,292 283,206.45 138,206.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Sleep" data-to="Off" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="完全断电" points="283,328.9 283,414.45 135,414.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Off" data-to="Startup" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="冷启动" points="75,414.45 35,414.45 35,102.45 62.5,102.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="_start" data-to="Startup" data-label="ECU 上电">
+  <rect x="72.712" y="44.85" width="64.576" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="105" y="60" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">ECU 上电</text>
+</g>
+<g class="edge-label" data-from="Startup" data-to="Run" data-label="OS/RTE/BswM
+初始化完成">
+  <rect x="57.565" y="132.15" width="94.87" height="44.6" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="105" y="154.45" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)"><tspan x="105" dy="-3.3">OS/RTE/BswM</tspan><tspan x="105" dy="14.3">初始化完成</tspan></text>
+</g>
+<g class="edge-label" data-from="Run" data-to="Shutdown" data-label="EcuM_GoDown">
+  <rect x="59.644" y="243.3" width="90.712" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="105" y="258.45" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">EcuM_GoDown</text>
+</g>
+<g class="edge-label" data-from="Shutdown" data-to="Off" data-label="完全断电">
+  <rect x="72.415" y="347.3" width="65.17" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="105" y="362.45" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">完全断电</text>
+</g>
+<g class="edge-label" data-from="Shutdown" data-to="Sleep" data-label="低功耗">
+  <rect x="173.355" y="295.3" width="53.29" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="200" y="310.45" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">低功耗</text>
+</g>
+<g class="edge-label" data-from="Sleep" data-to="Run" data-label="唤醒验证通过">
+  <rect x="166.035" y="191.3" width="88.93" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="210.5" y="206.45" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">唤醒验证通过</text>
+</g>
+<g class="edge-label" data-from="Sleep" data-to="Off" data-label="完全断电">
+  <rect x="176.415" y="399.3" width="65.17" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="209" y="414.45" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">完全断电</text>
+</g>
+<g class="edge-label" data-from="Off" data-to="Startup" data-label="冷启动">
+  <rect x="8.355" y="243.3" width="53.29" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="35" y="258.45" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.85">冷启动</text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="105" cy="24" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="Startup" data-label="Startup" data-shape="rounded">
+  <rect x="62.5" y="84" width="85" height="36.9" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="105" y="102.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Startup</text>
+</g>
+<g class="node" data-id="Run" data-label="Run" data-shape="rounded">
+  <rect x="72" y="188" width="66" height="36.9" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="105" y="206.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Run</text>
+</g>
+<g class="node" data-id="Shutdown" data-label="Shutdown" data-shape="rounded">
+  <rect x="55" y="292" width="100" height="36.9" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="105" y="310.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Shutdown</text>
+</g>
+<g class="node" data-id="Sleep" data-label="Sleep" data-shape="rounded">
+  <rect x="245" y="292" width="76" height="36.9" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="283" y="310.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Sleep</text>
+</g>
+<g class="node" data-id="Off" data-label="Off" data-shape="rounded">
+  <rect x="75" y="396" width="60" height="36.9" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="105" y="414.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Off</text>
+</g>
+</svg>

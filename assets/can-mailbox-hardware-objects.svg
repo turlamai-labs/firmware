@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 1040 490" font-family="PingFang SC, Microsoft YaHei, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#4a4a4a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1040" height="490" fill="#f8f6f3"/>
+  <text x="520" y="34" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a1a">Can 驱动的邮箱抽象：四种硬件对象分食一个邮箱池</text>
+
+  <!-- CanIf -->
+  <rect x="220" y="70" width="600" height="60" rx="12" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="520" y="96" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">CanIf · 接口层</text>
+  <text x="520" y="116" text-anchor="middle" font-size="8" fill="#6a6a6a">Can_Write(Hth, Pdu) ↓ · RxIndication(Hrth, PduInfo) ↑ · 第二道软件过滤</text>
+
+  <line x1="320" y1="130" x2="150" y2="176" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="450" y1="130" x2="400" y2="176" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="590" y1="130" x2="640" y2="176" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="720" y1="130" x2="890" y2="176" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 四种硬件对象 -->
+  <rect x="40" y="178" width="220" height="110" rx="12" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="150" y="204" text-anchor="middle" font-size="10" font-weight="600" fill="#1a1a1a">RX_FULLCAN</text>
+  <text x="150" y="224" text-anchor="middle" font-size="8" fill="#1a1a1a">专属于一个 ID</text>
+  <text x="150" y="240" text-anchor="middle" font-size="8" fill="#1a1a1a">硬件过滤，报文直达</text>
+  <text x="150" y="262" text-anchor="middle" font-size="8" fill="#6a6a6a">高频关键信号 · 贵而快</text>
+
+  <rect x="290" y="178" width="220" height="110" rx="12" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="400" y="204" text-anchor="middle" font-size="10" font-weight="600" fill="#1a1a1a">RX_BASICCAN</text>
+  <text x="400" y="224" text-anchor="middle" font-size="8" fill="#1a1a1a">共享接收池</text>
+  <text x="400" y="240" text-anchor="middle" font-size="8" fill="#1a1a1a">一群 ID 共用，软件再筛</text>
+  <text x="400" y="262" text-anchor="middle" font-size="8" fill="#6a6a6a">低频诊断报文 · 便宜</text>
+
+  <rect x="540" y="178" width="220" height="110" rx="12" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="650" y="204" text-anchor="middle" font-size="10" font-weight="600" fill="#1a1a1a">TX_FULLCAN</text>
+  <text x="650" y="224" text-anchor="middle" font-size="8" fill="#1a1a1a">专属发送槽</text>
+  <text x="650" y="240" text-anchor="middle" font-size="8" fill="#1a1a1a">装填即发，到点必达</text>
+  <text x="650" y="262" text-anchor="middle" font-size="8" fill="#6a6a6a">周期报文 · 延迟确定</text>
+
+  <rect x="790" y="178" width="220" height="110" rx="12" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="900" y="204" text-anchor="middle" font-size="10" font-weight="600" fill="#1a1a1a">TX_BASICCAN</text>
+  <text x="900" y="224" text-anchor="middle" font-size="8" fill="#1a1a1a">共享发送池</text>
+  <text x="900" y="240" text-anchor="middle" font-size="8" fill="#1a1a1a">发送时动态装填 ID</text>
+  <text x="900" y="262" text-anchor="middle" font-size="8" fill="#6a6a6a">零散事件报文 · 灵活</text>
+
+  <line x1="150" y1="288" x2="300" y2="330" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="400" y1="288" x2="440" y2="330" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="650" y1="288" x2="600" y2="330" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="900" y1="288" x2="740" y2="330" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="520" y="316" text-anchor="middle" font-size="8" fill="#6a6a6a">区间索引（MailboxXxStartIdx / EndIdx）导航</text>
+
+  <!-- 邮箱池 -->
+  <rect x="40" y="332" width="970" height="86" rx="12" fill="#d97757" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="525" y="360" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">MCMCAN 邮箱池：8 个控制器 × 各自消息对象，共两百多个邮箱</text>
+  <text x="525" y="382" text-anchor="middle" font-size="9" fill="#1a1a1a">覆盖智驾、动力、车身、传感器等典型网段——一张整车网络拓扑，500 kbps</text>
+  <text x="525" y="402" text-anchor="middle" font-size="8" fill="#1a1a1a">收发处理全轮询（CAN_TX/RX_PROCESSING = POLLING）：八控制器并发下以时间预算换中断风暴免疫</text>
+
+  <text x="520" y="456" text-anchor="middle" font-size="8" fill="#6a6a6a">两级过滤：硬件对象做第一道粗筛，CanIf 软件过滤做第二道精筛——贵而快的邮箱留给最关键的报文</text>
+</svg>

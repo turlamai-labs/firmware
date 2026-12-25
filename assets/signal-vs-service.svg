@@ -1,0 +1,88 @@
+<svg width="650" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif">
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#4a4a4a"/>
+    </marker>
+    <marker id="a-l" markerWidth="8" markerHeight="6" refX="0" refY="3" orient="auto">
+      <polygon points="8 0, 0 3, 8 6" fill="#d97757"/>
+    </marker>
+    <marker id="a-r" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#d97757"/>
+    </marker>
+  </defs>
+  <rect width="900" height="380" fill="#f8f6f3" rx="8"/>
+  <text x="450" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a1a">信号模式 vs 服务模式</text>
+
+  <!-- 左侧：CP 信号模式 -->
+  <rect x="30" y="45" width="410" height="320" rx="12" fill="none" stroke="#a8c5e6" stroke-width="2"/>
+  <rect x="30" y="45" width="410" height="36" rx="12" fill="#a8c5e6"/>
+  <rect x="30" y="69" width="410" height="12" fill="#a8c5e6"/>
+  <text x="235" y="68" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">CP 信号模式（广播式）</text>
+
+  <!-- ECU-A -->
+  <rect x="60" y="100" width="100" height="50" rx="8" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="110" y="128" text-anchor="middle" font-size="10" font-weight="600" fill="#1a1a1a">ECU-A</text>
+  <text x="110" y="142" text-anchor="middle" font-size="8" fill="#6a6a6a">每 10ms 发送</text>
+
+  <!-- CAN Bus bar -->
+  <rect x="55" y="175" width="360" height="30" rx="4" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="235" y="194" text-anchor="middle" font-size="10" font-weight="600" fill="#1a1a1a">CAN 总线</text>
+  <line x1="110" y1="150" x2="110" y2="175" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- 广播箭头到各 ECU -->
+  <line x1="110" y1="205" x2="110" y2="230" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="235" y1="205" x2="235" y2="230" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="360" y1="205" x2="360" y2="230" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- 接收 ECU -->
+  <rect x="60" y="234" width="100" height="40" rx="8" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="110" y="258" text-anchor="middle" font-size="9" fill="#1a1a1a">ECU-B ✓</text>
+  <rect x="185" y="234" width="100" height="40" rx="8" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="235" y="258" text-anchor="middle" font-size="9" fill="#1a1a1a">ECU-C ✓</text>
+  <rect x="310" y="234" width="100" height="40" rx="8" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="360" y="258" text-anchor="middle" font-size="9" fill="#6a6a6a">ECU-D ✗ 不需要</text>
+
+  <!-- 说明 -->
+  <text x="235" y="305" text-anchor="middle" font-size="9" fill="#d97757">不管有没有人需要，一直发</text>
+  <text x="235" y="322" text-anchor="middle" font-size="9" fill="#6a6a6a">固定周期广播，带宽浪费</text>
+
+  <!-- 右侧：AP 服务模式 -->
+  <rect x="460" y="45" width="410" height="320" rx="12" fill="none" stroke="#9dd4c7" stroke-width="2"/>
+  <rect x="460" y="45" width="410" height="36" rx="12" fill="#9dd4c7"/>
+  <rect x="460" y="69" width="410" height="12" fill="#9dd4c7"/>
+  <text x="665" y="68" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">AP 服务模式（订阅式）</text>
+
+  <!-- ECU-A 服务端 -->
+  <rect x="490" y="100" width="120" height="50" rx="8" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="550" y="122" text-anchor="middle" font-size="10" font-weight="600" fill="#1a1a1a">ECU-A</text>
+  <text x="550" y="140" text-anchor="middle" font-size="8" fill="#6a6a6a">提供"车速服务"</text>
+
+  <!-- 服务发现（总线上方居中） -->
+  <rect x="645" y="143" width="80" height="28" rx="4" fill="#f4e4c1" stroke="#d97757" stroke-width="1"/>
+  <text x="685" y="161" text-anchor="middle" font-size="9" font-weight="600" fill="#1a1a1a">服务发现</text>
+
+  <!-- SD 双向箭头 -->
+  <line x1="610" y1="145" x2="645" y2="155" stroke="#d97757" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#a-r)"/>
+  <text x="616" y="140" fill="#d97757" font-size="7">Offer</text>
+  <line x1="685" y1="171" x2="685" y2="240" stroke="#d97757" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#a-r)"/>
+  <text x="695" y="210" fill="#d97757" font-size="7">Find</text>
+
+  <!-- SOME/IP Bus -->
+  <rect x="485" y="240" width="360" height="30" rx="4" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="665" y="259" text-anchor="middle" font-size="10" font-weight="600" fill="#1a1a1a">以太网 / SOME/IP</text>
+  <line x1="550" y1="150" x2="550" y2="240" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- 订阅 ECU -->
+  <line x1="550" y1="270" x2="550" y2="295" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="490" y="299" width="120" height="40" rx="8" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="550" y="315" text-anchor="middle" font-size="9" fill="#1a1a1a">ECU-B 订阅</text>
+  <text x="550" y="329" text-anchor="middle" font-size="8" fill="#6a6a6a">变化时才收到</text>
+
+  <!-- 未订阅 -->
+  <rect x="670" y="299" width="90" height="40" rx="8" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="715" y="323" text-anchor="middle" font-size="9" fill="#6a6a6a">ECU-D 未订阅</text>
+
+  <!-- 说明 -->
+  <text x="665" y="355" text-anchor="middle" font-size="9" fill="#d97757">按需获取，变化时才通知</text>
+  <text x="665" y="368" text-anchor="middle" font-size="9" fill="#6a6a6a">节省带宽，灵活订阅</text>
+</svg>

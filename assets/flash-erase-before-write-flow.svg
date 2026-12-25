@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 1200 560" font-family="PingFang SC, Microsoft YaHei, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4a4a4a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="560" fill="#f8f6f3"/>
+
+  <!-- step 1 -->
+  <rect x="80" y="50" width="360" height="80" rx="12" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="260" y="80" text-anchor="middle" font-size="12" font-weight="600" fill="#1a1a1a">1 · 读：整个扇区读进 RAM</text>
+  <text x="260" y="106" text-anchor="middle" font-size="9" fill="#6a6a6a">4KB 原样备份</text>
+
+  <!-- step 2 -->
+  <rect x="80" y="180" width="360" height="80" rx="12" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="260" y="210" text-anchor="middle" font-size="12" font-weight="600" fill="#1a1a1a">2 · 改：在 RAM 中修改目标字节</text>
+  <text x="260" y="236" text-anchor="middle" font-size="9" fill="#6a6a6a">只动那 1 个字节</text>
+
+  <!-- step 3: erase, pain point -->
+  <rect x="80" y="310" width="360" height="80" rx="12" fill="#d97757" stroke="#4a4a4a" stroke-width="2"/>
+  <text x="260" y="340" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">3 · 擦：擦除整个扇区</text>
+  <text x="260" y="366" text-anchor="middle" font-size="9" fill="#ffffff">4KB 全部回到 FFh —— 痛点所在</text>
+
+  <!-- step 4 -->
+  <rect x="80" y="440" width="360" height="80" rx="12" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="260" y="470" text-anchor="middle" font-size="12" font-weight="600" fill="#1a1a1a">4 · 写：整块写回 Flash</text>
+  <text x="260" y="496" text-anchor="middle" font-size="9" fill="#6a6a6a">RAM 里的备份一次性写入</text>
+
+  <!-- arrows -->
+  <line x1="260" y1="130" x2="260" y2="174" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="260" y1="260" x2="260" y2="304" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="260" y1="390" x2="260" y2="434" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- why card -->
+  <rect x="560" y="50" width="600" height="470" rx="14" fill="#f4e4c1" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="600" y="94" font-size="12" font-weight="700" fill="#1a1a1a">为什么改 1 个字节也要搬 4KB？</text>
+
+  <text x="600" y="140" font-size="10" fill="#1a1a1a">· Flash 的写只能把 1 改成 0；把 0 变回 1，只能整扇区擦除</text>
+  <text x="600" y="168" font-size="10" fill="#1a1a1a">· 擦除的最小单位是扇区，不是字节——擦完整扇区全是 FFh</text>
+  <text x="600" y="196" font-size="10" fill="#1a1a1a">· 所以改任何字节前，必须先整块读出、擦除、再整块写回</text>
+
+  <line x1="600" y1="224" x2="1120" y2="224" stroke="#4a4a4a" stroke-width="1" stroke-opacity="0.35"/>
+
+  <text x="600" y="262" font-size="11" font-weight="600" fill="#1a1a1a">代价</text>
+  <text x="600" y="292" font-size="10" fill="#1a1a1a">· 写放大：改 1 字节 ≈ 实际搬动 4KB</text>
+  <text x="600" y="320" font-size="10" fill="#1a1a1a">· 寿命损耗：Flash 约 1 万～10 万次/扇区，EEPROM 高一个数量级</text>
+  <text x="600" y="348" font-size="10" fill="#1a1a1a">· 掉电窗口：擦除之后、写回之前掉电，整个扇区数据全丢</text>
+
+  <line x1="600" y1="376" x2="1120" y2="376" stroke="#4a4a4a" stroke-width="1" stroke-opacity="0.35"/>
+
+  <text x="600" y="414" font-size="11" font-weight="600" fill="#1a1a1a">对照：EEPROM</text>
+  <text x="600" y="444" font-size="10" fill="#1a1a1a">· 按字节擦写，可原地改，不用搬整块</text>
+  <text x="600" y="472" font-size="10" fill="#1a1a1a">· 代价是容量小、单价高——两种存储是同一物理的两种取舍</text>
+</svg>

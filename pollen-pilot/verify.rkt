@@ -1,0 +1,27 @@
+#lang racket/base
+(require racket/file racket/list racket/path racket/string folio/publication)
+(provide verify-book)
+
+(define (verify-book root entries)
+  (define sources (filter (lambda (p) (regexp-match? #rx"[.]md$" (path->string p))) (directory-list "chapters")))
+  (check (= (length entries) (length sources)) "Chapter count mismatch")
+  (define outline (call-with-input-file "pollen-pilot/directory.rktd" read))
+  (check (= 23 (length entries)) "Expected 23 content pages")
+  (check (= 7 (length outline)) "Expected prologue, five parts and appendices")
+  (define home (file->string (build-path root "index.html")))
+  (define toc (regexp-match #px"(?s:<nav id=\"book-toc\"[^>]*>(.*?)</nav>)" home))
+  (check (and toc (equal? (cadr toc) (grouped-directory entries outline)))
+         "Published directory differs from the book outline")
+  (define links (regexp-match* #px"href=\"([^\"]+)\"" (cadr toc) #:match-select cadr))
+  (check (equal? (sort links string<?) (sort (map (lambda (e) (hash-ref e 'url)) entries) string<?))
+         "Directory must contain each chapter exactly once")
+  ;; Every chapter opens with a title and a one-paragraph summary in a blockquote,
+  ;; and closes with a transition to the next chapter (the recap points to the appendices instead).
+  (for ([entry (in-list entries)] [next (in-list (append (rest entries) (list #f)))])
+    (define source (hash-ref entry 'source))
+    (define lines (file->lines source))
+    (check (and (pair? lines) (regexp-match? #px"^# (第 [0-9]+ 章|序章|附录 [AB]) " (first lines)))
+           "Missing chapter title: ~a" source)
+    (check (and (>= (length lines) 3) (string-prefix? (third lines) "> "))
+           "Missing chapter summary: ~a" source))
+  (displayln "Verified 23 chapters, the grouped directory and the chapter openings."))

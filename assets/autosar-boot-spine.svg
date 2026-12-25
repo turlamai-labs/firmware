@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 340" width="650" height="340" style="--bg:#f8f6f3;--fg:#1a1a1a;--line:#4a4a4a;--accent:#d97757;--muted:#6a6a6a;--surface:#e8e6e3;--border:#4a4a4a;--blue:#a8c5e6;--green:#9dd4c7;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Noto Sans SC', system-ui, sans-serif; }
+  svg {
+    --_text: var(--fg);
+    --_text-sec: var(--muted);
+    --_text-muted: var(--muted);
+    --_line: var(--line);
+    --_arrow: var(--accent);
+    --_node-stroke: var(--border);
+  }
+</style>
+<defs>
+  <marker id="ah" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="ahl" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_line)" stroke="var(--_line)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<text x="520" y="26" text-anchor="middle" font-size="16" font-weight="600" fill="var(--_text)" dy="4">ECU 启动主线：从复位到 RUN 的七阶段骨架</text>
+
+<!-- OS 前 / OS 后 分界 -->
+<line x1="510" y1="70" x2="510" y2="186" stroke="var(--_arrow)" stroke-width="1.2" stroke-dasharray="5,4" />
+<text x="510" y="64" text-anchor="middle" font-size="10" font-weight="600" fill="var(--_arrow)" dy="3">OS 前 ｜ OS 后</text>
+
+<!-- 第一行：阶段 0 → 1 → 2 → 3 -->
+<g><rect x="40" y="92" width="200" height="70" rx="8" fill="var(--blue)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="140" y="120" text-anchor="middle" font-size="12" font-weight="600" fill="var(--_text)">阶段 0 复位与启动代码</text><text x="140" y="140" text-anchor="middle" font-size="10" fill="var(--_text-sec)">启动代码（建栈/.data/.bss）</text></g>
+<g><rect x="270" y="92" width="200" height="70" rx="8" fill="var(--surface)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="370" y="120" text-anchor="middle" font-size="12" font-weight="600" fill="var(--_text)">阶段 1 驱动初始化 Zero</text><text x="370" y="140" text-anchor="middle" font-size="10" fill="var(--_text-sec)">OS 前 · Mcu / Port / Dio</text></g>
+<g><rect x="550" y="92" width="200" height="70" rx="8" fill="var(--accent)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="650" y="120" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">阶段 2 启动 OS</text><text x="650" y="140" text-anchor="middle" font-size="10" fill="#ffffff">StartOS()</text></g>
+<g><rect x="780" y="92" width="200" height="70" rx="8" fill="var(--surface)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="880" y="120" text-anchor="middle" font-size="12" font-weight="600" fill="var(--_text)">阶段 3 驱动初始化 One</text><text x="880" y="140" text-anchor="middle" font-size="10" fill="var(--_text-sec)">OS 后 · Can / NvM / Dem</text></g>
+<polyline points="240,127 268,127" fill="none" stroke="var(--_line)" stroke-width="1.2" marker-end="url(#ahl)" />
+<polyline points="520,127 548,127" fill="none" stroke="var(--_line)" stroke-width="1.2" marker-end="url(#ahl)" />
+<polyline points="750,127 778,127" fill="none" stroke="var(--_line)" stroke-width="1.2" marker-end="url(#ahl)" />
+
+<!-- 转折：阶段 3 向下接阶段 4 -->
+<polyline points="880,162 880,196 880,224" fill="none" stroke="var(--_line)" stroke-width="1.2" marker-end="url(#ahl)" />
+
+<!-- 第二行（蛇形向左）：阶段 4 → 5 → 6 -->
+<g><rect x="780" y="232" width="200" height="70" rx="8" fill="var(--surface)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="880" y="260" text-anchor="middle" font-size="12" font-weight="600" fill="var(--_text)">阶段 4 NvM 恢复</text><text x="880" y="280" text-anchor="middle" font-size="10" fill="var(--_text-sec)">NvM_ReadAll 读回 RAM</text></g>
+<g><rect x="550" y="232" width="200" height="70" rx="8" fill="var(--surface)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="650" y="260" text-anchor="middle" font-size="12" font-weight="600" fill="var(--_text)">阶段 5 BswM 仲裁</text><text x="650" y="280" text-anchor="middle" font-size="10" fill="var(--_text-sec)">初始模式裁决</text></g>
+<g><rect x="270" y="232" width="200" height="70" rx="8" fill="var(--green)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="370" y="260" text-anchor="middle" font-size="12" font-weight="600" fill="var(--_text)">阶段 6 进入 RUN</text><text x="370" y="280" text-anchor="middle" font-size="10" fill="var(--_text-sec)">周期调度开始（稳态）</text></g>
+<polyline points="780,267 752,267" fill="none" stroke="var(--_line)" stroke-width="1.2" marker-end="url(#ahl)" />
+<polyline points="500,267 472,267" fill="none" stroke="var(--_line)" stroke-width="1.2" marker-end="url(#ahl)" />
+
+<text x="520" y="328" text-anchor="middle" font-size="10" fill="var(--_text-muted)" dy="3">核心原则：初始化顺序 = 依赖顺序，先初始化的模块不能依赖后初始化的模块</text>
+</svg>

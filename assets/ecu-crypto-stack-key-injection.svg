@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" width="650" font-family="PingFang SC, Microsoft YaHei, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4a4a4a"/>
+    </marker>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97757"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="660" fill="#f8f6f3"/>
+
+  <text x="500" y="38" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a1a">零部件内部的密钥栈:配置只有编号,密钥值只在产线出现</text>
+
+  <!-- Application layer container -->
+  <rect x="60" y="70" width="570" height="130" rx="12" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="345" y="95" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">应用软件(SWC)</text>
+  <rect x="85" y="110" width="250" height="66" rx="8" fill="#ffffff" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="210" y="136" text-anchor="middle" font-size="10" fill="#1a1a1a">诊断解锁(UDS 0x27)</text>
+  <text x="210" y="158" text-anchor="middle" font-size="9" fill="#6a6a6a">GetSeed / CompareKey 手写填入</text>
+  <rect x="355" y="110" width="250" height="66" rx="8" fill="#ffffff" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="480" y="136" text-anchor="middle" font-size="10" fill="#1a1a1a">SecOC 报文认证</text>
+  <text x="480" y="158" text-anchor="middle" font-size="9" fill="#6a6a6a">CMAC 生成 / 校验,每报文一把钥</text>
+
+  <!-- Csm -->
+  <rect x="60" y="240" width="570" height="64" rx="12" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="345" y="267" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">Csm 密码服务管理器</text>
+  <text x="345" y="288" text-anchor="middle" font-size="9" fill="#1a1a1a">统一入口,按密钥编号发起密码学任务</text>
+
+  <!-- CryIf -->
+  <rect x="60" y="344" width="570" height="64" rx="12" fill="#f4e4c1" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="345" y="371" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">CryIf 密码接口</text>
+  <text x="345" y="392" text-anchor="middle" font-size="9" fill="#1a1a1a">按原语路由到底层驱动</text>
+
+  <!-- Crypto Driver container -->
+  <rect x="60" y="448" width="570" height="120" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="345" y="473" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">Crypto Driver(密钥槽)</text>
+  <rect x="85" y="490" width="105" height="46" rx="8" fill="#ffffff" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="137" y="518" text-anchor="middle" font-size="10" fill="#1a1a1a">Slot 0</text>
+  <rect x="205" y="490" width="105" height="46" rx="8" fill="#ffffff" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="257" y="518" text-anchor="middle" font-size="10" fill="#1a1a1a">Slot 1</text>
+  <rect x="325" y="490" width="105" height="46" rx="8" fill="#ffffff" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="377" y="518" text-anchor="middle" font-size="10" fill="#1a1a1a">Slot 2</text>
+  <rect x="445" y="490" width="60" height="46" rx="8" fill="#ffffff" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="475" y="518" text-anchor="middle" font-size="10" fill="#1a1a1a">…</text>
+  <text x="545" y="518" text-anchor="middle" font-size="9" fill="#6a6a6a">只有编号</text>
+
+  <!-- OEM KMS -->
+  <rect x="720" y="70" width="240" height="90" rx="12" fill="#f4e4c1" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="840" y="98" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">OEM KMS</text>
+  <text x="840" y="120" text-anchor="middle" font-size="9" fill="#1a1a1a">下发密钥清单:哪把钥</text>
+  <text x="840" y="138" text-anchor="middle" font-size="9" fill="#1a1a1a">保护哪条报文、哪个等级</text>
+
+  <!-- KMS -> app dashed -->
+  <line x1="720" y1="115" x2="635" y2="115" stroke="#4a4a4a" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+  <text x="678" y="103" text-anchor="middle" font-size="8" fill="#6a6a6a">密钥引用</text>
+
+  <!-- Injection tool -->
+  <rect x="720" y="460" width="240" height="100" rx="12" fill="#f4e4c1" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="840" y="488" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">产线注入工具</text>
+  <text x="840" y="510" text-anchor="middle" font-size="9" fill="#1a1a1a">密文护送 + 挑战应答</text>
+  <text x="840" y="528" text-anchor="middle" font-size="9" fill="#1a1a1a">+ 回执确认</text>
+
+  <!-- injection arrow -->
+  <line x1="720" y1="510" x2="635" y2="510" stroke="#d97757" stroke-width="1.8" marker-end="url(#arrowAccent)"/>
+  <text x="678" y="496" text-anchor="middle" font-size="8" fill="#d97757" font-weight="600">密钥值写入</text>
+
+  <!-- vertical arrows -->
+  <line x1="345" y1="200" x2="345" y2="235" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="345" y1="304" x2="345" y2="339" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="345" y1="408" x2="345" y2="443" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- bottom takeaway -->
+  <rect x="60" y="600" width="900" height="44" rx="8" fill="#f4e4c1" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="510" y="627" text-anchor="middle" font-size="10" font-weight="600" fill="#1a1a1a">密钥值不进代码库、不进配置文件:配置里只有槽位编号,密钥值在产线注入一次,运行期只按编号引用</text>
+</svg>

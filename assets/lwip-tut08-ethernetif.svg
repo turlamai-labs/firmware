@@ -1,0 +1,106 @@
+<svg width="650" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 620" font-family="'PingFang SC','Microsoft YaHei',-apple-system,sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#4a4a4a"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="10" markerHeight="8" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#d97757"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="8" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#9dd4c7"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="1040" height="620" fill="#f8f6f3"/>
+
+  <!-- 标题 -->
+  <text x="520" y="30" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a1a">ethernetif 四个函数在收发路径</text>
+  <text x="520" y="46" text-anchor="middle" font-size="8" fill="#6a6a6a">ethernetif.c 用 4 个函数把 netif 回调接到具体网卡：初始化、发送、接收、输入分拣</text>
+
+  <!-- ===== 中央 netif 框（米色） ===== -->
+  <rect x="430" y="200" width="180" height="200" rx="12" fill="#f4e4c1" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="520" y="226" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">netif</text>
+  <line x1="445" y1="236" x2="595" y2="236" stroke="#4a4a4a" stroke-width="0.8"/>
+  <text x="520" y="262" text-anchor="middle" font-size="9" fill="#1a1a1a">output → etharp_output</text>
+  <text x="520" y="288" text-anchor="middle" font-size="9" fill="#1a1a1a">linkoutput → low_level_output</text>
+  <text x="520" y="314" text-anchor="middle" font-size="9" fill="#1a1a1a">input → tcpip_input</text>
+  <text x="520" y="346" text-anchor="middle" font-size="8" fill="#6a6a6a">函数指针已绑定</text>
+  <text x="520" y="372" text-anchor="middle" font-size="8" fill="#6a6a6a">（low_level_init 时挂上）</text>
+
+  <!-- ===== 发送路径 TX（橙色，左上→右下） ===== -->
+  <!-- 协议栈 -->
+  <rect x="50" y="120" width="160" height="58" rx="8" fill="#d97757" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="130" y="146" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">协议栈</text>
+  <text x="130" y="164" text-anchor="middle" font-size="8" fill="#6a6a6a">tcp/ip 层要发包</text>
+
+  <!-- TX 箭头：协议栈 → netif output -->
+  <path d="M 210 149 Q 320 149 430 240" fill="none" stroke="#d97757" stroke-width="2" marker-end="url(#arrowOrange)"/>
+  <text x="300" y="150" text-anchor="middle" font-size="9" font-weight="600" fill="#d97757">① output</text>
+
+  <!-- low_level_output 高亮（橙描边，稍粗） -->
+  <rect x="700" y="150" width="190" height="62" rx="8" fill="#f4e4c1" stroke="#d97757" stroke-width="2.5"/>
+  <text x="795" y="176" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">low_level_output</text>
+  <text x="795" y="194" text-anchor="middle" font-size="8" fill="#6a6a6a">把 pbuf 写进网卡发送寄存器</text>
+
+  <!-- TX 箭头：netif linkoutput → low_level_output -->
+  <path d="M 610 280 Q 660 220 700 181" fill="none" stroke="#d97757" stroke-width="2" marker-end="url(#arrowOrange)"/>
+  <text x="660" y="232" text-anchor="middle" font-size="9" font-weight="600" fill="#d97757">② linkoutput</text>
+
+  <!-- 网卡硬件（右侧居中） -->
+  <rect x="850" y="290" width="150" height="62" rx="8" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="925" y="316" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">网卡硬件</text>
+  <text x="925" y="334" text-anchor="middle" font-size="8" fill="#6a6a6a">MAC / PHY</text>
+
+  <!-- TX 箭头：low_level_output → 网卡硬件 -->
+  <path d="M 890 212 Q 925 250 925 286" fill="none" stroke="#d97757" stroke-width="2" marker-end="url(#arrowOrange)"/>
+  <text x="948" y="252" text-anchor="start" font-size="9" font-weight="600" fill="#d97757">③ 写硬件</text>
+
+  <!-- TX 旁标 -->
+  <text x="520" y="86" text-anchor="middle" font-size="11" font-weight="600" fill="#d97757">TX 发送路径</text>
+
+  <!-- ===== 接收路径 RX（绿色，右下→左上） ===== -->
+  <!-- low_level_input 高亮（绿描边） -->
+  <rect x="700" y="390" width="190" height="62" rx="8" fill="#f4e4c1" stroke="#9dd4c7" stroke-width="2.5"/>
+  <text x="795" y="416" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">low_level_input</text>
+  <text x="795" y="434" text-anchor="middle" font-size="8" fill="#6a6a6a">从网卡读出包，封装成 pbuf</text>
+
+  <!-- RX 箭头：网卡硬件 → low_level_input -->
+  <path d="M 925 352 Q 925 372 890 388" fill="none" stroke="#9dd4c7" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- ethernetif_input -->
+  <rect x="470" y="460" width="200" height="62" rx="8" fill="#f4e4c1" stroke="#9dd4c7" stroke-width="2.5"/>
+  <text x="570" y="486" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">ethernetif_input</text>
+  <text x="570" y="504" text-anchor="middle" font-size="8" fill="#6a6a6a">判断 ARP/IP，调 netif->input</text>
+
+  <!-- RX 箭头：low_level_input → ethernetif_input -->
+  <path d="M 700 421 Q 660 440 670 460" fill="none" stroke="#9dd4c7" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- RX 箭头：ethernetif_input → netif input -->
+  <path d="M 520 460 Q 470 410 460 360" fill="none" stroke="#9dd4c7" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <text x="430" y="430" text-anchor="middle" font-size="9" font-weight="600" fill="#9dd4c7">input</text>
+
+  <!-- 协议栈（接收端，左下） -->
+  <rect x="50" y="460" width="160" height="62" rx="8" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="130" y="486" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">协议栈</text>
+  <text x="130" y="504" text-anchor="middle" font-size="8" fill="#6a6a6a">tcpip_thread 处理</text>
+
+  <!-- RX 箭头：netif → 协议栈（接收端） -->
+  <path d="M 430 300 Q 300 380 212 490" fill="none" stroke="#9dd4c7" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <text x="300" y="500" text-anchor="middle" font-size="9" font-weight="600" fill="#9dd4c7">tcpip_input</text>
+
+  <!-- RX 旁标 -->
+  <text x="520" y="588" text-anchor="middle" font-size="11" font-weight="600" fill="#9dd4c7">RX 接收路径</text>
+
+  <!-- low_level_init 标注（左中，说明四个函数之一） -->
+  <rect x="50" y="280" width="160" height="58" rx="8" fill="#f4e4c1" stroke="#d97757" stroke-width="2.5"/>
+  <text x="130" y="306" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">low_level_init</text>
+  <text x="130" y="324" text-anchor="middle" font-size="8" fill="#6a6a6a">复位网卡、绑回调</text>
+  <line x1="210" y1="300" x2="430" y2="300" stroke="#6a6a6a" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="320" y="293" text-anchor="middle" font-size="8" fill="#6a6a6a">初始化时挂上 4 个函数</text>
+
+  <!-- 图例 -->
+  <g transform="translate(50,598)">
+    <text x="0" y="0" font-size="8" fill="#6a6a6a">橙=TX 发送 · 绿=RX 接收 · 米+粗描边=ethernetif 的 4 个核心函数（output/input/linkoutput/init）</text>
+  </g>
+</svg>

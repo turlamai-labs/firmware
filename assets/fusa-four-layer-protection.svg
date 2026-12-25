@@ -1,0 +1,122 @@
+<svg width="650" viewBox="0 0 1060 730" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a4a4a"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1060" height="730" fill="#f8f6f3" rx="12"/>
+
+  <!-- Layer 4: Process Compliance (top) - Gray -->
+  <rect x="40" y="30" width="810" height="120" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="60" y="58" font-size="13" font-weight="600" fill="#1a1a1a">第 4 层：过程合规</text>
+  <rect x="60" y="70" width="82" height="22" rx="4" fill="#d97757" opacity="0.15"/>
+  <text x="101" y="86" text-anchor="middle" font-size="9" fill="#d97757" font-weight="600">Safety Plan</text>
+  <rect x="152" y="70" width="50" height="22" rx="4" fill="#d97757" opacity="0.15"/>
+  <text x="177" y="86" text-anchor="middle" font-size="9" fill="#d97757" font-weight="600">DIA</text>
+  <rect x="212" y="70" width="72" height="22" rx="4" fill="#d97757" opacity="0.15"/>
+  <text x="248" y="86" text-anchor="middle" font-size="9" fill="#d97757" font-weight="600">配置管理</text>
+  <rect x="294" y="70" width="72" height="22" rx="4" fill="#d97757" opacity="0.15"/>
+  <text x="330" y="86" text-anchor="middle" font-size="9" fill="#d97757" font-weight="600">变更管理</text>
+  <rect x="376" y="70" width="72" height="22" rx="4" fill="#d97757" opacity="0.15"/>
+  <text x="412" y="86" text-anchor="middle" font-size="9" fill="#d97757" font-weight="600">需求追溯</text>
+  <rect x="458" y="70" width="72" height="22" rx="4" fill="#d97757" opacity="0.15"/>
+  <text x="494" y="86" text-anchor="middle" font-size="9" fill="#d97757" font-weight="600">工具鉴定</text>
+  <text x="60" y="120" font-size="9" fill="#6a6a6a" font-style="italic">"你做事情的方法本身是对的"</text>
+  <text x="880" y="80" font-size="10" fill="#d97757" font-weight="600">管理框架</text>
+  <text x="880" y="98" font-size="8" fill="#6a6a6a">定义团队、方法</text>
+  <text x="880" y="112" font-size="8" fill="#6a6a6a">工具和时间表</text>
+
+  <!-- Arrow -->
+  <path d="M445,150 L445,170" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Layer 3: Documentation Evidence Chain - Beige -->
+  <rect x="40" y="180" width="810" height="120" rx="12" fill="#f4e4c1" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="60" y="208" font-size="13" font-weight="600" fill="#1a1a1a">第 3 层：文档证据链</text>
+  <rect x="60" y="220" width="80" height="22" rx="4" fill="#d97757" opacity="0.15"/>
+  <text x="100" y="236" text-anchor="middle" font-size="9" fill="#d97757" font-weight="600">FMEDA</text>
+  <rect x="150" y="220" width="55" height="22" rx="4" fill="#d97757" opacity="0.15"/>
+  <text x="178" y="236" text-anchor="middle" font-size="9" fill="#d97757" font-weight="600">FTA</text>
+  <rect x="215" y="220" width="105" height="22" rx="4" fill="#d97757" opacity="0.15"/>
+  <text x="268" y="236" text-anchor="middle" font-size="9" fill="#d97757" font-weight="600">Safety Case</text>
+  <rect x="330" y="220" width="140" height="22" rx="4" fill="#d97757" opacity="0.15"/>
+  <text x="400" y="236" text-anchor="middle" font-size="9" fill="#d97757" font-weight="600">TSR / HSR / SRS</text>
+  <text x="60" y="270" font-size="9" fill="#6a6a6a" font-style="italic">"你能证明你做了正确的事"</text>
+  <text x="880" y="230" font-size="10" fill="#d97757" font-weight="600">论证证据</text>
+  <text x="880" y="248" font-size="8" fill="#6a6a6a">记录安全分析</text>
+  <text x="880" y="262" font-size="8" fill="#6a6a6a">供评估师审查</text>
+
+  <!-- Arrow -->
+  <path d="M445,300 L445,320" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Layer 2: Software Safety Mechanisms - Green -->
+  <rect x="40" y="330" width="810" height="130" rx="12" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="60" y="358" font-size="13" font-weight="600" fill="#1a1a1a">第 2 层：软件安全机制</text>
+  <rect x="60" y="370" width="82" height="22" rx="4" fill="rgba(255,255,255,0.5)"/>
+  <text x="101" y="386" text-anchor="middle" font-size="9" fill="#1a1a1a">范围检查</text>
+  <rect x="152" y="370" width="100" height="22" rx="4" fill="rgba(255,255,255,0.5)"/>
+  <text x="202" y="386" text-anchor="middle" font-size="9" fill="#1a1a1a">合理性检查</text>
+  <rect x="262" y="370" width="100" height="22" rx="4" fill="rgba(255,255,255,0.5)"/>
+  <text x="312" y="386" text-anchor="middle" font-size="9" fill="#1a1a1a">状态机保护</text>
+  <rect x="372" y="370" width="82" height="22" rx="4" fill="rgba(255,255,255,0.5)"/>
+  <text x="413" y="386" text-anchor="middle" font-size="9" fill="#1a1a1a">冗余计算</text>
+  <rect x="60" y="400" width="110" height="22" rx="4" fill="rgba(255,255,255,0.5)"/>
+  <text x="115" y="416" text-anchor="middle" font-size="9" fill="#1a1a1a">E2E 通信保护</text>
+  <rect x="180" y="400" width="82" height="22" rx="4" fill="rgba(255,255,255,0.5)"/>
+  <text x="221" y="416" text-anchor="middle" font-size="9" fill="#1a1a1a">CRC 校验</text>
+  <rect x="272" y="400" width="100" height="22" rx="4" fill="rgba(255,255,255,0.5)"/>
+  <text x="322" y="416" text-anchor="middle" font-size="9" fill="#1a1a1a">程序流监控</text>
+  <rect x="382" y="400" width="82" height="22" rx="4" fill="rgba(255,255,255,0.5)"/>
+  <text x="423" y="416" text-anchor="middle" font-size="9" fill="#1a1a1a">时序监控</text>
+  <text x="550" y="386" font-size="9" fill="#d97757" font-weight="600">供应商自己设计</text>
+  <text x="550" y="402" font-size="9" fill="#d97757" font-weight="600">（工作量最大）</text>
+  <text x="880" y="380" font-size="10" fill="#d97757" font-weight="600">故障检测</text>
+  <text x="880" y="398" font-size="8" fill="#6a6a6a">软件层面检测</text>
+  <text x="880" y="412" font-size="8" fill="#6a6a6a">硬件故障，执行</text>
+  <text x="880" y="426" font-size="8" fill="#6a6a6a">安全状态转换</text>
+
+  <!-- Arrow -->
+  <path d="M445,460 L445,480" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Layer 1: Hardware Safety Mechanisms - Blue (two sub-sections) -->
+  <rect x="40" y="490" width="810" height="200" rx="12" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="60" y="518" font-size="13" font-weight="600" fill="#1a1a1a">第 1 层：硬件安全机制</text>
+
+  <!-- Sub: Chip vendor -->
+  <rect x="60" y="530" width="375" height="145" rx="8" fill="rgba(255,255,255,0.45)" stroke="#4a4a4a" stroke-width="1" stroke-dasharray="5,3"/>
+  <text x="248" y="552" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">芯片厂商提供（如 TC397）</text>
+  <text x="80" y="575" font-size="9" fill="#1a1a1a">锁步内核 (Lock-step Core)</text>
+  <text x="80" y="595" font-size="9" fill="#1a1a1a">ECC 内存/Flash 保护</text>
+  <text x="80" y="615" font-size="9" fill="#1a1a1a">安全看门狗 (Safety Watchdog)</text>
+  <text x="80" y="635" font-size="9" fill="#1a1a1a">MPU 内存保护单元</text>
+  <text x="80" y="655" font-size="9" fill="#1a1a1a">时钟 / 电压 / 温度监控</text>
+  <text x="280" y="575" font-size="9" fill="#1a1a1a">安全 GPIO</text>
+  <text x="280" y="595" font-size="9" fill="#1a1a1a">Safety Manual</text>
+  <text x="280" y="615" font-size="9" fill="#1a1a1a">Safety Pack</text>
+
+  <!-- Sub: Supplier design -->
+  <rect x="450" y="530" width="385" height="145" rx="8" fill="rgba(255,255,255,0.45)" stroke="#4a4a4a" stroke-width="1" stroke-dasharray="5,3"/>
+  <text x="643" y="552" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">供应商自己设计</text>
+  <text x="470" y="575" font-size="9" fill="#1a1a1a">输出回读（分压电路 + ADC）</text>
+  <text x="470" y="595" font-size="9" fill="#1a1a1a">冗余电源监控</text>
+  <text x="470" y="615" font-size="9" fill="#1a1a1a">外部看门狗芯片</text>
+  <text x="470" y="635" font-size="9" fill="#1a1a1a">安全状态驱动电路</text>
+  <text x="470" y="655" font-size="9" fill="#1a1a1a">独立通信收发器冗余</text>
+
+  <!-- Right annotation for hardware -->
+  <text x="880" y="570" font-size="10" fill="#d97757" font-weight="600">硬件基础</text>
+  <text x="880" y="590" font-size="8" fill="#6a6a6a">MCU 内置 + PCB</text>
+  <text x="880" y="605" font-size="8" fill="#6a6a6a">板级安全设计</text>
+  <text x="880" y="625" font-size="8" fill="#6a6a6a">提供故障检测</text>
+  <text x="880" y="640" font-size="8" fill="#6a6a6a">和执行能力</text>
+
+  <!-- Right side vertical bracket -->
+  <line x1="975" y1="55" x2="975" y2="685" stroke="#d97757" stroke-width="2"/>
+  <line x1="975" y1="55" x2="985" y2="55" stroke="#d97757" stroke-width="2"/>
+  <line x1="975" y1="685" x2="985" y2="685" stroke="#d97757" stroke-width="2"/>
+  <text x="1000" y="375" font-size="10" fill="#d97757" font-weight="600" transform="rotate(-90,1000,375)">缺 一 不 可</text>
+
+  <!-- Bottom label -->
+  <text x="530" y="720" text-anchor="middle" font-size="9" fill="#6a6a6a">故障检测 → 安全状态转换</text>
+</svg>

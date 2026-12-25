@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 942.7700000000001 208.935" width="650" height="208.935" style="--bg:#f8f6f3;--fg:#1a1a1a;--line:#4a4a4a;--accent:#d97757;--muted:#6a6a6a;--surface:#e8e6e3;--border:#4a4a4a;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto%20Sans%20SC:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Noto Sans SC', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="201.992,104.4675 249.992,104.4675" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="415.68899999999996,104.4675 463.68899999999996,104.4675" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="终止该 OSA" points="571.1348333333333,82.97833333333332 628.624,82.97833333333332 628.624,72.0175 747.576,72.0175" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="重启 OS" points="571.1348333333333,125.95666666666666 628.6240000000001,125.95666666666666 628.6240000000001,136.91750000000002 747.576,136.91750000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="C" data-to="D" data-label="终止该 OSA">
+  <rect x="636.624" y="56.017500000000005" width="76.45599999999999" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="674.852" y="71.1675" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">终止该 OSA</text>
+</g>
+<g class="edge-label" data-from="C" data-to="E" data-label="重启 OS">
+  <rect x="636.6240000000001" y="120.91749999999999" width="57.448" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="665.3480000000002" y="136.0675" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">重启 OS</text>
+</g>
+<g class="node" data-id="A" data-label="MPU 检测非法访问" data-shape="rectangle">
+  <rect x="40" y="86.0175" width="161.992" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="120.996" y="104.4675" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">MPU 检测非法访问</text>
+</g>
+<g class="node" data-id="B" data-label="触发 ProtectionHook" data-shape="rectangle">
+  <rect x="249.992" y="86.0175" width="165.697" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="332.8405" y="104.4675" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">触发 ProtectionHook</text>
+</g>
+<g class="node" data-id="C" data-label="Hook 决策" data-shape="diamond">
+  <polygon points="528.1564999999999,40 592.6239999999999,104.4675 528.1564999999999,168.935 463.68899999999996,104.4675" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="528.1564999999999" y="104.4675" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Hook 决策</text>
+</g>
+<g class="node" data-id="D" data-label="仅影响故障应用" data-shape="rectangle">
+  <rect x="747.576" y="53.567499999999995" width="145.69" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="820.421" y="72.0175" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">仅影响故障应用</text>
+</g>
+<g class="node" data-id="E" data-label="所有状态丢失" data-shape="rectangle">
+  <rect x="747.576" y="118.4675" width="130.87" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="813.011" y="136.91750000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">所有状态丢失</text>
+</g>
+</svg>

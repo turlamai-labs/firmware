@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 520" width="650" height="520" style="--bg:#f8f6f3;--fg:#1a1a1a;--line:#4a4a4a;--accent:#d97757;--muted:#6a6a6a;--surface:#e8e6e3;--border:#4a4a4a;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Noto Sans SC', system-ui, sans-serif; }
+  svg {
+    --_text: var(--fg);
+    --_text-sec: var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted: var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_line: var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow: var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill: var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke: var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill: var(--bg);
+    --_group-hdr: color-mix(in srgb, var(--fg) 5%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<text x="280" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="var(--_text)" dy="4">I/O 栈：从物理通道到逻辑信号</text>
+
+<!-- 应用层 / RTE -->
+<g class="subgraph">
+  <rect x="60" y="58" width="440" height="96" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="60" y="58" width="440" height="28" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="72" y="72" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.2">应用层 ｜ RTE 通信路由</text>
+</g>
+<g class="node"><rect x="120" y="94" width="320" height="50" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="280" y="119" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="280" dy="-3">SWC Runnable</tspan><tspan x="280" dy="16">拿到 85℃，不知通道号</tspan></text></g>
+
+<!-- IoHwAb 强调层 -->
+<g class="subgraph">
+  <rect x="60" y="172" width="440" height="118" fill="var(--_group-fill)" stroke="#d97757" stroke-width="1.5" />
+  <rect x="60" y="172" width="440" height="28" fill="#d97757" stroke="#d97757" stroke-width="1" />
+  <text x="72" y="186" font-size="12" font-weight="600" fill="#fff" dy="4.2">ECU 抽象层 ｜ IoHwAb ★ 语义跃迁关键层</text>
+</g>
+<g class="node"><rect x="120" y="208" width="320" height="72" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="280" y="232" text-anchor="middle" font-size="12" font-weight="500" fill="var(--_text)"><tspan x="280" dy="-3">物理 → 逻辑：ADC 通道 3 → EngineTemp</tspan><tspan x="280" dy="16">码值 → 工程量：2048 → 85 ℃</tspan><tspan x="280" dy="15" fill="var(--_text-muted)" font-size="11">通道映射 + 传感器特性转换</tspan></text></g>
+
+<!-- MCAL -->
+<g class="subgraph">
+  <rect x="60" y="308" width="440" height="96" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="60" y="308" width="440" height="28" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="72" y="322" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.2">MCAL ｜ 微控制器抽象</text>
+</g>
+<g class="node"><rect x="120" y="344" width="320" height="50" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="280" y="369" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="280" dy="-3">Adc 驱动</tspan><tspan x="280" dy="16">ADC 通道 3 采样 → 码值 0–4095</tspan></text></g>
+
+<!-- 物理硬件 -->
+<g class="subgraph">
+  <rect x="60" y="420" width="440" height="82" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="60" y="420" width="440" height="28" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="72" y="434" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.2">物理硬件</text>
+</g>
+<g class="node"><rect x="120" y="454" width="320" height="40" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="280" y="474" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.2">温度传感器（输出模拟电压）</text></g>
+
+<!-- 数据上行箭头 -->
+<polyline points="280,454 280,394" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline points="280,344 280,280" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline points="280,208 280,144" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+
+<!-- 右侧语义分界 -->
+<line x1="548" y1="100" x2="548" y2="490" stroke="var(--_text-muted)" stroke-width="0.75" stroke-dasharray="4 3" />
+<line x1="538" y1="231" x2="558" y2="231" stroke="#d97757" stroke-width="1.5" />
+<text x="560" y="138" font-size="11" fill="var(--_text-sec)" dy="3">逻辑信号</text>
+<text x="560" y="153" font-size="11" fill="var(--_text-sec)" dy="3">语义</text>
+<text x="560" y="228" font-size="10" font-weight="600" fill="#d97757" dy="3">★ 分界</text>
+<text x="560" y="243" font-size="10" font-weight="600" fill="#d97757" dy="3">IoHwAb</text>
+<text x="560" y="378" font-size="11" fill="var(--_text-sec)" dy="3">物理通道</text>
+<text x="560" y="393" font-size="11" fill="var(--_text-sec)" dy="3">语义</text>
+</svg>

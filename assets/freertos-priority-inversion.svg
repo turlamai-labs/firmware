@@ -1,0 +1,38 @@
+<svg width="650" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 340" font-family='"PingFang SC","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif'>
+  <rect width="1040" height="340" fill="#f8f6f3"/>
+  <text x="520" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a1a">优先级反转：高优先级 H 被中优先级 M 间接饿死</text>
+
+  <!-- 任务标签 -->
+  <text x="80" y="100" font-size="11" font-weight="600" fill="#1a1a1a">H（高）</text>
+  <text x="80" y="160" font-size="11" font-weight="600" fill="#1a1a1a">M（中）</text>
+  <text x="80" y="220" font-size="11" font-weight="600" fill="#1a1a1a">L（低）</text>
+
+  <!-- 时间轴 -->
+  <line x1="120" y1="250" x2="940" y2="250" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="190" y="268" text-anchor="middle" font-size="8.5" fill="#6a6a6a">t1</text>
+  <text x="320" y="268" text-anchor="middle" font-size="8.5" fill="#6a6a6a">t2</text>
+  <text x="440" y="268" text-anchor="middle" font-size="8.5" fill="#6a6a6a">t3</text>
+  <text x="720" y="268" text-anchor="middle" font-size="8.5" fill="#6a6a6a">t4（持续）</text>
+
+  <!-- H 行 -->
+  <rect x="260" y="84" width="120" height="32" rx="4" fill="#9dd4c7" fill-opacity="0.7" stroke="#4a4a4a" stroke-width="1.2"/>
+  <text x="320" y="104" text-anchor="middle" font-size="8.5" fill="#1a1a1a">H 抢占运行</text>
+  <rect x="380" y="84" width="560" height="32" rx="4" fill="#e8e6e3" stroke="#c0392b" stroke-width="1.5"/>
+  <text x="660" y="104" text-anchor="middle" font-size="9" fill="#c0392b">H 阻塞等锁（被间接饿死）</text>
+
+  <!-- M 行 -->
+  <rect x="500" y="144" width="440" height="32" rx="4" fill="#9dd4c7" fill-opacity="0.7" stroke="#4a4a4a" stroke-width="1.2"/>
+  <text x="720" y="164" text-anchor="middle" font-size="9" fill="#1a1a1a">M 抢占，长时间运行</text>
+
+  <!-- L 行 -->
+  <rect x="120" y="204" width="140" height="32" rx="4" fill="#f4e4c1" fill-opacity="0.7" stroke="#d97757" stroke-width="1.5"/>
+  <text x="190" y="224" text-anchor="middle" font-size="8.5" fill="#1a1a1a">L 运行，持有锁</text>
+  <rect x="380" y="204" width="120" height="32" rx="4" fill="#f4e4c1" fill-opacity="0.7" stroke="#4a4a4a" stroke-width="1.2"/>
+  <text x="440" y="224" text-anchor="middle" font-size="8.5" fill="#1a1a1a">L 恢复</text>
+  <rect x="500" y="204" width="440" height="32" rx="4" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.2"/>
+  <text x="720" y="224" text-anchor="middle" font-size="8.5" fill="#6a6a6a">L 被挂起，放不了锁</text>
+
+  <!-- 结论 -->
+  <rect x="120" y="288" width="800" height="36" rx="8" fill="#d97757" fill-opacity="0.18" stroke="#c0392b" stroke-width="1.5"/>
+  <text x="520" y="310" text-anchor="middle" font-size="10" font-weight="600" fill="#c0392b">H 等 L 放锁，但 L 被 M 抢占跑不了 → 高优先级 H 反而饿死，违反实时性</text>
+</svg>

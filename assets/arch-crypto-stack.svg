@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="650" height="487.5">
+  <defs>
+    <marker id="arrowhead" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#4a4a4a" />
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  </style>
+  <rect x="0" y="0" width="800" height="600" fill="#f8f6f3" />
+
+  <!-- 应用层 -->
+  <g class="node" data-id="APP" data-label="应用层">
+    <rect x="280" y="40" width="240" height="48" rx="12" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5" />
+    <text x="400" y="69" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a1a">应用层</text>
+  </g>
+
+  <!-- CSM（服务层） -->
+  <g class="node" data-id="CSM" data-label="CSM
+Job / 密钥 ID">
+    <rect x="280" y="140" width="240" height="64" rx="12" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5" />
+    <text x="400" y="167" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a1a">CSM</text>
+    <text x="400" y="187" text-anchor="middle" font-size="12" fill="#1a1a1a">Job / 密钥 ID</text>
+  </g>
+
+  <!-- CryIf（ECU 抽象层） -->
+  <g class="node" data-id="CryIf" data-label="CryIf
+Channel 分发 / 密钥槽位">
+    <rect x="280" y="262" width="240" height="64" rx="12" fill="#f4e4c1" stroke="#4a4a4a" stroke-width="1.5" />
+    <text x="400" y="289" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a1a">CryIf</text>
+    <text x="400" y="309" text-anchor="middle" font-size="12" fill="#1a1a1a">Channel 分发 / 密钥槽位</text>
+  </g>
+
+  <!-- SW Crypto（MCAL，软件实现） -->
+  <g class="node" data-id="SWCrypto" data-label="SW Crypto
+纯软件实现">
+    <rect x="110" y="384" width="230" height="84" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5" />
+    <text x="225" y="420" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a1a">SW Crypto</text>
+    <text x="225" y="440" text-anchor="middle" font-size="12" fill="#6a6a6a">纯软件实现</text>
+  </g>
+
+  <!-- HSM（MCAL，硬件实现） -->
+  <g class="node" data-id="HSM" data-label="HSM
+隔离密钥存储
+加密加速">
+    <rect x="460" y="384" width="230" height="84" rx="12" fill="#d97757" stroke="#4a4a4a" stroke-width="1.5" />
+    <text x="575" y="409" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">HSM</text>
+    <text x="575" y="428" text-anchor="middle" font-size="12" fill="#fff" fill-opacity="0.92">隔离密钥存储</text>
+    <text x="575" y="446" text-anchor="middle" font-size="12" fill="#fff" fill-opacity="0.92">加密加速</text>
+  </g>
+
+  <!-- 计算结果 -->
+  <g class="node" data-id="RESULT" data-label="计算结果">
+    <rect x="280" y="510" width="240" height="48" rx="12" fill="#f4e4c1" stroke="#4a4a4a" stroke-width="1.5" />
+    <text x="400" y="539" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a1a">计算结果</text>
+  </g>
+
+  <!-- 应用层 -> CSM -->
+  <polyline class="edge" data-from="APP" data-to="CSM" points="400,88 400,139" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrowhead)" />
+  <!-- CSM -> CryIf -->
+  <polyline class="edge" data-from="CSM" data-to="CryIf" points="400,204 400,261" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrowhead)" />
+  <!-- CryIf -> SW Crypto（左出，镜像走线） -->
+  <polyline class="edge" data-from="CryIf" data-to="SWCrypto" points="340,326 340,352 225,352 225,383" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrowhead)" />
+  <!-- CryIf -> HSM（右出，镜像走线） -->
+  <polyline class="edge" data-from="CryIf" data-to="HSM" points="460,326 460,352 575,352 575,383" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrowhead)" />
+  <!-- SW Crypto -> 计算结果 -->
+  <polyline class="edge" data-from="SWCrypto" data-to="RESULT" points="225,468 225,490 365,490 365,509" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrowhead)" />
+  <!-- HSM -> 计算结果 -->
+  <polyline class="edge" data-from="HSM" data-to="RESULT" points="575,468 575,490 435,490 435,509" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrowhead)" />
+  <!-- 计算结果 -> 应用层（虚线返回） -->
+  <polyline class="edge" data-from="RESULT" data-to="APP" data-style="dashed" points="520,534 715,534 715,64 524,64" fill="none" stroke="#4a4a4a" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrowhead)" />
+
+  <!-- 边线标签 -->
+  <g class="edge-label" data-from="CryIf" data-to="SWCrypto" data-label="软件">
+    <rect x="264" y="344" width="37" height="17" rx="4" fill="#f8f6f3" stroke="#4a4a4a" stroke-width="0.75" stroke-opacity="0.4" />
+    <text x="282.5" y="356.5" text-anchor="middle" font-size="11" fill="#6a6a6a">软件</text>
+  </g>
+  <g class="edge-label" data-from="CryIf" data-to="HSM" data-label="硬件">
+    <rect x="499" y="344" width="37" height="17" rx="4" fill="#f8f6f3" stroke="#4a4a4a" stroke-width="0.75" stroke-opacity="0.4" />
+    <text x="517.5" y="356.5" text-anchor="middle" font-size="11" fill="#6a6a6a">硬件</text>
+  </g>
+</svg>

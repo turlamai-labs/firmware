@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 1200 640" font-family="'PingFang SC','Microsoft YaHei',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a4a4a"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="640" fill="#f8f6f3"/>
+
+  <text x="600" y="34" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a1a1a">记录 = [ 状态标记 | 参数 ID | 版本号 | 数据 | CRC ]</text>
+  <text x="600" y="54" text-anchor="middle" font-size="9" fill="#6a6a6a">状态标记擦除后为 FF，数据写完并校验通过后编程为 00——"提交"这个动作只包含一次 1→0</text>
+
+  <!-- Before -->
+  <text x="200" y="92" font-size="11.5" font-weight="600" fill="#1a1a1a">更新参数前</text>
+  <rect x="200" y="100" width="800" height="196" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="230" y="128" font-size="9" fill="#6a6a6a">扇区 X · 4KB</text>
+
+  <rect x="230" y="138" width="140" height="130" rx="8" fill="#e8e6e3" stroke="#9a9895" stroke-width="1.5"/>
+  <text x="300" y="170" text-anchor="middle" font-size="10" font-weight="600" fill="#6a6a6a">V1 · 参数 A</text>
+  <text x="300" y="194" text-anchor="middle" font-size="9" fill="#6a6a6a">Valid 00</text>
+  <text x="300" y="214" text-anchor="middle" font-size="9" fill="#6a6a6a">Obsolete 00</text>
+  <text x="300" y="244" text-anchor="middle" font-size="8.5" fill="#6a6a6a">已作废</text>
+
+  <rect x="380" y="138" width="140" height="130" rx="8" fill="#e8e6e3" stroke="#9a9895" stroke-width="1.5"/>
+  <text x="450" y="170" text-anchor="middle" font-size="10" font-weight="600" fill="#6a6a6a">V2 · 参数 A</text>
+  <text x="450" y="194" text-anchor="middle" font-size="9" fill="#6a6a6a">Valid 00</text>
+  <text x="450" y="214" text-anchor="middle" font-size="9" fill="#6a6a6a">Obsolete 00</text>
+  <text x="450" y="244" text-anchor="middle" font-size="8.5" fill="#6a6a6a">已作废</text>
+
+  <rect x="530" y="138" width="140" height="130" rx="8" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="600" y="170" text-anchor="middle" font-size="10" font-weight="600" fill="#1a1a1a">V3 · 参数 A</text>
+  <text x="600" y="194" text-anchor="middle" font-size="9" fill="#1a1a1a">Valid 00</text>
+  <text x="600" y="214" text-anchor="middle" font-size="9" fill="#1a1a1a">Obsolete FF</text>
+  <text x="600" y="244" text-anchor="middle" font-size="8.5" fill="#1a1a1a">当前有效</text>
+
+  <rect x="680" y="138" width="140" height="130" rx="8" fill="none" stroke="#9a9895" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="750" y="196" text-anchor="middle" font-size="9.5" fill="#6a6a6a">空闲</text>
+  <text x="750" y="216" text-anchor="middle" font-size="9" fill="#6a6a6a">FF</text>
+
+  <rect x="830" y="138" width="140" height="130" rx="8" fill="none" stroke="#9a9895" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="900" y="196" text-anchor="middle" font-size="9.5" fill="#6a6a6a">空闲</text>
+  <text x="900" y="216" text-anchor="middle" font-size="9" fill="#6a6a6a">FF</text>
+
+  <!-- transitions -->
+  <path d="M600,268 L600,384" fill="none" stroke="#d97757" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="590" y="316" text-anchor="end" font-size="9" fill="#d97757" font-weight="600">旧记录状态位 1→0：标记作废</text>
+  <path d="M648,268 L760,326 L760,384" fill="none" stroke="#4a4a4a" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="770" y="310" font-size="9" fill="#1a1a1a" font-weight="600">新版本追加写入</text>
+  <text x="770" y="326" font-size="9" fill="#6a6a6a">全程无擦除</text>
+
+  <!-- After -->
+  <text x="200" y="376" font-size="11.5" font-weight="600" fill="#1a1a1a">更新参数后</text>
+  <rect x="200" y="384" width="800" height="196" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="230" y="412" font-size="9" fill="#6a6a6a">扇区 X · 4KB</text>
+
+  <rect x="230" y="422" width="140" height="130" rx="8" fill="#e8e6e3" stroke="#9a9895" stroke-width="1.5"/>
+  <text x="300" y="454" text-anchor="middle" font-size="10" font-weight="600" fill="#6a6a6a">V1 · 参数 A</text>
+  <text x="300" y="478" text-anchor="middle" font-size="9" fill="#6a6a6a">Valid 00</text>
+  <text x="300" y="498" text-anchor="middle" font-size="9" fill="#6a6a6a">Obsolete 00</text>
+
+  <rect x="380" y="422" width="140" height="130" rx="8" fill="#e8e6e3" stroke="#9a9895" stroke-width="1.5"/>
+  <text x="450" y="454" text-anchor="middle" font-size="10" font-weight="600" fill="#6a6a6a">V2 · 参数 A</text>
+  <text x="450" y="478" text-anchor="middle" font-size="9" fill="#6a6a6a">Valid 00</text>
+  <text x="450" y="498" text-anchor="middle" font-size="9" fill="#6a6a6a">Obsolete 00</text>
+
+  <rect x="530" y="422" width="140" height="130" rx="8" fill="#e8e6e3" stroke="#d97757" stroke-width="2"/>
+  <text x="600" y="454" text-anchor="middle" font-size="10" font-weight="600" fill="#1a1a1a">V3 · 参数 A</text>
+  <text x="600" y="478" text-anchor="middle" font-size="9" fill="#1a1a1a">Valid 00</text>
+  <text x="600" y="498" text-anchor="middle" font-size="9" fill="#d97757" font-weight="600">Obsolete 00</text>
+  <text x="600" y="528" text-anchor="middle" font-size="8.5" fill="#6a6a6a">刚刚被标记作废</text>
+
+  <rect x="680" y="422" width="140" height="130" rx="8" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="750" y="454" text-anchor="middle" font-size="10" font-weight="600" fill="#1a1a1a">V4 · 参数 A</text>
+  <text x="750" y="478" text-anchor="middle" font-size="9" fill="#1a1a1a">Valid 00</text>
+  <text x="750" y="498" text-anchor="middle" font-size="9" fill="#1a1a1a">Obsolete FF</text>
+  <text x="750" y="528" text-anchor="middle" font-size="8.5" fill="#1a1a1a">新提交的当前有效值</text>
+
+  <rect x="830" y="422" width="140" height="130" rx="8" fill="none" stroke="#9a9895" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="900" y="480" text-anchor="middle" font-size="9.5" fill="#6a6a6a">空闲</text>
+  <text x="900" y="500" text-anchor="middle" font-size="9" fill="#6a6a6a">FF</text>
+
+  <!-- legend -->
+  <rect x="256" y="598" width="14" height="14" rx="3" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="278" y="609" font-size="9" fill="#1a1a1a">有效记录</text>
+  <rect x="366" y="598" width="14" height="14" rx="3" fill="#e8e6e3" stroke="#9a9895" stroke-width="1"/>
+  <text x="388" y="609" font-size="9" fill="#1a1a1a">已作废记录</text>
+  <rect x="486" y="598" width="14" height="14" rx="3" fill="none" stroke="#9a9895" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="508" y="609" font-size="9" fill="#1a1a1a">空闲空间</text>
+  <rect x="596" y="598" width="14" height="14" rx="3" fill="#f4e4c1" stroke="#d97757" stroke-width="2"/>
+  <text x="618" y="609" font-size="9" fill="#1a1a1a">本次更新的变化</text>
+
+  <text x="600" y="632" text-anchor="middle" font-size="9.5" fill="#6a6a6a">一次参数更新 = 追加 1 条新记录 + 改 1 个状态位 · 擦除次数 0 · 任意时刻掉电，都能恢复到旧值或新值</text>
+</svg>

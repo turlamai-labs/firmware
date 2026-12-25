@@ -1,0 +1,48 @@
+<svg width="650" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 580" font-family="'PingFang SC','Microsoft YaHei',-apple-system,sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#4a4a4a"/></marker>
+  </defs>
+  <rect width="940" height="580" fill="#f8f6f3"/>
+  <text x="470" y="32" font-size="14" font-weight="600" fill="#1a1a1a" text-anchor="middle">AP 三层视图：ara 运行环境</text>
+
+  <!-- Adaptive Applications -->
+  <rect x="60" y="60" width="820" height="70" rx="12" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="470" y="88" font-size="12" font-weight="600" fill="#1a1a1a" text-anchor="middle">Adaptive Applications（自适应应用，以进程形式存在）</text>
+  <text x="470" y="108" font-size="9" fill="#6a6a6a" text-anchor="middle">每个 AA 是独立进程，靠 MMU 隔离；通过 ara 接口调用平台能力</text>
+
+  <!-- ara Services -->
+  <rect x="60" y="160" width="820" height="90" rx="12" fill="#f4e4c1" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="470" y="184" font-size="12" font-weight="600" fill="#1a1a1a" text-anchor="middle">ara Services（服务层）</text>
+  <rect x="120" y="200" width="200" height="38" rx="8" fill="#f8f6f3" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="220" y="224" font-size="10" fill="#1a1a1a" text-anchor="middle">SM 状态管理</text>
+  <rect x="370" y="200" width="200" height="38" rx="8" fill="#f8f6f3" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="470" y="224" font-size="10" fill="#1a1a1a" text-anchor="middle">UCM 更新与配置</text>
+  <rect x="620" y="200" width="200" height="38" rx="8" fill="#f8f6f3" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="720" y="224" font-size="10" fill="#1a1a1a" text-anchor="middle">NM 网络管理</text>
+
+  <!-- ara Foundation -->
+  <rect x="60" y="280" width="820" height="150" rx="12" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="470" y="304" font-size="12" font-weight="600" fill="#1a1a1a" text-anchor="middle">ara Foundation（基础层，OS 融入其中）</text>
+  <g font-size="10" fill="#1a1a1a">
+    <rect x="80" y="320" width="140" height="44" rx="8" fill="#f8f6f3" stroke="#4a4a4a" stroke-width="1"/><text x="150" y="346" text-anchor="middle">CM 通信管理</text>
+    <rect x="240" y="320" width="140" height="44" rx="8" fill="#f8f6f3" stroke="#4a4a4a" stroke-width="1"/><text x="310" y="346" text-anchor="middle">EM 执行管理</text>
+    <rect x="400" y="320" width="140" height="44" rx="8" fill="#f8f6f3" stroke="#4a4a4a" stroke-width="1"/><text x="470" y="346" text-anchor="middle">PHM 健康管理</text>
+    <rect x="560" y="320" width="140" height="44" rx="8" fill="#f8f6f3" stroke="#4a4a4a" stroke-width="1"/><text x="630" y="346" text-anchor="middle">TimeSync 时间同步</text>
+    <rect x="720" y="320" width="140" height="44" rx="8" fill="#f8f6f3" stroke="#4a4a4a" stroke-width="1"/><text x="790" y="346" text-anchor="middle">core / osi</text>
+    <rect x="120" y="378" width="150" height="38" rx="8" fill="#f8f6f3" stroke="#4a4a4a" stroke-width="1"/><text x="195" y="402" text-anchor="middle">DM 诊断管理</text>
+    <rect x="290" y="378" width="150" height="38" rx="8" fill="#f8f6f3" stroke="#4a4a4a" stroke-width="1"/><text x="365" y="402" text-anchor="middle">Per 持久化</text>
+    <rect x="460" y="378" width="150" height="38" rx="8" fill="#f8f6f3" stroke="#4a4a4a" stroke-width="1"/><text x="535" y="402" text-anchor="middle">Log&amp;Trace 日志</text>
+    <rect x="630" y="378" width="150" height="38" rx="8" fill="#f8f6f3" stroke="#4a4a4a" stroke-width="1"/><text x="705" y="402" text-anchor="middle">Crypto / IAM</text>
+  </g>
+
+  <!-- POSIX OS -->
+  <rect x="60" y="460" width="820" height="70" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="470" y="488" font-size="12" font-weight="600" fill="#1a1a1a" text-anchor="middle">POSIX OS（PSE51：多进程隔离 / 标准 API / 跨硬件可移植）</text>
+  <text x="470" y="508" font-size="9" fill="#6a6a6a" text-anchor="middle">Linux / QNX 等符合 POSIX 标准的操作系统</text>
+
+  <line x1="470" y1="130" x2="470" y2="158" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="470" y1="250" x2="470" y2="278" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="470" y1="430" x2="470" y2="458" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="470" y="558" font-size="9" fill="#6a6a6a" text-anchor="middle">操作系统被吸进 Foundation：EM 直接配合 OS 调度进程</text>
+</svg>

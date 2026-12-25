@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 1000 620" font-family="PingFang SC, Microsoft YaHei, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a4a4a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="620" fill="#f8f6f3"/>
+
+  <text x="500" y="28" text-anchor="middle" font-size="12" font-weight="600" fill="#1a1a1a">SHE 与 HSM：带保险柜的计算器 vs 锁在保险柜里的计算机</text>
+
+  <!-- left: SHE -->
+  <rect x="40" y="52" width="430" height="470" rx="12" fill="none" stroke="#4a4a4a" stroke-width="1.5" stroke-dasharray="8,4"/>
+  <text x="255" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">SHE 协处理器（EVITA Light）</text>
+  <text x="255" y="98" text-anchor="middle" font-size="8.5" fill="#6a6a6a">HIS 规范 2010 · 固定功能 · BMW/Audi 需求起源</text>
+
+  <rect x="90" y="116" width="330" height="52" rx="8" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="255" y="138" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1a1a1a">主核：应用软件</text>
+  <text x="255" y="156" text-anchor="middle" font-size="8.5" fill="#6a6a6a">通过 19 个标准命令请求服务</text>
+
+  <line x1="255" y1="168" x2="255" y2="196" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="268" y="186" font-size="8" fill="#6a6a6a">命令 / 结果</text>
+
+  <rect x="90" y="200" width="330" height="48" rx="8" fill="#f4e4c1" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="255" y="222" text-anchor="middle" font-size="9" font-weight="600" fill="#1a1a1a">主机接口寄存器</text>
+  <text x="255" y="239" text-anchor="middle" font-size="8.5" fill="#6a6a6a">状态标志 · 启动成功位 · 密钥解锁位</text>
+
+  <rect x="90" y="272" width="330" height="150" rx="8" fill="#a8c5e6" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="255" y="296" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1a1a1a">SHE 硬件电路</text>
+  <rect x="110" y="308" width="140" height="48" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="180" y="328" text-anchor="middle" font-size="8.5" fill="#1a1a1a">密钥槽 × 15</text>
+  <text x="180" y="345" text-anchor="middle" font-size="8" fill="#6a6a6a">MASTER / BOOT_MAC…</text>
+  <rect x="262" y="308" width="140" height="48" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="332" y="328" text-anchor="middle" font-size="8.5" fill="#1a1a1a">AES-128 引擎</text>
+  <text x="332" y="345" text-anchor="middle" font-size="8" fill="#6a6a6a">ECB / CBC / CMAC</text>
+  <text x="255" y="384" text-anchor="middle" font-size="8.5" fill="#1a1a1a">安全启动 · 密钥更新 M1-M5 · 随机数</text>
+  <text x="255" y="404" text-anchor="middle" font-size="8.5" fill="#d97757" font-weight="600">功能焊死：只会 AES-128，不可编程</text>
+
+  <rect x="90" y="446" width="330" height="52" rx="8" fill="none" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="255" y="467" text-anchor="middle" font-size="8.5" fill="#1a1a1a">定位：传感器 / 执行器等成本敏感节点</text>
+  <text x="255" y="486" text-anchor="middle" font-size="8.5" fill="#6a6a6a">防盗与安全启动够用，密钥保险柜是核心价值</text>
+
+  <!-- right: HSM -->
+  <rect x="530" y="52" width="430" height="470" rx="12" fill="none" stroke="#d97757" stroke-width="1.5" stroke-dasharray="8,4"/>
+  <text x="745" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">HSM 独立子系统（EVITA Medium+）</text>
+  <text x="745" y="98" text-anchor="middle" font-size="8.5" fill="#6a6a6a">2016 起量产 · 可编程 · 一台独立的小计算机</text>
+
+  <rect x="580" y="116" width="330" height="52" rx="8" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="745" y="138" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1a1a1a">主核：应用软件</text>
+  <text x="745" y="156" text-anchor="middle" font-size="8.5" fill="#6a6a6a">只发请求，计算与密钥全在窗外</text>
+
+  <line x1="745" y1="168" x2="745" y2="196" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="758" y="186" font-size="8" fill="#6a6a6a">请求 / 结果</text>
+
+  <rect x="580" y="200" width="330" height="48" rx="8" fill="#d97757" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="745" y="222" text-anchor="middle" font-size="9" font-weight="600" fill="#ffffff">Mailbox 异步双端口寄存器</text>
+  <text x="745" y="239" text-anchor="middle" font-size="8.5" fill="#ffffff">两个世界之间的唯一窗户</text>
+
+  <rect x="580" y="272" width="330" height="150" rx="8" fill="#9dd4c7" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="745" y="296" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1a1a1a">HSM 子系统（隔离世界）</text>
+  <rect x="600" y="306" width="140" height="44" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="670" y="324" text-anchor="middle" font-size="8.5" fill="#1a1a1a">独立 CPU 核</text>
+  <text x="670" y="341" text-anchor="middle" font-size="8" fill="#6a6a6a">100 MHz 跑固件</text>
+  <rect x="752" y="306" width="140" height="44" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="822" y="324" text-anchor="middle" font-size="8.5" fill="#1a1a1a">专属 SRAM / Flash</text>
+  <text x="822" y="341" text-anchor="middle" font-size="8" fill="#6a6a6a">代码+数据，主核不可见</text>
+  <rect x="600" y="358" width="140" height="44" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="670" y="376" text-anchor="middle" font-size="8.5" fill="#1a1a1a">AES 加速器 + TRNG</text>
+  <text x="670" y="393" text-anchor="middle" font-size="8" fill="#6a6a6a">电压温度时钟监控</text>
+  <rect x="752" y="358" width="140" height="44" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="822" y="376" text-anchor="middle" font-size="8.5" fill="#1a1a1a">HSM 固件</text>
+  <text x="822" y="393" text-anchor="middle" font-size="8" fill="#6a6a6a">客户/供应商可定制</text>
+
+  <rect x="580" y="446" width="330" height="52" rx="8" fill="none" stroke="#d97757" stroke-width="1.5"/>
+  <text x="745" y="467" text-anchor="middle" font-size="8.5" fill="#1a1a1a">定位：网关、域控等安全中枢</text>
+  <text x="745" y="486" text-anchor="middle" font-size="8.5" fill="#d97757" font-weight="600">与主核并行计算：从"加速"升级为"外包"</text>
+
+  <text x="500" y="560" text-anchor="middle" font-size="9" fill="#6a6a6a">本质区别一句话：SHE 加速的同时只能干这一件事，HSM 的独立核让加密与主核调度彻底解耦</text>
+  <text x="500" y="584" text-anchor="middle" font-size="9" fill="#6a6a6a">新形态：多核 HSM（TC3xx 三核）、域控 SoC 安全岛——独立核、专属存储、Mailbox 的架构不变</text>
+</svg>

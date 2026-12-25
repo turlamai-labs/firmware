@@ -1,0 +1,117 @@
+<svg width="650" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 515" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4a4a4a"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97757"/>
+    </marker>
+  </defs>
+
+  <rect width="950" height="515" fill="#f8f6f3" rx="12"/>
+
+  <!-- 标题 -->
+  <text x="475" y="30" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a1a">上下文切换：换栈指针</text>
+  <text x="475" y="48" text-anchor="middle" font-size="8" fill="#6a6a6a">Cortex-M 满递减栈（高地址在上，栈向下增长）</text>
+
+  <!-- ===== 左：Task A 栈 ===== -->
+  <rect x="40" y="70" width="220" height="400" rx="12" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="150" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">Task A 的栈</text>
+  <text x="250" y="108" text-anchor="end" font-size="7" fill="#6a6a6a">高地址 ▲</text>
+  <text x="250" y="458" text-anchor="end" font-size="7" fill="#6a6a6a">低地址 ▼</text>
+
+  <rect x="50" y="115" width="200" height="132" rx="8" fill="#a8c5e6" fill-opacity="0.35" stroke="#a8c5e6" stroke-width="1"/>
+  <text x="150" y="129" text-anchor="middle" font-size="8" font-weight="600" fill="#1a1a1a">硬件自动压栈（中断进入）</text>
+  <text x="68" y="146" font-size="9" fill="#1a1a1a">xPSR</text>
+  <text x="68" y="160" font-size="9" font-weight="600" fill="#d97757">PC = funcA</text>
+  <text x="68" y="174" font-size="9" fill="#1a1a1a">LR</text>
+  <text x="68" y="188" font-size="9" fill="#1a1a1a">R12</text>
+  <text x="68" y="202" font-size="9" fill="#1a1a1a">R3</text>
+  <text x="68" y="216" font-size="9" fill="#1a1a1a">R2</text>
+  <text x="68" y="230" font-size="9" fill="#1a1a1a">R1</text>
+  <text x="68" y="244" font-size="9" fill="#1a1a1a">R0</text>
+
+  <line x1="50" y1="253" x2="250" y2="253" stroke="#4a4a4a" stroke-width="0.8" stroke-dasharray="4,3" stroke-opacity="0.5"/>
+
+  <rect x="50" y="258" width="200" height="140" rx="8" fill="#9dd4c7" fill-opacity="0.35" stroke="#9dd4c7" stroke-width="1"/>
+  <text x="150" y="272" text-anchor="middle" font-size="8" font-weight="600" fill="#1a1a1a">PendSV 手动压栈（STMDB）</text>
+  <text x="68" y="289" font-size="9" font-weight="600" fill="#d97757">R4</text>
+  <text x="68" y="303" font-size="9" fill="#1a1a1a">R5</text>
+  <text x="68" y="317" font-size="9" fill="#1a1a1a">R6</text>
+  <text x="68" y="331" font-size="9" fill="#1a1a1a">R7</text>
+  <text x="68" y="345" font-size="9" fill="#1a1a1a">R8</text>
+  <text x="68" y="359" font-size="9" fill="#1a1a1a">R9</text>
+  <text x="68" y="373" font-size="9" fill="#1a1a1a">R10</text>
+  <text x="68" y="387" font-size="9" fill="#1a1a1a">R11</text>
+
+  <line x1="24" y1="289" x2="42" y2="289" stroke="#d97757" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <text x="24" y="280" text-anchor="middle" font-size="8" font-weight="600" fill="#d97757">PSP</text>
+
+  <!-- ===== 右：Task B 栈 ===== -->
+  <rect x="680" y="70" width="220" height="400" rx="12" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="790" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">Task B 的栈</text>
+  <text x="890" y="108" text-anchor="end" font-size="7" fill="#6a6a6a">高地址 ▲</text>
+  <text x="890" y="458" text-anchor="end" font-size="7" fill="#6a6a6a">低地址 ▼</text>
+
+  <rect x="690" y="115" width="200" height="132" rx="8" fill="#a8c5e6" fill-opacity="0.35" stroke="#a8c5e6" stroke-width="1"/>
+  <text x="790" y="129" text-anchor="middle" font-size="8" font-weight="600" fill="#1a1a1a">硬件自动压栈（中断进入）</text>
+  <text x="708" y="146" font-size="9" fill="#1a1a1a">xPSR</text>
+  <text x="708" y="160" font-size="9" font-weight="600" fill="#d97757">PC = funcB</text>
+  <text x="708" y="174" font-size="9" fill="#1a1a1a">LR</text>
+  <text x="708" y="188" font-size="9" fill="#1a1a1a">R12</text>
+  <text x="708" y="202" font-size="9" fill="#1a1a1a">R3</text>
+  <text x="708" y="216" font-size="9" fill="#1a1a1a">R2</text>
+  <text x="708" y="230" font-size="9" fill="#1a1a1a">R1</text>
+  <text x="708" y="244" font-size="9" fill="#1a1a1a">R0</text>
+
+  <line x1="690" y1="253" x2="890" y2="253" stroke="#4a4a4a" stroke-width="0.8" stroke-dasharray="4,3" stroke-opacity="0.5"/>
+
+  <rect x="690" y="258" width="200" height="140" rx="8" fill="#9dd4c7" fill-opacity="0.35" stroke="#9dd4c7" stroke-width="1"/>
+  <text x="790" y="272" text-anchor="middle" font-size="8" font-weight="600" fill="#1a1a1a">PendSV 手动压栈（STMDB）</text>
+  <text x="708" y="289" font-size="9" font-weight="600" fill="#d97757">R4</text>
+  <text x="708" y="303" font-size="9" fill="#1a1a1a">R5</text>
+  <text x="708" y="317" font-size="9" fill="#1a1a1a">R6</text>
+  <text x="708" y="331" font-size="9" fill="#1a1a1a">R7</text>
+  <text x="708" y="345" font-size="9" fill="#1a1a1a">R8</text>
+  <text x="708" y="359" font-size="9" fill="#1a1a1a">R9</text>
+  <text x="708" y="373" font-size="9" fill="#1a1a1a">R10</text>
+  <text x="708" y="387" font-size="9" fill="#1a1a1a">R11</text>
+
+  <line x1="926" y1="289" x2="902" y2="289" stroke="#d97757" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <text x="928" y="280" text-anchor="middle" font-size="8" font-weight="600" fill="#d97757">PSP</text>
+
+  <!-- ===== 中间：PendSV 四步 ===== -->
+  <rect x="300" y="100" width="340" height="70" rx="8" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="316" y="120" font-size="10" font-weight="600" fill="#1a1a1a">① save　保存现场</text>
+  <text x="316" y="138" font-size="9" fill="#1a1a1a" font-family="ui-monospace, Consolas, monospace">STMDB R0!, {R4-R11}</text>
+  <text x="316" y="156" font-size="8" fill="#6a6a6a">把 A 的 R4-R11 压入栈，sp 存入 current_tcb</text>
+
+  <rect x="300" y="185" width="340" height="55" rx="8" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="316" y="205" font-size="10" font-weight="600" fill="#1a1a1a">② switch　切换 TCB</text>
+  <text x="316" y="223" font-size="8" fill="#6a6a6a">current_tcb ← next_tcb，加载 sp_B</text>
+
+  <rect x="288" y="255" width="364" height="90" rx="12" fill="#d97757" fill-opacity="0.16" stroke="#d97757" stroke-width="2"/>
+  <text x="470" y="278" text-anchor="middle" font-size="11" font-weight="700" fill="#d97757">③ 换栈指针 PSP（核心一步）</text>
+  <text x="470" y="300" text-anchor="middle" font-size="10" fill="#1a1a1a">PSP：指向 A 的 R4  →  指向 B 的 R4</text>
+  <text x="470" y="320" text-anchor="middle" font-size="8" fill="#6a6a6a">整个上下文切换就这一动作——换一个栈</text>
+
+  <rect x="300" y="362" width="340" height="72" rx="8" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1"/>
+  <text x="316" y="382" font-size="10" font-weight="600" fill="#1a1a1a">④ restore + BX LR　返回</text>
+  <text x="316" y="400" font-size="9" fill="#1a1a1a" font-family="ui-monospace, Consolas, monospace">LDMIA R0!, {R4-R11} ; BX LR</text>
+  <text x="316" y="418" font-size="8" fill="#6a6a6a">硬件弹出 B 栈顶 8 寄存器，PC = funcB</text>
+
+  <line x1="470" y1="170" x2="470" y2="184" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="470" y1="240" x2="470" y2="254" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="470" y1="345" x2="470" y2="361" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- PSP 旧值（虚线，连 A） -->
+  <line x1="286" y1="290" x2="262" y2="290" stroke="#d97757" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-orange)"/>
+  <text x="276" y="282" text-anchor="middle" font-size="7" fill="#d97757">旧</text>
+
+  <!-- PSP 新值（实线醒目，连 B） -->
+  <line x1="654" y1="290" x2="678" y2="290" stroke="#d97757" stroke-width="2.5" marker-end="url(#arrow-orange)"/>
+  <text x="666" y="282" text-anchor="middle" font-size="7" font-weight="600" fill="#d97757">新</text>
+
+  <!-- 底部点题 -->
+  <text x="475" y="488" text-anchor="middle" font-size="10" fill="#6a6a6a">栈里存着寄存器快照——换一个栈，就换了一个执行现场</text>
+</svg>
