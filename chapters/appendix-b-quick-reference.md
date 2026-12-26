@@ -1,6 +1,6 @@
 # 附录 B 常用速查
 
-> 工作中反复要查的数字、公式和序列，按「启动、总线、诊断、刷写、安全、构建」六类排列。每条后面标注展开它的章节。
+> 工作中反复要查的数字、公式和序列，按「启动、总线、诊断、刷写、安全、构建、SoC 与 Linux」七类排列。每条后面标注展开它的章节。
 
 ## 一、启动
 
@@ -11,7 +11,7 @@
 | 压栈帧的八个寄存器 | R0–R3、R12、LR、PC、xPSR | 2 |
 | `EXC_RETURN` 常用值 | `0xFFFFFFF1` 返回线程模式用 MSP，`0xFFFFFFF9` 返回线程模式用 PSP，`0xFFFFFFFD` 返回任务模式用 PSP | 2 |
 | FBL 跳 APP 的四步 | 关中断与外设、设 VTOR、设 MSP、跳转 | 21 |
-| 典型启动时间 | FBL 几十毫秒，APP 到 CAN 可用几十到一百毫秒 | 36 |
+| 典型启动时间 | FBL 几十毫秒，APP 到 CAN 可用几十到一百毫秒 | 9 |
 
 ## 二、总线
 
@@ -66,12 +66,30 @@
 
 | 项目 | 值 | 章 |
 | --- | --- | --- |
-| 常用编译选项 | `-mcpu`、`-mthumb`、`-ffreestanding`、`-ffunction-sections`、`-fdata-sections`、`-Os`、`-g`、`-Wall -Wextra` | 33 |
-| 常用链接选项 | `-T`（链接脚本）、`-Map`（MAP 文件）、`--gc-sections` | 33 |
-| 转换格式 | `objcopy -O ihex`（HEX），`objcopy -O srec`（S19），`objcopy -O binary`（BIN） | 33 |
-| 查看大小 | `arm-none-eabi-size`，text 加 data 占 Flash，data 加 bss 占 RAM | 33 |
-| 查看符号 | `arm-none-eabi-nm`，`arm-none-eabi-objdump -d`（反汇编） | 33 |
+| 常用编译选项 | `-mcpu`、`-mthumb`、`-ffreestanding`、`-ffunction-sections`、`-fdata-sections`、`-Os`、`-g`、`-Wall -Wextra` | 45 |
+| 常用链接选项 | `-T`（链接脚本）、`-Map`（MAP 文件）、`--gc-sections` | 45 |
+| 转换格式 | `objcopy -O ihex`（HEX），`objcopy -O srec`（S19），`objcopy -O binary`（BIN） | 45 |
+| 查看大小 | `arm-none-eabi-size`，text 加 data 占 Flash，data 加 bss 占 RAM | 45 |
+| 查看符号 | `arm-none-eabi-nm`，`arm-none-eabi-objdump -d`（反汇编） | 45 |
 
-## 七、如何用这份速查
+## 七、SoC 与 Linux
+
+| 项目 | 值 | 章 |
+| --- | --- | --- |
+| SoC 启动链 | Boot ROM、SPL、U-Boot、内核、根文件系统、init | 31 |
+| 设备树匹配依据 | `compatible` 字符串，与驱动的 `of_match_table` 比对 | 31 |
+| 页大小 | 通常 4 KB，ARMv8 四级页表，TLB 缓存翻译 | 32 |
+| Linux 调度类 | `SCHED_FIFO`、`SCHED_RR`（实时，优先级 1–99）优先于 `SCHED_NORMAL` | 45 |
+| 进入内核的两扇门 | 系统调用（`svc`，ARM64 调用号在 `x8`）与中断（GIC） | 34 |
+| 中断下半部 | 软中断 / tasklet 不能睡眠，工作队列可以 | 34 |
+| 两个锁 | 自旋锁不能睡眠，互斥锁可以 | 37 |
+| 核心转储 | 进程死亡时的地址空间与寄存器快照 | 38 |
+| 挂起到内存 | 冻结进程、关电源域、保留 DRAM 自刷新 | 39 |
+| eMMC 分区 | Bootloader、Boot A/B、Rootfs A/B、Data | 40 |
+| 网络收帧 | DMA 环 → NAPI → `sk_buff` → 套接字队列 → `recv` | 42 |
+| 两个世界 | 安全世界（EL3 监控器、S-EL1 安全 OS）与普通世界，`smc` 是唯一入口 | 43 |
+| 动态链接器 | 读 `.interp` 启动 `ld.so`，按 `DT_NEEDED` 映射库 | 46 |
+
+## 八、如何用这份速查
 
 速查表的价值在于快速回忆，不在于学习。第一次学这些内容时，回到对应章节看它的来龙去脉；用过几次之后，这份表就是手边的备忘。
