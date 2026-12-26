@@ -1,53 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 1000 640" font-family="'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
-<title>嵌入式软件是怎么立起来的：全书地图</title>
-<defs>
-<marker id="arr-dark" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#4a4a4a"/></marker>
-</defs>
-<rect width="1000" height="640" fill="#f8f6f3" rx="12"/>
-<text x="500" y="40" text-anchor="middle" font-size="25" font-weight="600" fill="#1a1a1a">一本书的地图：每章只往上加一层</text>
-<text x="500" y="66" text-anchor="middle" font-size="15" font-weight="400" fill="#5b5b5b">主线是一台 ECU 从上电到对外提供服务的顺序，左边是章号，右边是这一层回答的问题</text>
-<rect x="40" y="96" width="180" height="500" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
-<text x="130" y="126" text-anchor="middle" font-size="16" font-weight="600" fill="#1a1a1a">第一部分</text>
-<text x="130" y="150" text-anchor="middle" font-size="14" font-weight="400" fill="#1a1a1a">芯片与启动</text>
-<text x="130" y="186" text-anchor="middle" font-size="13" font-weight="400" fill="#4a4a4a">01 MCU 里有什么</text>
-<text x="130" y="212" text-anchor="middle" font-size="13" font-weight="400" fill="#4a4a4a">02 复位向量</text>
-<text x="130" y="238" text-anchor="middle" font-size="13" font-weight="400" fill="#4a4a4a">03 C 启动过程</text>
-<text x="130" y="264" text-anchor="middle" font-size="13" font-weight="400" fill="#4a4a4a">04 链接脚本与分区</text>
-<text x="130" y="290" text-anchor="middle" font-size="13" font-weight="400" fill="#4a4a4a">05 主循环与看门狗</text>
-<rect x="260" y="96" width="180" height="500" rx="12" fill="#dbe9f8" stroke="#4a4a4a" stroke-width="1.5"/>
-<text x="350" y="126" text-anchor="middle" font-size="16" font-weight="600" fill="#1a1a1a">第二部分</text>
-<text x="350" y="150" text-anchor="middle" font-size="14" font-weight="400" fill="#1a1a1a">RTOS 与驱动</text>
-<text x="350" y="186" text-anchor="middle" font-size="13" font-weight="400" fill="#4a4a4a">06 为什么需要 RTOS</text>
-<text x="350" y="212" text-anchor="middle" font-size="13" font-weight="400" fill="#4a4a4a">07 中断与驱动</text>
-<text x="350" y="238" text-anchor="middle" font-size="13" font-weight="400" fill="#4a4a4a">08 UART / I2C / SPI</text>
-<text x="350" y="264" text-anchor="middle" font-size="13" font-weight="400" fill="#4a4a4a">09 Flash 与 NvM</text>
-<rect x="480" y="96" width="180" height="500" rx="12" fill="#f4e4c1" stroke="#4a4a4a" stroke-width="1.5"/>
-<text x="570" y="126" text-anchor="middle" font-size="16" font-weight="600" fill="#1a1a1a">第三部分</text>
-<text x="570" y="150" text-anchor="middle" font-size="14" font-weight="400" fill="#1a1a1a">通信、诊断与刷写</text>
-<text x="570" y="186" text-anchor="middle" font-size="13" font-weight="400" fill="#4a4a4a">10 CAN 与 LIN</text>
-<text x="570" y="212" text-anchor="middle" font-size="13" font-weight="400" fill="#4a4a4a">11 诊断 UDS</text>
-<text x="570" y="238" text-anchor="middle" font-size="13" font-weight="400" fill="#4a4a4a">12 TCP/IP 进 MCU</text>
-<text x="570" y="264" text-anchor="middle" font-size="13" font-weight="400" fill="#4a4a4a">13 FBL 与刷写</text>
-<text x="570" y="290" text-anchor="middle" font-size="13" font-weight="400" fill="#4a4a4a">14 安全启动与刷新</text>
-<rect x="700" y="96" width="260" height="230" rx="12" fill="#dff0ea" stroke="#4a4a4a" stroke-width="1.5"/>
-<text x="830" y="126" text-anchor="middle" font-size="16" font-weight="600" fill="#1a1a1a">第四部分 AUTOSAR</text>
-<text x="830" y="156" text-anchor="middle" font-size="13" font-weight="400" fill="#4a4a4a">15 为什么长成这样</text>
-<text x="830" y="182" text-anchor="middle" font-size="13" font-weight="400" fill="#4a4a4a">16 启动主线怎么接力</text>
-<text x="830" y="208" text-anchor="middle" font-size="13" font-weight="400" fill="#4a4a4a">17 功能安全与信息安全</text>
-<rect x="700" y="366" width="260" height="230" rx="12" fill="#f7e2d8" stroke="#4a4a4a" stroke-width="1.5"/>
-<text x="830" y="396" text-anchor="middle" font-size="16" font-weight="600" fill="#1a1a1a">第五部分 从 ECU 到整车</text>
-<text x="830" y="426" text-anchor="middle" font-size="13" font-weight="400" fill="#4a4a4a">18 从信号到服务</text>
-<text x="830" y="452" text-anchor="middle" font-size="13" font-weight="400" fill="#4a4a4a">19 高算力平台</text>
-<text x="830" y="478" text-anchor="middle" font-size="13" font-weight="400" fill="#4a4a4a">20 贯通复盘</text>
-<line x1="220" y1="346" x2="256" y2="346" stroke="#4a4a4a" stroke-width="1.8" marker-end="url(#arr-dark)"/>
-<line x1="440" y1="346" x2="476" y2="346" stroke="#4a4a4a" stroke-width="1.8" marker-end="url(#arr-dark)"/>
-<line x1="660" y1="346" x2="696" y2="211" stroke="#4a4a4a" stroke-width="1.8" marker-end="url(#arr-dark)"/>
-<line x1="830" y1="326" x2="830" y2="362" stroke="#4a4a4a" stroke-width="1.8" marker-end="url(#arr-dark)"/>
-<rect x="40" y="330" width="160" height="34" rx="8" fill="#fffdf9" stroke="#d9b77a" stroke-width="1.2"/>
-<text x="120" y="352" text-anchor="middle" font-size="13" font-weight="400" fill="#1a1a1a">第一行代码</text>
-<rect x="260" y="330" width="160" height="34" rx="8" fill="#fffdf9" stroke="#d9b77a" stroke-width="1.2"/>
-<text x="340" y="352" text-anchor="middle" font-size="13" font-weight="400" fill="#1a1a1a">多个任务</text>
-<rect x="480" y="330" width="160" height="34" rx="8" fill="#fffdf9" stroke="#d9b77a" stroke-width="1.2"/>
-<text x="560" y="352" text-anchor="middle" font-size="13" font-weight="400" fill="#1a1a1a">与外界对话</text>
-<text x="500" y="622" text-anchor="middle" font-size="14" font-weight="400" fill="#4a4a4a">每一层只依赖它下面的层；读的时候按顺序，查的时候按层。</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 1000 630" font-family="'PingFang SC', 'Microsoft Ya630ei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<title>嵌入式软件入门：全书地图</title>
+<rect width="1000" height="630" fill="#f8f6f3" rx="12"/>
+<text x="500" y="40" text-anchor="middle" font-size="25" font-weight="600" fill="#1a1a1a">一本书的地图：每一部只往上加一层</text>
+<text x="500" y="66" text-anchor="middle" font-size="15" font-weight="400" fill="#5b5b5b">主线是一台 ECU 从上电到对外提供服务，再到高算力平台与量产落地；每一部只依赖前面讲过的部</text>
+<rect x="30" y="96" width="148" height="478" rx="12" fill="#e8e6e3" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="104" y="124" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">第一部</text>
+<text x="104" y="146" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a1a">芯片与启动</text>
+<text x="104" y="182" text-anchor="middle" font-size="12" font-weight="400" fill="#5b5b5b">芯片怎样跑起第一行代码</text>
+<text x="104" y="208" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">01 地址表与寄存器</text>
+<text x="104" y="230" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">02 异常模型</text>
+<text x="104" y="252" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">03 启动代码</text>
+<text x="104" y="274" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">04 嵌入式 C</text>
+<text x="104" y="296" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">05 编译</text>
+<text x="104" y="318" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">06 链接</text>
+<text x="104" y="340" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">07 链接脚本与分区</text>
+<text x="104" y="362" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">08 裸机程序</text>
+<text x="104" y="384" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">09 时钟与低功耗</text>
+<rect x="188" y="96" width="148" height="478" rx="12" fill="#dbe9f8" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="262" y="124" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">第二部</text>
+<text x="262" y="146" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a1a">RTOS 与驱动</text>
+<text x="262" y="182" text-anchor="middle" font-size="12" font-weight="400" fill="#5b5b5b">任务与外设怎样共处</text>
+<text x="262" y="208" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">10 RTOS</text>
+<text x="262" y="230" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">11 同步与通信</text>
+<text x="262" y="252" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">12 中断与驱动</text>
+<text x="262" y="274" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">13 定时器 PWM ADC</text>
+<text x="262" y="296" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">14 DMA</text>
+<text x="262" y="318" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">15 板级总线</text>
+<text x="262" y="340" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">16 Flash 与持久存储</text>
+<rect x="346" y="96" width="148" height="478" rx="12" fill="#f4e4c1" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="420" y="124" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">第三部</text>
+<text x="420" y="146" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a1a">通信、诊断与刷写</text>
+<text x="420" y="182" text-anchor="middle" font-size="12" font-weight="400" fill="#5b5b5b">ECU 怎样与整车对话</text>
+<text x="420" y="208" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">17 CAN</text>
+<text x="420" y="230" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">18 LIN</text>
+<text x="420" y="252" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">19 UDS 诊断</text>
+<text x="420" y="274" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">20 以太网与 lwIP</text>
+<text x="420" y="296" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">21 FBL 与刷写</text>
+<text x="420" y="318" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">22 安全启动与刷新</text>
+<text x="420" y="340" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">23 网络管理</text>
+<rect x="504" y="96" width="148" height="478" rx="12" fill="#dff0ea" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="578" y="124" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">第四部</text>
+<text x="578" y="146" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a1a">AUTOSAR</text>
+<text x="578" y="182" text-anchor="middle" font-size="12" font-weight="400" fill="#5b5b5b">软件怎样按标准组织</text>
+<text x="578" y="208" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">24 分层与配置</text>
+<text x="578" y="230" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">25 启动主线</text>
+<text x="578" y="252" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">26 通信栈与 RTE</text>
+<text x="578" y="274" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">27 功能安全</text>
+<text x="578" y="296" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">28 信息安全</text>
+<rect x="662" y="96" width="148" height="478" rx="12" fill="#f7e2d8" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="736" y="124" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">第五部</text>
+<text x="736" y="146" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a1a">SoC、Linux 与</text>
+<text x="736" y="164" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a1a">自适应 AUTOSAR</text>
+<text x="736" y="182" text-anchor="middle" font-size="12" font-weight="400" fill="#5b5b5b">高算力平台怎样开发</text>
+<text x="736" y="208" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">29 面向服务</text>
+<text x="736" y="230" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">30 SOME/IP</text>
+<text x="736" y="252" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">31 SoC 启动链</text>
+<text x="736" y="274" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">32 虚拟内存</text>
+<text x="736" y="296" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">33 进程与调度</text>
+<text x="736" y="318" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">34 系统调用与中断</text>
+<text x="736" y="340" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">35 驱动模型</text>
+<text x="736" y="362" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">36 用户态程序</text>
+<text x="736" y="384" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">37 多核与并发</text>
+<text x="736" y="406" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">38 调试与性能分析</text>
+<text x="736" y="428" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">39 电源管理</text>
+<text x="736" y="450" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">40 存储与文件系统</text>
+<text x="736" y="472" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">41 Hypervisor 与分区</text>
+<text x="736" y="494" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">42 Linux 网络栈</text>
+<text x="736" y="516" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">43 SoC 安全架构</text>
+<text x="736" y="538" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">44 自适应 AUTOSAR</text>
+<rect x="820" y="96" width="148" height="478" rx="12" fill="#e6e1f0" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="894" y="124" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">第六部</text>
+<text x="894" y="146" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a1a">从代码到产品</text>
+<text x="894" y="182" text-anchor="middle" font-size="12" font-weight="400" fill="#5b5b5b">代码怎样变成产品</text>
+<text x="894" y="208" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">45 构建系统</text>
+<text x="894" y="230" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">46 交叉编译与工具链</text>
+<text x="894" y="252" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">47 调试与测试</text>
+<text x="894" y="274" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">48 标定</text>
+<text x="894" y="296" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">49 软件过程</text>
+<text x="894" y="318" text-anchor="middle" font-size="12" font-weight="400" fill="#4a4a4a">50 贯通</text>
+<text x="500" y="608" text-anchor="middle" font-size="14" font-weight="400" fill="#4a4a4a">读的时候从左到右按顺序，查的时候按部；章号见目录。</text>
 </svg>
