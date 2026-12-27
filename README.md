@@ -58,4 +58,4 @@ GitHub Actions 从默认分支验证并发布 `dist/` 到 GitHub Pages，自定�
 - 2026-12-25 扩写：第五部改为 SoC、Linux 与自适应 AUTOSAR，新增启动链、虚拟内存、进程与调度、系统调用与中断、驱动模型、存储与文件系统、Hypervisor 七章（参考 i.MX6ULL 开发指南与《Linux 源码趣读》），全书 43 章；随后补入用户态程序、多核与并发、Linux 调试与性能分析、电源管理四章，使读者读完能直接进入 SoC 开发；再补 Linux 网络栈、SoC 安全架构（TrustZone/TEE）与交叉编译三章，全书 50 章。
 - 2026-12-26 定稿：给最薄的 8 个章各补一节（MAP 文件、中断优先级与嵌套、CAN 位时间、P2 与 S3、pbuf、刷写掉电恢复、完整攻击与 TARA、服务切换），附录 B 速查更新章号并新增 SoC 与 Linux 表；序章的全书地图重画为六部分 50 章。
 - 正文初稿由作者多年 MCAL、BSW 与雷达固件的工程积累整理而成，尚未逐章技术审校；代码示例为示意代码，未在具体芯片上逐条实机验证。
-- 自定义域名 `firmware.jrtx.site`（CNAME 指向 `turlamai.github.io`），DNS 由作者配置后生效。
+- 自定义域名 `firmware.jrtx.site`：`assets/CNAME` 随 Folio 构建进入站点根目录，解析记录由 infra-check 的 `scripts/dns-sync.rkt --apply` 维护。
